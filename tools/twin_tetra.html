@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Tetra</title>
+<style>
+:root{
+  --bg:#faf8f3; --card:#ffffff; --ink:#24221e; --muted:#6b665c; --line:#ddd7ca;
+  --accent:#4f6b3a; --accent-ink:#ffffff; --chip:#eef1e8; --off:#cfc8b8;
+  --a:#7a5a2e; --b:#2e5a7a; --face:rgba(79,107,58,.20);
+  --fa:rgba(122,90,46,.10); --fa2:rgba(122,90,46,.26); --fb:rgba(46,90,122,.10); --fb2:rgba(46,90,122,.26);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1c1b18; --card:#262521; --ink:#ece8de; --muted:#a39d90; --line:#3a3832;
+         --accent:#8fae73; --accent-ink:#1c1b18; --chip:#2f3329; --off:#4a473f;
+         --a:#d1a46a; --b:#79b0d6; --face:rgba(143,174,115,.26);
+         --fa:rgba(209,164,106,.12); --fa2:rgba(209,164,106,.30); --fb:rgba(121,176,214,.12); --fb2:rgba(121,176,214,.30); }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Georgia,"Times New Roman",serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.9rem;margin:0;font-weight:normal}
+.tag{color:var(--muted);margin:2px 0 14px}
+h2{font-size:1.35rem;margin:0 0 6px;font-weight:normal}
+h3{font-size:1.05rem;margin:0 0 4px;font-weight:normal;color:var(--accent)}
+.step{color:var(--muted);font-size:.95rem;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
+label{display:block;font-size:.9rem;color:var(--muted);margin:12px 0 4px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px}
+textarea{min-height:64px;resize:vertical}
+textarea:disabled{opacity:.55}
+button{font:inherit;cursor:pointer;border-radius:6px;padding:10px 16px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button.link{border:0;background:none;padding:4px 0;color:var(--accent);text-decoration:underline;font-size:.95rem}
+button.small{padding:4px 10px;font-size:.85rem}
+button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.two{grid-template-columns:1fr}}
+.progress{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+.progress span{font-size:.8rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.progress span.on{background:var(--chip);border-color:var(--accent);color:var(--ink)}
+.shape{text-align:center;margin-bottom:14px}
+.shape svg{width:100%;max-width:440px;height:auto}
+.shape line{stroke:var(--off);stroke-width:2.5}
+.shape line.a{stroke:var(--a)} .shape line.b{stroke:var(--b)} .shape line.f{stroke:var(--accent)}
+.shape polygon{fill:transparent;stroke:none;transition:fill .3s}
+.shape polygon.ra{fill:var(--fa)} .shape polygon.ra.ok{fill:var(--fa2)}
+.shape polygon.rb{fill:var(--fb)} .shape polygon.rb.ok{fill:var(--fb2)}
+.shape polygon.shared.on{fill:var(--face)}
+.shape circle{fill:var(--off)} .shape circle.on{fill:var(--accent)}
+.shape circle.apa{fill:var(--a)} .shape circle.apb{fill:var(--b)}
+.shape text{fill:var(--muted);font:13px Georgia,serif}
+.state{font-size:.95rem;color:var(--muted);margin:2px 0 0}
+.q{margin:18px 0 2px}
+.q b{font-weight:normal;color:var(--accent)}
+.sub{font-size:.85rem;color:var(--muted);margin:8px 0 2px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0}
+@media (max-width:560px){.pair{grid-template-columns:1fr}}
+.side{background:var(--bg);border-left:3px solid var(--off);padding:6px 10px;white-space:pre-wrap}
+.side.pa{border-color:var(--a)} .side.pb{border-color:var(--b)}
+.side small{display:block;color:var(--muted);font-size:.8rem}
+.recog{border:1px dashed var(--line);border-radius:6px;padding:8px 10px;margin-top:6px}
+.recog.pa{border-left:3px dashed var(--a)} .recog.pb{border-left:3px dashed var(--b)}
+.recog .said{white-space:pre-wrap}
+.ok{color:var(--accent)}
+.corner{border-top:1px solid var(--line);padding-top:8px;margin-top:18px}
+.corner:first-child{border-top:0;margin-top:0;padding-top:0}
+.check{display:flex;gap:8px;align-items:center;margin-top:8px;color:var(--ink);font-size:.98rem}
+.check input{width:auto;transform:scale(1.2)}
+.held{font-size:.9rem;color:var(--muted);margin-top:4px}
+.blank{color:var(--muted);font-style:italic}
+.note{color:var(--muted);font-size:.85rem;margin-top:8px}
+.hidden{display:none!important}
+.extra{margin-top:12px;padding-top:6px;border-top:1px dashed var(--line)}
+.known td,.known th{text-align:left;vertical-align:top;padding:4px;border-bottom:1px solid var(--line);font-size:.92rem}
+.known{width:100%;border-collapse:collapse;margin:8px 0}
+.known th{color:var(--muted);font-weight:normal;font-size:.8rem}
+.result{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:14px}
+.lock{font-size:.88rem;color:var(--muted);font-style:italic;margin-top:6px}
+footer{margin-top:40px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:12px}
+@media print{ .actions,.progress,.no-print{display:none!important} body{background:#fff;color:#000} }
+</style>
+</head>
+<body>
+<main>
+<div style="font:15px/1.5 system-ui,sans-serif;background:#f3efe6;color:#22201c;border:1px solid #ddd5c4;border-radius:8px;padding:12px 14px;margin:0 0 20px">
+  <div style="font-size:14px"><a href="../toolkits.html">&larr; Toolkits</a> · Our Shared Gifts</div>
+  <div style="font-weight:600">Twin Tetra</div>
+  <div>Two people, three questions, one agreement, with the facts on the table first.</div>
+  <div style="color:#5f5a52;font-size:14px">About 5 minutes. Yours as a gift: use it, change it, pass it on, with nothing owed. Nothing you type is sent or saved anywhere. The decision page is at the end: <a href="#decide">go to it</a>.</div>
+</div>
+
+  <h1>Twin Tetra</h1>
+  <p class="tag">Two people, three questions, one agreement. About five minutes.</p>
+
+  <div class="progress no-print" id="progress"></div>
+  <div class="shape"><div id="shape"></div><p class="state" id="state"></p></div>
+
+  <!-- 1 · Name it -->
+  <section id="s-name" class="card">
+    <h2>What are you two deciding?</h2>
+    <input id="thing" placeholder="For example: what finished means for the laundry floor">
+    <div class="two">
+      <div><label for="nA">Your name</label><input id="nA"></div>
+      <div><label for="nB">Their name</label><input id="nB"></div>
+    </div>
+    <div id="knownShow"></div>
+    <div class="actions">
+      <button class="primary" id="startRoom">We're together. Start</button>
+      <button id="startRemote">We're apart. I'll go first and send it</button>
+    </div>
+    <div class="actions no-print" style="margin-top:8px">
+      <button class="link" id="tQ">Change the three questions</button>
+      <button class="link" id="tK">Add facts someone offered</button>
+      <button class="link" id="tP">Someone sent you one? Paste it</button>
+    </div>
+    <div id="editQ" class="extra hidden"></div>
+    <div id="editK" class="extra hidden">
+      <p class="note">Facts on the table before anyone decides, like how long each way takes. Whoever offered them doesn't decide.</p>
+      <div id="kRows"></div>
+      <button class="small" id="kAdd">Add a fact</button>
+    </div>
+    <div id="pasteIn" class="extra hidden">
+      <label for="incoming0">Paste the whole message they sent</label>
+      <textarea id="incoming0"></textarea>
+      <div class="actions"><button class="primary" id="bring0">Open it</button></div>
+      <p class="note" id="bringNote0"></p>
+    </div>
+  </section>
+
+  <!-- 2 · Answer -->
+  <section id="s-answer" class="card hidden">
+    <h2 id="ansTitle"></h2>
+    <p class="step" id="ansStep"></p>
+    <div id="ansQs"></div>
+    <div class="actions"><button class="primary" id="ansDone"></button></div>
+  </section>
+
+  <!-- 3 · Send and wait (apart) -->
+  <section id="s-send" class="card hidden">
+    <h2 id="sendTitle"></h2>
+    <p class="step" id="sendStep"></p>
+    <div class="actions" style="margin-top:0"><button class="primary" id="send">Copy the message</button></div>
+    <p class="note" id="sendNote"></p>
+    <label for="incoming">When they send one back, paste it here</label>
+    <textarea id="incoming"></textarea>
+    <div class="actions"><button id="bring">Bring it in</button></div>
+    <p class="note" id="bringNote"></p>
+  </section>
+
+  <!-- 4 · Understand, then agree -->
+  <section id="s-agree" class="card hidden">
+    <h2>Understand, then agree</h2>
+    <p class="step" id="agreeStep"></p>
+    <div id="corners"></div>
+    <div class="actions">
+      <button class="primary" id="close">Close it</button>
+      <button id="sendBack" class="hidden">Send it back to them</button>
+    </div>
+    <p class="note" id="agreeNote"></p>
+    <label for="incoming2" class="remoteOnly">When they send one back, paste it here</label>
+    <textarea id="incoming2" class="remoteOnly"></textarea>
+    <div class="actions remoteOnly"><button id="bring2">Bring it in</button></div>
+    <p class="note" id="bringNote2"></p>
+  </section>
+
+  <!-- 5 · Closed -->
+  <section id="s-closed" class="card hidden">
+    <h2 id="closedTitle"></h2>
+    <div class="result" id="result"></div>
+    <div class="actions">
+      <button class="primary" id="copy">Copy it</button>
+      <button id="sendFinal" class="hidden">Send it to them</button>
+      <button onclick="window.print()">Print</button>
+      <button id="back">Go back and change it</button>
+      <button id="fresh">Start a new one</button>
+    </div>
+    <p class="note" id="status" aria-live="polite"></p>
+  </section>
+
+  <footer>
+    <b style="font-weight:normal;color:var(--ink)">Why it's shaped like this.</b> Each of you is one tetrahedron. The inside of yours is your own: your answers, your needs, your view. The outside faces are what you recognize of the other person's needs and perspective, as you understand them. The two positions stay separate. Neither of you writes shared wording for a corner until each has confirmed the other understood them. Only then do the two meet at that corner, in words you both hold. When all three corners are held by both, the face you share is whole. Anything added after you close it is a new agreement, made on its own terms.<br><br>
+    Everything stays in this browser except what you choose to send.<br>
+    Built by Kevin Mears, written with AI assistance. Free to use, change, and pass on.
+  </footer>
+
+<section id="decide" style="font:16px/1.55 Georgia,serif;margin:40px 0 0;border-top:2px solid #2f5d50;padding-top:16px">
+<style>
+  #decide h2 { font-size:21px; font-weight:normal; margin:0 0 4px; border:none; }
+  #decide .q { color:#5f5a52; margin:0 0 12px; }
+  #decide .params { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; background:#f3efe6; border-radius:8px; padding:12px; }
+  #decide label { display:block; font:14px system-ui,sans-serif; color:#5f5a52; }
+  #decide input, #decide select { width:100%; font:16px system-ui,sans-serif; padding:6px 8px; border:1px solid #cfc7b6; border-radius:6px; background:#fff; }
+  #decide .calc { margin:10px 0 0; font:15px system-ui,sans-serif; color:#22201c; }
+  #decide .calc b { color:#2f5d50; }
+  #decide .br { background:#fff; border:1px solid #e2ddd3; border-radius:8px; padding:12px 14px; margin:12px 0; }
+  #decide .br.fit { border:2px solid #2f5d50; }
+  #decide .br h3 { font-size:17px; margin:0 0 4px; }
+  #decide .fitnote { display:none; font:13px system-ui,sans-serif; color:#2f5d50; }
+  #decide .br.fit .fitnote { display:inline; }
+  #decide .row { margin:6px 0; }
+  #decide .row b { font:13px system-ui,sans-serif; text-transform:uppercase; letter-spacing:.04em; color:#5f5a52; display:block; }
+  #decide ul { margin:4px 0; padding-left:18px; }
+  #decide .src { font-size:13px; color:#5f5a52; }
+  #decide .fine { font:13px system-ui,sans-serif; color:#5f5a52; margin-top:14px; }
+</style>
+<h2>Your decision</h2>
+<p class="q" id="dq"></p>
+<div class="params" id="dparams"></div>
+<div class="calc" id="dcalc"></div>
+<div id="dbranches"></div>
+<p class="fine">Every path is shown, whatever you enter. A green border means it fits the numbers you typed. That's the page's guess, not advice. "Not now" is always a path, and it costs nothing to take. Each fact has its source so you can check it. What you type stays on this page and is never sent or saved.</p>
+</section>
+<script>
+(function(){
+  const S = {"question":"Two people, one thing to decide. Which kind of agreement?","params":[{"id":"months","label":"Months working together","def":3},{"id":"times","label":"Times this has come up","def":2},{"id":"stakes","label":"How much rides on it","options":["small","medium","large"],"def":"medium"},{"id":"alt","label":"Your best option without an agreement","options":["a good one","a poor one","none"],"def":"a poor one"}],"calcs":[],"branches":[{"name":"Agree now, in writing","fitsIf":"times<=1","fits":"It is new, and you both see the facts the same way.","costs":"Ten minutes, and saying the hard part out loud.","known":[{"t":"Unclear roles are linked to lower satisfaction and performance and to more strain (meta-analyses, moderate effects).","src":"Gilboa et al., via Lancaster","url":"https://eprints.lancs.ac.uk/id/eprint/45119","date":"2008"},{"t":"Principled negotiation: separate the people from the problem, focus on interests, invent options, use fair criteria. A practitioner book, not a study.","src":"Fisher & Ury","url":"https://www.pon.harvard.edu/daily/negotiation-skills-daily/principled-negotiation","date":"1981"},{"t":"No solid study was found on written two-person agreements as such. Not confirmed.","src":"research note, 2026-12-03"}],"first":"Each writes the three answers alone, then compare."},{"name":"Agree for a trial period","fitsIf":"stakes!=='small' && months<6","fits":"It matters, and you have worked together {months} months.","costs":"A second conversation at the end of the trial.","known":[{"t":"No solid study was found on trial periods in two-person agreements. Not confirmed.","src":"research note, 2026-12-03"}],"first":"Set the end date and the one thing you will both look at then."},{"name":"Agree to disagree, and keep talking","fitsIf":"times>=3","fits":"It has come up {times} times and may not settle.","costs":"Living with it, and checking in on it.","known":[{"t":"Gottman reports that 69% of couples’ conflicts are \"perpetual\"; what matters is keeping a dialogue going. Institute material, not a peer-reviewed paper.","src":"Gottman Institute","url":"https://www.gottman.com/blog/managing-conflict-solvable-vs-perpetual-problems/","date":"undated"},{"t":"A repair attempt works or fails mostly by how the other person takes it. Institute material.","src":"Gottman Institute","url":"https://www.gottman.com/blog/repair-attempts-the-secret-weapon-of-emotionally-connected-couples/","date":"undated"}],"first":"Write down what you both agree you disagree on, in one line each."},{"name":"Step apart on this","fitsIf":"alt==='a good one' && times>=3","fits":"You each have a good option without the other, and it keeps coming back.","costs":"What you were doing together on this.","known":[{"t":"An agreement is worth taking only if it beats your best alternative (BATNA). Sebenius notes limits to the idea.","src":"Sebenius, Harvard","url":"https://dash.harvard.edu/bitstream/handle/1/30011594/sebenius_BATNAs-in-negotiation.pdf","date":"2017"},{"t":"No solid study was found on stepping apart on one issue. Not confirmed.","src":"research note, 2026-12-03"}],"first":"Say what you are stepping apart from, and what stays as it is."}],"notnow":{"name":"Not now","fits":"Any time. Nothing here has to be decided today.","costs":"Nothing. Neither of you owes an agreement today.","known":[],"first":"Close this page. It will be the same when you come back."}};
+  const $ = id => document.getElementById(id);
+  $('dq').textContent = S.question;
+  const vals = {};
+  const box = $('dparams');
+  S.params.forEach(p => {
+    const w = document.createElement('div');
+    const l = document.createElement('label'); l.textContent = p.label; l.htmlFor = 'p_'+p.id;
+    let el;
+    if (p.options) { el = document.createElement('select'); p.options.forEach(o => { const op = document.createElement('option'); op.value = o; op.textContent = o; el.appendChild(op); }); el.value = p.def; }
+    else { el = document.createElement('input'); el.type = p.type || 'number'; el.value = p.def; if (el.type === 'number') { el.min = 0; el.inputMode = 'decimal'; } }
+    el.id = 'p_'+p.id; el.addEventListener('input', render);
+    w.appendChild(l); w.appendChild(el); box.appendChild(w);
+  });
+  function read(){ S.params.forEach(p => { const v = $('p_'+p.id).value; vals[p.id] = (p.options || p.type === 'text') ? v : (parseFloat(v) || 0); }); }
+  function ev(expr){ try { const f = new Function(...Object.keys(vals), 'return (' + expr + ');'); return f(...Object.values(vals)); } catch(e) { return ''; } }
+  function fill(t){ return String(t).replace(/\{([a-zA-Z_]\w*)\}/g, (m,k) => { const v = vals[k]; if (v === undefined) return m; return typeof v === 'number' ? (Math.round(v*10)/10).toLocaleString() : v; }); }
+  function esc(s){ return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+  function render(){
+    read();
+    (S.calcs||[]).forEach(c => { vals[c.id] = ev(c.expr); });
+    $('dcalc').innerHTML = (S.calcs||[]).map(c => esc(c.label) + ': <b>' + esc(fill('{'+c.id+'}')) + '</b>').join(' &nbsp;·&nbsp; ');
+    const all = S.branches.concat([S.notnow]);
+    $('dbranches').innerHTML = all.map(b => {
+      const fit = b.fitsIf ? !!ev(b.fitsIf) : false;
+      const known = (b.known||[]).map(k => '<li>' + esc(fill(k.t)) + (k.url ? ' <span class="src">(<a href="' + k.url + '">' + esc(k.src) + '</a>' + (k.date ? ', ' + esc(k.date) : '') + ')</span>' : (k.src ? ' <span class="src">(' + esc(k.src) + ')</span>' : '')) + '</li>').join('');
+      return '<div class="br' + (fit ? ' fit' : '') + '"><h3>' + esc(fill(b.name)) + ' <span class="fitnote">· fits what you entered</span></h3>'
+        + '<div class="row"><b>When it fits</b>' + esc(fill(b.fits)) + '</div>'
+        + '<div class="row"><b>What it costs</b>' + esc(fill(b.costs)) + '</div>'
+        + (known ? '<div class="row"><b>What’s known</b><ul>' + known + '</ul></div>' : '')
+        + '<div class="row"><b>First step</b>' + esc(fill(b.first)) + '</div></div>';
+    }).join('');
+  }
+  render();
+})();
+</script>
+</main>
+
+<script type="application/json" id="setup">{"id":"format","thing":"","parties":["",""],"corners":[{"name":"What it's for","q":"What does this need to do, and for how long?"},{"name":"What's off the table","q":"What won't you do, change, or spend on this?"},{"name":"What done looks like","q":"What does finished look like, and who says it's done?"}],"known":[]}</script>
+<script>
+(function(){
+  var EMBED=JSON.parse(document.getElementById('setup').textContent);
+  var KEY='twin-tetra2:'+EMBED.id;
+  function three(v){ return [v,v,v]; }
+  function fresh(){
+    return { step:'name', mode:'', me:'', set:JSON.parse(JSON.stringify(EMBED)),
+      own:{A:three(''),B:three('')},        // inside: each person's own answer
+      rec:{A:three(''),B:three('')},        // outside: rec.A = A's understanding of B
+      conf:{A:three(''),B:three('')},       // conf.B[j] = the exact words of rec.A[j] that B confirmed
+      notq:{A:three(''),B:three('')},       // notq.B[j] = what B says is missing from rec.A[j]
+      done:{A:false,B:false},
+      face:[0,1,2].map(function(){ return {text:'',t:0,held:{A:'',B:''}}; }) };
+  }
+  var S; try{ S=JSON.parse(localStorage.getItem(KEY)); }catch(e){}
+  if(!S||!S.set||!S.face||!S.rec) S=fresh();
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function has(t){ return !!(t&&String(t).trim()); }
+  function nm(s){ var i=s==='A'?0:1; return S.set.parties[i] || (i===0?'First person':'Second person'); }
+  function other(s){ return s==='A'?'B':'A'; }
+  function room(){ return S.mode==='room'; }
+  // X understood: X's understanding by the other person, confirmed by X, in its current words
+  function understood(j,X){ var r=S.rec[other(X)][j]; return has(r) && S.conf[X][j]===r; }
+  function unlocked(j){ return understood(j,'A') && understood(j,'B'); }
+  function heldBy(j,s){ var f=S.face[j]; return has(f.text) && f.held[s]===f.text; }
+  function joined(j){ return unlocked(j) && heldBy(j,'A') && heldBy(j,'B'); }
+  function nJoined(){ return [0,1,2].filter(joined).length; }
+
+  // ---------- shape ----------
+  var PA=[48,120], PB=[472,120], V=[[260,26],[214,214],[306,214]];
+  function drawShape(){
+    var l=function(p,q,c){ return '<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" class="'+c+'"/>'; };
+    var poly=function(pts,c){ return '<polygon points="'+pts.map(function(p){return p.join(',');}).join(' ')+'" class="'+c+'"/>'; };
+    var n=nJoined(), o='<svg viewBox="0 0 520 250" role="img" aria-label="Two tetrahedra sharing a face">';
+    // outer faces: one per corner on each side, lit by that side's understanding of the other
+    [0,1,2].forEach(function(i){ var k=(i+1)%3;
+      o+=poly([PA,V[i],V[k]],(has(S.rec.A[i])?'ra':'')+(understood(i,'B')?' ok':''));
+      o+=poly([PB,V[i],V[k]],(has(S.rec.B[i])?'rb':'')+(understood(i,'A')?' ok':''));
+    });
+    o+=poly(V,'shared'+(n===3?' on':''));
+    V.forEach(function(v,i){ o+=l(PA,v,has(S.own.A[i])?'a':''); o+=l(PB,v,has(S.own.B[i])?'b':''); });
+    [[0,1],[1,2],[0,2]].forEach(function(e){ o+=l(V[e[0]],V[e[1]],joined(e[0])&&joined(e[1])?'f':''); });
+    o+='<circle cx="48" cy="120" r="9" class="apa"/><circle cx="472" cy="120" r="9" class="apb"/>';
+    V.forEach(function(v,i){ o+='<circle cx="'+v[0]+'" cy="'+v[1]+'" r="8" class="'+(joined(i)?'on':'')+'"/>'; });
+    o+='<text x="48" y="148" text-anchor="middle">'+esc(nm('A'))+'</text><text x="472" y="148" text-anchor="middle">'+esc(nm('B'))+'</text>';
+    o+='<text x="260" y="14" text-anchor="middle">'+esc(S.set.corners[0].name)+'</text>';
+    o+='<text x="202" y="240" text-anchor="end">'+esc(S.set.corners[1].name)+'</text>';
+    o+='<text x="318" y="240">'+esc(S.set.corners[2].name)+'</text>';
+    $('shape').innerHTML=o+'</svg>';
+    var u=[0,1,2].filter(unlocked).length;
+    $('state').textContent = n===3 ? 'Held by both at all three corners. The shared face is whole.'
+      : n>0 ? 'Held by both at '+n+' corner'+(n===1?'':'s')+'. '+(3-n)+' still open.'
+      : u>0 ? 'Understood both ways at '+u+' corner'+(u===1?'':'s')+'. Now find words you both hold.'
+      : 'Two separate positions. Nothing is shared yet.';
+  }
+
+  // ---------- progress ----------
+  function renderProgress(){
+    var steps = S.mode==='remote'
+      ? [['name','Name it'],['answer','Your side'],['send','Send'],['agree','Understand, agree'],['closed','Closed']]
+      : [['name','Name it'],['answerA',nm('A')],['answerB',nm('B')],['agree','Understand, agree'],['closed','Closed']];
+    var cur = S.step==='answer' ? (S.mode==='remote'?'answer':(S.me==='A'?'answerA':'answerB')) : S.step;
+    $('progress').innerHTML=steps.map(function(s){ return '<span class="'+(s[0]===cur?'on':'')+'">'+esc(s[1])+'</span>'; }).join('');
+  }
+  function show(step){ S.step=step; save(); render(); window.scrollTo(0,0); }
+
+  // ---------- 1 · name ----------
+  function renderName(){
+    $('thing').value=S.set.thing||''; $('nA').value=S.set.parties[0]||''; $('nB').value=S.set.parties[1]||'';
+    $('editQ').innerHTML=S.set.corners.map(function(c,j){
+      return '<div class="two"><div><label>Corner '+(j+1)+'</label><input data-cn="'+j+'" value="'+esc(c.name)+'"></div><div><label>Its question</label><input data-cq="'+j+'" value="'+esc(c.q)+'"></div></div>'; }).join('');
+    renderKnown();
+  }
+  function knownRows(){ return S.set.known.filter(function(k){ return has(k.item)||has(k.detail); }); }
+  function knownTable(){
+    var r=knownRows(); if(!r.length) return '';
+    return '<label>Facts on the table</label><table class="known"><tr><th>What</th><th>Details</th><th>Time or cost</th><th>Offered by</th></tr>'+
+      r.map(function(k){ return '<tr><td>'+esc(k.item)+'</td><td>'+esc(k.detail)+(has(k.needs)?'<br><span class="note">Needs: '+esc(k.needs)+'</span>':'')+'</td><td>'+esc(k.amount)+'</td><td>'+esc(k.by)+'</td></tr>'; }).join('')+'</table>';
+  }
+  function renderKnown(){
+    $('knownShow').innerHTML=knownTable();
+    $('kRows').innerHTML=S.set.known.map(function(k,i){
+      return '<div class="two"><div><label>What</label><input data-k="'+i+'" data-f="item" value="'+esc(k.item)+'"></div><div><label>Time or cost</label><input data-k="'+i+'" data-f="amount" value="'+esc(k.amount)+'"></div></div>'+
+             '<div class="two"><div><label>Details</label><input data-k="'+i+'" data-f="detail" value="'+esc(k.detail)+'"></div><div><label>Offered by</label><input data-k="'+i+'" data-f="by" value="'+esc(k.by)+'"></div></div>'; }).join('');
+  }
+  $('s-name').addEventListener('input',function(e){
+    var t=e.target;
+    if(t.id==='thing') S.set.thing=t.value;
+    else if(t.id==='nA') S.set.parties[0]=t.value;
+    else if(t.id==='nB') S.set.parties[1]=t.value;
+    else if(t.hasAttribute('data-cn')) S.set.corners[+t.getAttribute('data-cn')].name=t.value;
+    else if(t.hasAttribute('data-cq')) S.set.corners[+t.getAttribute('data-cq')].q=t.value;
+    else if(t.hasAttribute('data-k')){ S.set.known[+t.getAttribute('data-k')][t.getAttribute('data-f')]=t.value; $('knownShow').innerHTML=knownTable(); }
+    else return;
+    save(); drawShape();
+  });
+  function toggle(id){ $(id).classList.toggle('hidden'); }
+  $('tQ').onclick=function(){ toggle('editQ'); };
+  $('tK').onclick=function(){ toggle('editK'); if(!S.set.known.length){ S.set.known.push({item:'',detail:'',amount:'',needs:'',by:''}); renderKnown(); } };
+  $('kAdd').onclick=function(){ S.set.known.push({item:'',detail:'',amount:'',needs:'',by:''}); save(); renderKnown(); };
+  $('tP').onclick=function(){ toggle('pasteIn'); };
+  function newId(){ return 'tt-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8); }
+  $('startRoom').onclick=function(){ S.mode='room'; S.me='A'; S.set.id=newId(); show('answer'); };
+  $('startRemote').onclick=function(){ S.mode='remote'; S.me='A'; S.set.id=newId(); show('answer'); };
+
+  // ---------- 2 · your side ----------
+  function renderAnswer(){
+    var me=S.me, th=nm(other(me));
+    $('ansTitle').textContent = room() ? nm(me)+', your side' : 'Your side';
+    $('ansStep').textContent = (room()
+      ? (me==='A' ? 'Just you for now. '+th+' won’t see this until you’ve both answered. ' : 'Just you. '+nm('A')+'’s side stays hidden until you’re done. ')
+      : (S.done[other(me)] ? th+' has already answered. You’ll see their side once you’re done. ' : 'Then you’ll send it to '+th+'. '))
+      +'For each question, write your own answer, and then what you think '+th+' needs there, as you understand it. Short answers are fine.';
+    $('ansQs').innerHTML=S.set.corners.map(function(c,j){
+      return '<p class="q"><b>'+esc(c.name)+'.</b> '+esc(c.q)+'</p>'+
+        '<p class="sub">Yours</p><textarea data-own="'+j+'">'+esc(S.own[me][j])+'</textarea>'+
+        '<p class="sub">What you think '+esc(th)+' needs here, as you understand it</p><textarea data-rec="'+j+'">'+esc(S.rec[me][j])+'</textarea>';
+    }).join('');
+    $('ansDone').textContent = room() ? (me==='A' ? 'Done. Hand it to '+th : 'Done. Look together') : (S.done[other(me)] ? 'Done. See both sides' : 'Done. Send it');
+  }
+  $('ansQs').addEventListener('input',function(e){
+    var t=e.target, j;
+    if((j=t.getAttribute('data-own'))!==null) S.own[S.me][+j]=t.value;
+    else if((j=t.getAttribute('data-rec'))!==null) S.rec[S.me][+j]=t.value;
+    else return;
+    save(); drawShape();
+  });
+  $('ansDone').onclick=function(){
+    S.done[S.me]=true;
+    if(room()){ if(S.me==='A'){ S.me='B'; show('answer'); } else { prefill(); show('agree'); } }
+    else { if(S.done[other(S.me)]){ prefill(); show('agree'); } else show('send'); }
+  };
+  function prefill(){ // where both own answers already match word for word, start the wording there
+    [0,1,2].forEach(function(j){ var a=(S.own.A[j]||'').trim(), b=(S.own.B[j]||'').trim();
+      if(!has(S.face[j].text) && has(a) && a.toLowerCase()===b.toLowerCase()){ S.face[j].text=a; S.face[j].t=Date.now(); } });
+  }
+
+  // ---------- 3 · send / bring in ----------
+  function b64(s){ return btoa(unescape(encodeURIComponent(s))); }
+  function unb64(s){ return decodeURIComponent(escape(atob(s))); }
+  function copyText(txt,done){
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(done,function(){
+      var t=document.createElement('textarea'); t.value=txt; document.body.appendChild(t); t.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ alert('Copy didn’t work here. Select the message and copy it by hand:\n\n'+txt); } t.remove();
+    });
+  }
+  function message(){
+    var me=S.me;
+    var payload={v:3,set:S.set,from:me,own:S.own[me],rec:S.rec[me],conf:S.conf[me],notq:S.notq[me],done:S.done[me],
+      face:S.face.map(function(f){ return {text:f.text,t:f.t,held:f.held[me]}; })};
+    var intro = S.step==='send'
+      ? nm(me)+' sent you a Twin Tetra'+(has(S.set.thing)?' on: '+S.set.thing:'')+'. It takes about five minutes.'
+      : nm(me)+' sent back the Twin Tetra'+(has(S.set.thing)?' on: '+S.set.thing:'')+'.';
+    return [intro,'','To open it: open the Twin Tetra file, tap "Someone sent you one? Paste it", and paste this whole message.',
+      '','---BEGIN---',b64(JSON.stringify(payload)),'---END---'].join('\n');
+  }
+  function renderSend(){
+    $('sendTitle').textContent='Send it to '+nm(other(S.me));
+    $('sendStep').textContent='Copy the message and send it any way you like: text, email, or chat. Send the Twin Tetra file too if they don’t have it. Your side stays hidden from them until they’ve filled in theirs.';
+  }
+  $('send').onclick=function(){ copyText(message(),function(){ $('sendNote').textContent='Copied. Send it to '+nm(other(S.me))+'.'; }); };
+  $('sendBack').onclick=function(){ copyText(message(),function(){ $('agreeNote').textContent='Copied. Send it to '+nm(other(S.me))+'.'; }); };
+  function bringIn(text,noteId){
+    var m=/---BEGIN---\s*([A-Za-z0-9+\/=\s]+?)\s*---END---/.exec(text||''), d;
+    try{ d=JSON.parse(unb64(m[1].replace(/\s+/g,''))); if(d.v!==3) throw 0; }catch(e){ $(noteId).textContent='That couldn’t be read. Paste the whole message, including the BEGIN and END lines, from the same version of the file.'; return; }
+    var th=d.from;
+    if(S.mode==='remote' && S.set.id===d.set.id){
+      if(th===S.me){ $(noteId).textContent='That’s the one you sent. Paste the one they sent back.'; return; }
+    } else { S=fresh(); S.mode='remote'; S.me=other(th); S.set=d.set; }
+    S.own[th]=d.own; S.rec[th]=d.rec; S.conf[th]=d.conf; S.notq[th]=d.notq; S.done[th]=!!d.done;
+    (d.face||[]).forEach(function(f,j){ if(f.t>S.face[j].t){ S.face[j].text=f.text; S.face[j].t=f.t; } S.face[j].held[th]=f.held||''; });
+    if(!S.done[S.me]) show('answer');
+    else { prefill(); show(nJoined()===3?'closed':'agree'); }
+  }
+  $('bring0').onclick=function(){ bringIn($('incoming0').value,'bringNote0'); };
+  $('bring').onclick=function(){ bringIn($('incoming').value,'bringNote'); };
+  $('bring2').onclick=function(){ bringIn($('incoming2').value,'bringNote2'); };
+
+  // ---------- 4 · understand, then agree ----------
+  function recogBlock(j,writer){ // writer's understanding of the other; the other confirms
+    var subj=other(writer), r=S.rec[writer][j], ok=understood(j,subj), nq=S.notq[subj][j];
+    var canConfirm = room() || S.me===subj, canEdit = room() || S.me===writer;
+    var h='<div class="recog '+(writer==='A'?'pa':'pb')+'"><small class="note" style="margin:0">'+esc(nm(writer))+'’s understanding of '+esc(nm(subj))+'</small>';
+    h+= canEdit ? '<textarea data-rw="'+writer+'" data-j="'+j+'">'+esc(r)+'</textarea>' : '<div class="said">'+(has(r)?esc(r):'<span class="blank">Nothing written yet</span>')+'</div>';
+    if(has(r)){
+      if(canConfirm) h+='<label class="check"><input type="checkbox" data-conf="'+subj+'" data-j="'+j+'"'+(ok?' checked':'')+'> '+(room()?esc(nm(subj))+': y':'Y')+'es, that’s me</label>';
+      else h+='<p class="held">'+(ok?'<span class="ok">'+esc(nm(subj))+' says that’s them.</span>':esc(nm(subj))+' hasn’t confirmed this yet.')+'</p>';
+      if(!ok){
+        if(canConfirm) h+='<label class="sub">'+(room()?esc(nm(subj))+', w':'W')+'hat’s missing, if it’s not quite you</label><input data-nq="'+subj+'" data-j="'+j+'" value="'+esc(nq)+'">';
+        else if(has(nq)) h+='<p class="held">'+esc(nm(subj))+' says what’s missing: '+esc(nq)+'</p>';
+      }
+    }
+    return h+'</div>';
+  }
+  function renderAgree(){
+    $('agreeStep').textContent = room()
+      ? 'First, each of you reads the other’s understanding of you and confirms it, or says what’s missing so they can change it. Once you’ve both been understood at a corner, write the words you both hold there.'
+      : 'Confirm their understanding of you, or say what’s missing. Change yours if they said something was missing. A corner’s wording opens once you’ve each been understood there. Send it back after each round.';
+    $('corners').innerHTML=S.set.corners.map(function(c,j){
+      var own=function(s){ var t=S.own[s][j]; return '<div class="side '+(s==='A'?'pa':'pb')+'"><small>'+esc(nm(s))+'’s own</small>'+(has(t)?esc(t):'<span class="blank">No answer</span>')+'</div>'; };
+      var f=S.face[j], u=unlocked(j), checks;
+      if(room()) checks='<label class="check"><input type="checkbox" data-both="'+j+'"'+(joined(j)?' checked':'')+(u&&has(f.text)?'':' disabled')+'> We both hold this</label>';
+      else checks='<label class="check"><input type="checkbox" data-mine="'+j+'"'+(heldBy(j,S.me)?' checked':'')+(u&&has(f.text)?'':' disabled')+'> I hold this</label><p class="held" data-hn="'+j+'">'+heldNote(j)+'</p>';
+      return '<div class="corner" data-corner="'+j+'"><h3>'+esc(c.name)+'</h3><p class="note" style="margin:0 0 6px">'+esc(c.q)+'</p>'+
+        '<div class="pair">'+own('A')+own('B')+'</div>'+
+        '<div class="pair">'+recogBlock(j,'A')+recogBlock(j,'B')+'</div>'+
+        '<div class="actions no-print" style="margin-top:8px"><button class="small" data-use="A" data-j="'+j+'"'+(u?'':' disabled')+'>Start from '+esc(nm('A'))+'’s</button><button class="small" data-use="B" data-j="'+j+'"'+(u?'':' disabled')+'>Start from '+esc(nm('B'))+'’s</button></div>'+
+        '<label for="w'+j+'">The words you both hold</label><textarea id="w'+j+'" data-w="'+j+'"'+(u?'':' disabled')+'>'+esc(f.text)+'</textarea>'+
+        (u?'':'<p class="lock">Opens once each of you has confirmed the other understood you here.</p>')+checks+'</div>';
+    }).join('');
+    document.querySelectorAll('.remoteOnly').forEach(function(el){ el.classList.toggle('hidden',room()); });
+    $('sendBack').classList.toggle('hidden',room());
+    updateClose();
+  }
+  function heldNote(j){ var th=other(S.me);
+    return esc(nm(th))+(heldBy(j,th)?' holds these words.':(has(S.face[j].held[th])?' held earlier words. They changed since.':' hasn’t checked these words yet.')); }
+  function updateClose(){
+    var n=nJoined();
+    $('close').textContent = n===3 ? 'Close it' : 'Close it with '+(3-n)+' corner'+(3-n===1?'':'s')+' open';
+    $('close').disabled = S.mode==='remote' && n<3;
+    if(S.mode==='remote' && n<3) $('agreeNote').textContent='It closes once you both hold all three. Send it back after your changes.';
+  }
+  function refreshCorner(j){ // re-render one corner without losing the field being typed in
+    var act=document.activeElement, id=act&&act.id, sel=act&&act.selectionStart;
+    var key=act&&(act.getAttribute('data-rw')?['rw',act.getAttribute('data-rw')]:act.getAttribute('data-nq')?['nq',act.getAttribute('data-nq')]:null);
+    renderAgree();
+    var el = id ? $(id) : key ? document.querySelector('[data-'+key[0]+'="'+key[1]+'"][data-j="'+j+'"]') : null;
+    if(el){ el.focus(); try{ el.setSelectionRange(sel,sel); }catch(e){} }
+  }
+  $('corners').addEventListener('input',function(e){
+    var t=e.target, j;
+    if((j=t.getAttribute('data-w'))!==null){ var f=S.face[+j]; f.text=t.value; f.t=Date.now(); if(room()){ f.held.A=f.held.B=''; } }
+    else if(t.hasAttribute('data-rw')){ j=t.getAttribute('data-j'); S.rec[t.getAttribute('data-rw')][+j]=t.value; }
+    else if(t.hasAttribute('data-nq')){ j=t.getAttribute('data-j'); S.notq[t.getAttribute('data-nq')][+j]=t.value; save(); return; }
+    else return;
+    save(); drawShape(); refreshCorner(+j);
+  });
+  $('corners').addEventListener('click',function(e){
+    var s=e.target.getAttribute('data-use'); if(!s) return;
+    var j=+e.target.getAttribute('data-j'); S.face[j].text=S.own[s][j]||''; S.face[j].t=Date.now(); if(room()){ S.face[j].held.A=S.face[j].held.B=''; }
+    save(); drawShape(); renderAgree(); $('w'+j).focus();
+  });
+  $('corners').addEventListener('change',function(e){
+    var t=e.target, j=t.getAttribute('data-j'), x;
+    if((x=t.getAttribute('data-conf'))!==null){ S.conf[x][+j]=t.checked?S.rec[other(x)][+j]:''; if(t.checked) S.notq[x][+j]=''; }
+    else if((j=t.getAttribute('data-both'))!==null){ var f=S.face[+j]; f.held.A=f.held.B=t.checked?f.text:''; }
+    else if((j=t.getAttribute('data-mine'))!==null){ S.face[+j].held[S.me]=t.checked?S.face[+j].text:''; }
+    else return;
+    save(); drawShape(); renderAgree();
+  });
+  $('close').onclick=function(){ show('closed'); };
+
+  // ---------- 5 · closed ----------
+  function resultText(){
+    var n=nJoined(), lines=[(has(S.set.thing)?S.set.thing:'What we decided'),''];
+    S.set.corners.forEach(function(c,j){ lines.push(c.name+': '+(joined(j)?S.face[j].text:'(still open)')); });
+    lines.push('', 'Held by '+nm('A')+' and '+nm('B')+', '+new Date().toLocaleDateString()+'.');
+    lines.push(n===3?'Anything added after this is a new agreement, made on its own terms.':'Not closed yet: '+(3-n)+' corner'+(3-n===1?'':'s')+' still open.');
+    return lines.join('\n');
+  }
+  function renderClosed(){
+    $('closedTitle').textContent = nJoined()===3 ? 'Closed. Here’s what you both hold.' : 'Here’s where it stands.';
+    $('result').textContent=resultText();
+    $('sendFinal').classList.toggle('hidden',S.mode!=='remote');
+  }
+  $('copy').onclick=function(){ copyText(resultText(),function(){ $('status').textContent='Copied.'; }); };
+  $('sendFinal').onclick=function(){ copyText(message(),function(){ $('status').textContent='Copied. Send it to '+nm(other(S.me))+' so they have the closed version too.'; }); };
+  $('back').onclick=function(){ show('agree'); };
+  $('fresh').onclick=function(){ if(confirm('Start a new one? This one will be cleared from this browser.')){ S=fresh(); save(); render(); } };
+
+  function render(){
+    ['name','answer','send','agree','closed'].forEach(function(s){ $('s-'+s).classList.toggle('hidden',S.step!==s); });
+    if(S.step==='name') renderName();
+    if(S.step==='answer') renderAnswer();
+    if(S.step==='send') renderSend();
+    if(S.step==='agree') renderAgree();
+    if(S.step==='closed') renderClosed();
+    renderProgress(); drawShape();
+  }
+  render();
+})();
+</script>
+</body>
+</html>

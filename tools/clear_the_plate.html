@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clear the Plate</title>
+<style>
+:root{
+  --bg:#faf8f4;--card:#ffffff;--ink:#23211d;--soft:#5f5b53;--faint:#8b867c;
+  --line:#e2ddd3;--accent:#2f6b5a;--accent-bg:#e4f1ec;--warn:#8a5a12;--warn-bg:#f8eedb;
+  --chip:#f1eee7;--radius:10px;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1b1a18;--card:#24231f;--ink:#ece8df;--soft:#bdb7ab;--faint:#8f897e;
+  --line:#3a3832;--accent:#7cc4ad;--accent-bg:#1f3a32;--warn:#e7b867;--warn-bg:#3a2f1c;--chip:#2e2c27;}}
+:root[data-theme="dark"]{
+  --bg:#1b1a18;--card:#24231f;--ink:#ece8df;--soft:#bdb7ab;--faint:#8f897e;
+  --line:#3a3832;--accent:#7cc4ad;--accent-bg:#1f3a32;--warn:#e7b867;--warn-bg:#3a2f1c;--chip:#2e2c27;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+main{max-width:760px;margin:0 auto;padding:28px 16px 64px}
+h1{font:500 30px/1.2 var(--serif);margin:0 0 6px}
+h2{font:500 21px/1.3 var(--serif);margin:0 0 4px}
+.lede{color:var(--soft);margin:0 0 20px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 18px}
+.step{font-size:13px;color:var(--faint);letter-spacing:.02em;margin:0 0 2px}
+.hint{color:var(--soft);font-size:14px;margin:4px 0 12px}
+textarea,input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:9px 11px}
+textarea{min-height:110px;resize:vertical}
+label{display:block;font-size:14px;color:var(--soft);margin:10px 0 4px}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:var(--radius);padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--faint)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--card)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.item{border-top:1px solid var(--line);padding:12px 0}
+.item:first-child{border-top:0}
+.item-text{font-weight:500;margin:0 0 8px;word-break:break-word}
+.choices{display:flex;flex-wrap:wrap;gap:6px}
+.choices button[aria-pressed="true"]{background:var(--accent-bg);border-color:var(--accent);color:var(--ink)}
+.small{font-size:13px;color:var(--faint)}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:var(--bg)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--chip);border-radius:var(--radius);padding:12px;font:13px/1.55 ui-monospace,Consolas,monospace;margin:10px 0 0}
+.empty{color:var(--faint);font-style:italic;margin:6px 0}
+.tally{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 10px;font-size:14px;color:var(--soft)}
+.tally b{color:var(--ink);font-weight:500}
+.quiet{color:var(--warn);background:var(--warn-bg);border-radius:6px;padding:1px 7px;font-size:13px}
+.back{color:var(--accent);background:var(--accent-bg);border-radius:6px;padding:1px 7px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{text-align:left;padding:7px 6px;border-top:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--soft);border-top:0}
+footer{color:var(--faint);font-size:13px;text-align:center;margin-top:24px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media print{button,.noprint{display:none!important}section{break-inside:avoid;border:0;padding:0 0 12px}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<main>
+<div style="font:15px/1.5 system-ui,sans-serif;background:#f3efe6;color:#22201c;border:1px solid #ddd5c4;border-radius:8px;padding:12px 14px;margin:0 0 20px">
+  <div style="font-size:14px"><a href="../toolkits.html">&larr; Toolkits</a> · Our Shared Gifts</div>
+  <div style="font-weight:600">Clear the Plate</div>
+  <div>Get things off your plate without adding new ones.</div>
+  <div style="color:#5f5a52;font-size:14px">About 15 minutes. Yours as a gift: use it, change it, pass it on, with nothing owed. Nothing you type is sent or saved anywhere. The decision page is at the end: <a href="#decide">go to it</a>.</div>
+</div>
+
+<h1>Clear the Plate</h1>
+<p class="lede">A page for getting things off your plate without adding new ones. Five steps. It works with pen-and-paper honesty or with an AI helping. Whatever you type stays in this browser and is never sent anywhere.</p>
+
+<section id="s1">
+<p class="step">Step 1 · Empty it</p>
+<h2>Everything on the plate</h2>
+<p class="hint">One thing per line. Big or small, home or work. Don't sort yet.</p>
+<textarea id="dump" placeholder="Fix the gate latch&#10;Garden beds for spring&#10;Reply to the partnership email&#10;Edit every article before it goes out"></textarea>
+<div class="row" style="margin-top:10px"><button class="primary" id="addBtn">Put these on the plate</button><span class="small" id="count"></span></div>
+</section>
+
+<section id="s2">
+<p class="step">Step 2 · One look at each</p>
+<h2>Where does each thing go?</h2>
+<p class="hint">Pick one place for each. Ask yourself whether it's interesting or necessary, and whether it's really yours to carry.</p>
+<div class="small" style="margin-bottom:8px">
+<b>Mine</b>: I keep it, and only I can do it. · <b>Hand it off</b>: someone else can carry it. · <b>Build it once</b>: it keeps coming back, so set it up so it stops landing on me. · <b>Not now</b>: comes back on a date. · <b>Let it go</b>: it was never necessary.
+</div>
+<div id="items"><p class="empty">Nothing on the plate yet.</p></div>
+</section>
+
+<section id="s3">
+<p class="step">Step 3 · Hand it off well</p>
+<h2>A handoff that holds</h2>
+<p class="hint">For each thing you're handing off or building once. Four answers make a handoff someone can pick up without coming back to ask you. You can write in the gaps or leave them blank.</p>
+<div id="handoffs"><p class="empty">Mark something "Hand it off" or "Build it once" in step 2.</p></div>
+</section>
+
+<section id="s4">
+<p class="step">Step 4 · What went out, what came back</p>
+<h2>Out and back</h2>
+<p class="hint">Log what you send or start: a pitch, a request, a post, a hire. Mark it when something comes back. Silence is recorded with a date, as a fact, not a failure. You'll see where your effort returns. Nothing here is scored.</p>
+<div class="grid2">
+<div><label for="oWhat">What went out</label><input id="oWhat" placeholder="Partnership pitch"></div>
+<div><label for="oTo">To whom, or where</label><input id="oTo" placeholder="Name, list, or platform"></div>
+</div>
+<div class="row" style="margin-top:10px"><button id="oAdd">Log it</button></div>
+<div class="tally" id="tally"></div>
+<div id="outs"></div>
+</section>
+
+<section id="s5">
+<p class="step">Step 5 · If you use an AI</p>
+<h2>Prompts that draft, never decide</h2>
+<p class="hint">Each button copies a prompt with your list already in it. Paste it into the AI you already use. These prompts tell it to draft and stop: it doesn't act, send, or decide anything for you. Skip this step and the page still works.</p>
+<div class="row">
+<button data-prompt="sort">Help me sort my plate</button>
+<button data-prompt="handoff">Turn my handoffs into messages</button>
+<button data-prompt="stop">What could I stop doing?</button>
+<button data-prompt="room">Audit one room, not me</button>
+</div>
+<pre id="promptOut" class="noprint" hidden></pre>
+</section>
+
+<section id="s6">
+<p class="step">Rhythm</p>
+<h2>One look a week</h2>
+<p class="hint">Come back once a week, not every day. The page shows when you last looked and which "Not now" dates have arrived.</p>
+<p id="rhythm" class="small"></p>
+<div class="row noprint">
+<button id="looked">I looked today</button>
+<button id="exportBtn">Save a copy (file)</button>
+<label class="small" style="margin:0;display:inline-flex;align-items:center;gap:6px;cursor:pointer"><span style="text-decoration:underline">Open a saved copy</span><input type="file" id="importFile" accept="application/json" style="display:none"></label>
+<button onclick="window.print()">Print</button>
+<button id="clearBtn">Start over</button>
+</div>
+</section>
+
+<footer>Built from Setting the Floor, by Kevin Mears. Free to use, change, and pass on. Nothing on this page leaves your device.</footer>
+
+<section id="decide" style="font:16px/1.55 Georgia,serif;margin:40px 0 0;border-top:2px solid #2f5d50;padding-top:16px">
+<style>
+  #decide h2 { font-size:21px; font-weight:normal; margin:0 0 4px; border:none; }
+  #decide .q { color:#5f5a52; margin:0 0 12px; }
+  #decide .params { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; background:#f3efe6; border-radius:8px; padding:12px; }
+  #decide label { display:block; font:14px system-ui,sans-serif; color:#5f5a52; }
+  #decide input, #decide select { width:100%; font:16px system-ui,sans-serif; padding:6px 8px; border:1px solid #cfc7b6; border-radius:6px; background:#fff; }
+  #decide .calc { margin:10px 0 0; font:15px system-ui,sans-serif; color:#22201c; }
+  #decide .calc b { color:#2f5d50; }
+  #decide .br { background:#fff; border:1px solid #e2ddd3; border-radius:8px; padding:12px 14px; margin:12px 0; }
+  #decide .br.fit { border:2px solid #2f5d50; }
+  #decide .br h3 { font-size:17px; margin:0 0 4px; }
+  #decide .fitnote { display:none; font:13px system-ui,sans-serif; color:#2f5d50; }
+  #decide .br.fit .fitnote { display:inline; }
+  #decide .row { margin:6px 0; }
+  #decide .row b { font:13px system-ui,sans-serif; text-transform:uppercase; letter-spacing:.04em; color:#5f5a52; display:block; }
+  #decide ul { margin:4px 0; padding-left:18px; }
+  #decide .src { font-size:13px; color:#5f5a52; }
+  #decide .fine { font:13px system-ui,sans-serif; color:#5f5a52; margin-top:14px; }
+</style>
+<h2>Your decision</h2>
+<p class="q" id="dq"></p>
+<div class="params" id="dparams"></div>
+<div class="calc" id="dcalc"></div>
+<div id="dbranches"></div>
+<p class="fine">Every path is shown, whatever you enter. A green border means it fits the numbers you typed. That's the page's guess, not advice. "Not now" is always a path, and it costs nothing to take. Each fact has its source so you can check it. What you type stays on this page and is never sent or saved.</p>
+</section>
+<script>
+(function(){
+  const S = {"question":"Pick one thing on your plate. What happens to it?","params":[{"id":"items","label":"Things on your plate","def":12},{"id":"hours","label":"Hours a week this one takes","def":3},{"id":"due","label":"Days until it is due","def":7},{"id":"owner","label":"Who could do it","options":["only me","someone else could","it is shared"],"def":"only me"}],"calcs":[{"id":"month","label":"Hours a month it takes","expr":"hours*4.3"}],"branches":[{"name":"Drop it","fitsIf":"items>=10","fits":"It no longer earns its place, and {items} things is more than the plate holds.","costs":"Whatever it was giving. You get back about {month} hours a month.","known":[{"t":"Emotional exhaustion tracked job demands more strongly than job resources in a meta-analysis (mostly human-service jobs).","src":"Lee & Ashforth","url":"https://pubmed.ncbi.nlm.nih.gov/8603909/","date":"1996"},{"t":"High workload and high demands raised the risk of exhaustion in a systematic review.","src":"Aronsson et al.","url":"https://pubmed.ncbi.nlm.nih.gov/28302088/","date":"2017"}],"first":"Write one line to whoever expects it: what you are stopping, from when."},{"name":"Hand it to someone","fitsIf":"owner!=='only me'","fits":"Someone else can do it, and the handoff costs less than {hours} hours a week.","costs":"Time to explain it once, and some control over how it is done.","known":[{"t":"Across 4,469 people, spending money to buy time was linked to higher life satisfaction; a small experiment found more positive mood.","src":"Whillans et al., PNAS","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC5559044","date":"2017"},{"t":"People were 2 to 3 times as likely to hand off a decision when the options were unappealing; the authors read this as avoiding responsibility.","src":"Steffel et al.","url":"https://www.buffalo.edu/news/news-releases.host.html/content/shared/mgt/news/delegating-effectively-avoiding-responsibility.detail.html","date":"2016"},{"t":"Some employees read delegation as an absence of leadership.","src":"Lemoine et al.","url":"https://www.buffalo.edu/ubnow/stories/2021/08/lemoine-delegation.html","date":"2021"}],"first":"Name the person, and ask them, not assign them. A no is a real answer."},{"name":"Put it on the calendar, with an if-then plan","fitsIf":"due>7","fits":"It matters, but not before {due} days from now.","costs":"A few minutes to write the plan. The task stays yours.","known":[{"t":"\"If-then\" plans had a medium-to-large effect on reaching goals across 94 tests (d = .65).","src":"Gollwitzer & Sheeran","url":"https://www.socmot.uni-konstanz.de/publications/implementation-intentions-and-goal-achievement-meta-analysis-effects-and-processes","date":"2006"},{"t":"Unfinished goals caused intrusive thoughts; writing a specific plan removed the effect without finishing the goal.","src":"Masicampo & Baumeister","url":"https://pubmed.ncbi.nlm.nih.gov/21688924/","date":"2011"}],"first":"Write: \"If it is [day, time], then I [first action] at [place].\""},{"name":"Do a smaller version","fitsIf":"hours>=3","fits":"The whole thing is too big, but part of it is what matters.","costs":"The parts you leave out. Someone may notice.","known":[{"t":"No solid study was found on doing a smaller version of a task. Not confirmed.","src":"research note, 2026-12-03"}],"first":"Write the one part that matters most, and what \"done\" means for that part alone."},{"name":"Ask for a new deadline or scope","fitsIf":"due<=7 && hours>=2","fits":"It is due in {due} days and it cannot be done well by then.","costs":"One awkward conversation.","known":[{"t":"People asking for help underestimated how often others would say yes, by as much as 50%.","src":"Flynn & Lake","url":"https://pubmed.ncbi.nlm.nih.gov/18605856/","date":"2008"},{"t":"In person, askers underestimated yes rates by 48% on average. Over email the error reverses: they overestimate.","src":"Bohns","url":"https://www.psychologicalscience.org/journals/current-directions/0963721415628011/","date":"2016"},{"t":"No solid study was found on asking for a new deadline specifically. Not confirmed.","src":"research note, 2026-12-03"}],"first":"Ask in person or by voice if you can. Say what you can do, and by when."}],"notnow":{"name":"Not now","fits":"Any time. Nothing here has to be decided today.","costs":"Nothing. It stays on the plate as it is.","known":[],"first":"Close this page. It will be the same when you come back."}};
+  const $ = id => document.getElementById(id);
+  $('dq').textContent = S.question;
+  const vals = {};
+  const box = $('dparams');
+  S.params.forEach(p => {
+    const w = document.createElement('div');
+    const l = document.createElement('label'); l.textContent = p.label; l.htmlFor = 'p_'+p.id;
+    let el;
+    if (p.options) { el = document.createElement('select'); p.options.forEach(o => { const op = document.createElement('option'); op.value = o; op.textContent = o; el.appendChild(op); }); el.value = p.def; }
+    else { el = document.createElement('input'); el.type = p.type || 'number'; el.value = p.def; if (el.type === 'number') { el.min = 0; el.inputMode = 'decimal'; } }
+    el.id = 'p_'+p.id; el.addEventListener('input', render);
+    w.appendChild(l); w.appendChild(el); box.appendChild(w);
+  });
+  function read(){ S.params.forEach(p => { const v = $('p_'+p.id).value; vals[p.id] = (p.options || p.type === 'text') ? v : (parseFloat(v) || 0); }); }
+  function ev(expr){ try { const f = new Function(...Object.keys(vals), 'return (' + expr + ');'); return f(...Object.values(vals)); } catch(e) { return ''; } }
+  function fill(t){ return String(t).replace(/\{([a-zA-Z_]\w*)\}/g, (m,k) => { const v = vals[k]; if (v === undefined) return m; return typeof v === 'number' ? (Math.round(v*10)/10).toLocaleString() : v; }); }
+  function esc(s){ return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+  function render(){
+    read();
+    (S.calcs||[]).forEach(c => { vals[c.id] = ev(c.expr); });
+    $('dcalc').innerHTML = (S.calcs||[]).map(c => esc(c.label) + ': <b>' + esc(fill('{'+c.id+'}')) + '</b>').join(' &nbsp;·&nbsp; ');
+    const all = S.branches.concat([S.notnow]);
+    $('dbranches').innerHTML = all.map(b => {
+      const fit = b.fitsIf ? !!ev(b.fitsIf) : false;
+      const known = (b.known||[]).map(k => '<li>' + esc(fill(k.t)) + (k.url ? ' <span class="src">(<a href="' + k.url + '">' + esc(k.src) + '</a>' + (k.date ? ', ' + esc(k.date) : '') + ')</span>' : (k.src ? ' <span class="src">(' + esc(k.src) + ')</span>' : '')) + '</li>').join('');
+      return '<div class="br' + (fit ? ' fit' : '') + '"><h3>' + esc(fill(b.name)) + ' <span class="fitnote">· fits what you entered</span></h3>'
+        + '<div class="row"><b>When it fits</b>' + esc(fill(b.fits)) + '</div>'
+        + '<div class="row"><b>What it costs</b>' + esc(fill(b.costs)) + '</div>'
+        + (known ? '<div class="row"><b>What’s known</b><ul>' + known + '</ul></div>' : '')
+        + '<div class="row"><b>First step</b>' + esc(fill(b.first)) + '</div></div>';
+    }).join('');
+  }
+  render();
+})();
+</script>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const KEY='clear-the-plate-v1';
+const PLACES=[['mine','Mine'],['handoff','Hand it off'],['build','Build it once'],['later','Not now'],['drop','Let it go']];
+let S={items:[],outs:[],looked:null};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+const days=d=>Math.floor((Date.now()-new Date(d+'T00:00:00').getTime())/864e5);
+const uid=()=>Math.random().toString(36).slice(2,9);
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800);}
+
+$('addBtn').onclick=()=>{
+  const lines=$('dump').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  if(!lines.length){toast('Write at least one thing first');return;}
+  lines.forEach(text=>S.items.push({id:uid(),text,place:null,need:'',holder:'',second:'',limit:'',done:'',when:''}));
+  $('dump').value='';save();render();toast(lines.length+' on the plate');
+};
+
+function renderItems(){
+  const box=$('items');
+  if(!S.items.length){box.innerHTML='<p class="empty">Nothing on the plate yet.</p>';return;}
+  const sorted=S.items.filter(i=>i.place).length;
+  $('count').textContent=S.items.length+' on the plate · '+sorted+' placed';
+  box.innerHTML=S.items.map(i=>`<div class="item">
+    <p class="item-text">${esc(i.text)}</p>
+    <div class="choices" role="group" aria-label="Where this goes">
+      ${PLACES.map(([k,l])=>`<button data-id="${i.id}" data-place="${k}" aria-pressed="${i.place===k}">${l}</button>`).join('')}
+      <button data-del="${i.id}" aria-label="Remove ${esc(i.text)}" title="Remove">✕</button>
+    </div>
+    ${i.place==='later'?`<label for="w-${i.id}">Comes back on</label><input type="date" id="w-${i.id}" data-when="${i.id}" value="${esc(i.when)}" style="max-width:220px">`:''}
+  </div>`).join('');
+}
+
+function brief(i){
+  const kind=i.place==='build'?'Set this up once so it stops coming back':'Please take this on';
+  return `${kind}: ${i.text}
+
+What's needed: ${i.need||'(not written yet)'}
+Who holds it: ${i.holder||'(not named yet)'}
+If they can't, who's second: ${i.second||'(not named yet)'}
+The limit, written before you start: ${i.limit||'(none written)'}
+How we'll both know it's done: ${i.done||'(not written yet)'}
+
+You can say no to this at no cost. If any part doesn't fit, tell me which part.`;
+}
+
+function renderHandoffs(){
+  const list=S.items.filter(i=>i.place==='handoff'||i.place==='build');
+  const box=$('handoffs');
+  if(!list.length){box.innerHTML='<p class="empty">Mark something "Hand it off" or "Build it once" in step 2.</p>';return;}
+  box.innerHTML=list.map(i=>`<div class="card">
+    <p class="item-text">${esc(i.text)} <span class="small">· ${i.place==='build'?'build it once':'hand it off'}</span></p>
+    <label for="n-${i.id}">1. What's needed, in words someone could act on without asking you</label>
+    <textarea data-f="need" data-id="${i.id}" id="n-${i.id}" style="min-height:60px" placeholder="${i.place==='build'?'What keeps coming back, and what would make it stop?':'What does done look like, plainly?'}">${esc(i.need)}</textarea>
+    <div class="grid2">
+      <div><label for="h-${i.id}">2. Who holds it</label><input data-f="holder" data-id="${i.id}" id="h-${i.id}" value="${esc(i.holder)}" placeholder="A person, a service, a tool"></div>
+      <div><label for="s-${i.id}">…and who's second if they can't</label><input data-f="second" data-id="${i.id}" id="s-${i.id}" value="${esc(i.second)}" placeholder="Not 'whoever's around'"></div>
+    </div>
+    <label for="l-${i.id}">3. The limit, written down before anyone needs it</label>
+    <input data-f="limit" data-id="${i.id}" id="l-${i.id}" value="${esc(i.limit)}" placeholder="Budget, hours, what not to do, what good enough looks like">
+    <label for="d-${i.id}">4. How it comes back to you</label>
+    <input data-f="done" data-id="${i.id}" id="d-${i.id}" value="${esc(i.done)}" placeholder="A photo, a one-line note, a date it's finished">
+    <div class="row" style="margin-top:10px"><button data-copy="${i.id}">Copy as a message</button><span class="small">Paste it to a person, a service, or an AI.</span></div>
+  </div>`).join('');
+}
+
+function renderOuts(){
+  const o=S.outs, back=o.filter(x=>x.back).length, quiet=o.filter(x=>!x.back).length;
+  $('tally').innerHTML=o.length?`<span><b>${o.length}</b> went out</span><span><b>${back}</b> came back</span><span><b>${quiet}</b> quiet</span>`:'';
+  if(!o.length){$('outs').innerHTML='<p class="empty">Nothing logged yet.</p>';return;}
+  $('outs').innerHTML=`<table><thead><tr><th>Went out</th><th>To</th><th>When</th><th>Came back</th></tr></thead><tbody>${
+    o.slice().reverse().map(x=>`<tr><td>${esc(x.what)}</td><td>${esc(x.to)}</td><td>${esc(x.date)}</td><td>${
+      x.back?`<span class="back">back ${esc(x.back)}</span>${x.note?`<div class="small">${esc(x.note)}</div>`:''}`
+      :`<span class="quiet">quiet ${days(x.date)} day${days(x.date)===1?'':'s'}</span> <button data-back="${x.id}">It came back</button>`
+    } <button data-odel="${x.id}" aria-label="Remove" title="Remove">✕</button></td></tr>`).join('')
+  }</tbody></table>`;
+}
+
+function renderRhythm(){
+  const due=S.items.filter(i=>i.place==='later'&&i.when&&i.when<=today());
+  let t=S.looked?`Last looked ${S.looked} (${days(S.looked)} day${days(S.looked)===1?'':'s'} ago).`:'Not looked at yet.';
+  if(due.length)t+=' Back on the plate now: '+due.map(i=>i.text).join(', ')+'.';
+  $('rhythm').textContent=t;
+}
+
+function render(){renderItems();renderHandoffs();renderOuts();renderRhythm();}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.place){const i=S.items.find(x=>x.id===b.dataset.id);i.place=i.place===b.dataset.place?null:b.dataset.place;save();render();}
+  else if(b.dataset.del){S.items=S.items.filter(x=>x.id!==b.dataset.del);save();render();}
+  else if(b.dataset.copy){copy(brief(S.items.find(x=>x.id===b.dataset.copy)));}
+  else if(b.dataset.back){const x=S.outs.find(o=>o.id===b.dataset.back);const note=prompt('What came back? (optional, one line)')||'';x.back=today();x.note=note;save();renderOuts();}
+  else if(b.dataset.odel){S.outs=S.outs.filter(o=>o.id!==b.dataset.odel);save();renderOuts();}
+  else if(b.dataset.prompt){const p=PROMPTS[b.dataset.prompt]();const out=$('promptOut');out.hidden=false;out.textContent=p;copy(p);}
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.f){S.items.find(x=>x.id===t.dataset.id)[t.dataset.f]=t.value;save();}
+  if(t.dataset.when){S.items.find(x=>x.id===t.dataset.when).when=t.value;save();renderRhythm();}
+});
+
+$('oAdd').onclick=()=>{
+  const what=$('oWhat').value.trim();if(!what){toast('Say what went out first');return;}
+  S.outs.push({id:uid(),what,to:$('oTo').value.trim(),date:today(),back:null,note:''});
+  $('oWhat').value='';$('oTo').value='';save();renderOuts();
+};
+$('looked').onclick=()=>{S.looked=today();save();renderRhythm();toast('Noted.');};
+$('clearBtn').onclick=()=>{if(confirm('Clear everything on this page? Save a copy first if you want to keep it.')){S={items:[],outs:[],looked:null};save();render();}};
+$('exportBtn').onclick=()=>{
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));
+  a.download='clear-the-plate-'+today()+'.json';a.click();URL.revokeObjectURL(a.href);
+};
+$('importFile').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.items))throw 0;S=Object.assign({items:[],outs:[],looked:null},d);save();render();toast('Copy opened');}catch(err){toast('That file is not a saved copy of this page');}};
+  r.readAsText(f);
+};
+
+function copy(text){
+  const done=()=>toast('Copied');
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback(text));}else fallback(text);
+  function fallback(t){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast('Select the text below and copy it');}ta.remove();}
+}
+
+const RULES=`Rules for you:
+- Draft only. Don't send, book, buy, or contact anyone. I decide and I act.
+- If something is unclear, ask me one question instead of guessing.
+- Keep what you observed apart from what you're guessing.
+- Don't score, rank, or label me or anyone else.
+- At the end, say what you can't see from where you are.`;
+const listOf=f=>S.items.filter(f).map(i=>'- '+i.text).join('\n')||'(I\'ll paste my list here.)';
+const PROMPTS={
+  sort:()=>`I'm trying to get things off my plate without adding new ones. Here's everything on it:
+
+${listOf(()=>true)}
+
+For each one, suggest one of five places: Mine (only I can do it), Hand it off (someone else can carry it), Build it once (it keeps coming back, so set it up so it stops), Not now (with a return date), or Let it go (it was never necessary). Give one short reason for each. Separate what's interesting from what's necessary. Then name the three that would give me the most time back if they moved.
+
+${RULES}`,
+  handoff:()=>{const h=S.items.filter(i=>i.place==='handoff'||i.place==='build');
+    return `Turn each of these into a short, kind message I could send to a person or a service to take it on. Each one needs four things: what's needed, plainly; who holds it and who's second; the limit (budget, hours, what not to do); and how it comes back to me when it's done. Where I left a gap, ask me for it instead of filling it in. Every message should make it easy to say no.
+
+${h.length?h.map(brief).join('\n\n---\n\n'):'(I\'ll paste my handoffs here.)'}
+
+${RULES}`;},
+  stop:()=>`Here's what I keep doing myself:
+
+${listOf(i=>i.place==='mine'||!i.place)}
+
+For each, ask: if I stopped doing this, who would notice, and what would actually break? Point out anything I'm doing past "good enough," or doing because I can rather than because I need to. Suggest what I could stop, what I could do less often, and what could become a default so I stop deciding it every time. Keep it to what's on this list.
+
+${RULES}`,
+  room:()=>`I'd like an audit, but not of me. Look at one room I'm standing in (a team, a project, a home, a week on my calendar). I'll describe it in plain words: what happens in it, who else is in it, and what moves through it in a normal week.
+
+First, find where things get hard: where something stalls, repeats, waits, or lands on whoever happens to be nearest. Write each as one sentence. Then take every name out, mine first. If the sentence still holds, it's about the room. If it needs a name, it's about a person. Keep both piles. Don't fix the second one.
+
+For each sentence about the room, ask:
+1. Can a need be named here without asking someone to their face?
+2. Does a need reach the person who could meet it without anyone having to remember?
+3. Is the limit written down before anyone needs it, or found by the person who hit it?
+4. Does the load have a named holder, and a named second for when they're away?
+Where the answer is no, say so plainly. A no is a fact about how the room is built.
+
+For each friction, say whether the room was set up to handle it before it first happened, or patched by hand after it went wrong. Both are normal. End with one small question I could try in that room this week.
+
+${RULES}`
+};
+
+render();
+</script>
+</body>
+</html>

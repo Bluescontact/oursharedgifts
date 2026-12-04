@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning Brief, Connected</title>
+<style>
+  :root { --bg:#faf8f4; --ink:#22201c; --soft:#5f5a52; --line:#e2ddd3; --card:#fff; --acc:#2f5d50; --fill:#fff3c4; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 Georgia, "Iowan Old Style", serif; }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 80px; }
+  h1 { font-size:28px; font-weight:normal; margin:0 0 6px; }
+  h2 { font-size:20px; font-weight:normal; margin:34px 0 8px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+  h3 { font-size:17px; margin:0 0 6px; }
+  .lede { color:var(--soft); }
+  .note { background:#eef4f1; border-radius:8px; padding:10px 14px; margin:12px 0; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; }
+  .step b.n { display:inline-block; width:24px; color:var(--acc); }
+  .paste { background:var(--card); border:1px solid var(--line); border-radius:8px; margin:10px 0; }
+  .paste .bar { display:flex; justify-content:space-between; align-items:center; padding:8px 12px; border-bottom:1px solid var(--line); font:14px system-ui,sans-serif; }
+  .paste pre { margin:0; padding:12px; white-space:pre-wrap; word-wrap:break-word; font:14px/1.5 ui-monospace,Consolas,monospace; }
+  .paste pre i { background:var(--fill); font-style:normal; }
+  button { font:14px system-ui,sans-serif; border:1px solid var(--acc); color:var(--acc); background:#fff; border-radius:6px; padding:4px 10px; cursor:pointer; }
+  ul { padding-left:20px; }
+  table { border-collapse:collapse; width:100%; font-size:15px; }
+  td, th { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-weight:normal; color:var(--soft); }
+  .foot { color:var(--soft); font-size:14px; margin-top:40px; }
+</style>
+<script>
+  function copyPaste(btn){ const t=btn.closest('.paste').querySelector('pre').innerText; navigator.clipboard.writeText(t).then(()=>{btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1500);},()=>{btn.textContent='Select and copy by hand';}); }
+</script>
+
+</head><body><main>
+<div style="font:15px/1.5 system-ui,sans-serif;background:#f3efe6;color:#22201c;border:1px solid #ddd5c4;border-radius:8px;padding:12px 14px;margin:0 0 20px">
+  <div style="font-size:14px"><a href="../toolkits.html">&larr; Toolkits</a> · Our Shared Gifts</div>
+  <div style="font-weight:600">Morning Brief, Connected</div>
+  <div>One morning page from every place your messages land, one area at a time.</div>
+  <div style="color:#5f5a52;font-size:14px">About 15 minutes per area. Yours as a gift: use it, change it, pass it on, with nothing owed. Nothing you type is sent or saved anywhere. The decision page is at the end: <a href="#decide">go to it</a>.</div>
+</div>
+
+<h1>Morning Brief, Connected</h1>
+<p class="lede">One page each morning that tells you what came in and what needs you today, from every place your messages land. Connected one area at a time, each one tested before the next. Your AI reads and drafts. You send.</p>
+
+<div class="note"><b>Try it in 15 minutes.</b> Write down every place a message can reach you. Pick the one area you'd most hate to miss, and connect only that one (steps 2 to 4).</div>
+
+<h2>Three ways a source reaches your AI</h2>
+<table>
+<tr><th>Way</th><th>What it means</th><th>Good for</th></tr>
+<tr><td>1. A connector</td><td>You switch it on in your AI's settings. It acts with your account's permissions.</td><td>Email, calendar, files</td></tr>
+<tr><td>2. Email notices</td><td>An app with no connector emails you when something happens. A Gmail label gathers the notices, and your AI reads the label. A notice may only say that something arrived.</td><td>Apps like school, co-parenting, booking or billing apps</td></tr>
+<tr><td>3. Paste</td><td>You copy it in. Slower, but it works for anything.</td><td>Texts, WhatsApp, private groups</td></tr>
+</table>
+
+<h2>The steps</h2>
+<div class="step"><b class="n">1</b><b>List where things land.</b></div>
+<div class="paste"><div class="bar"><span>Where things land</span><button onclick="copyPaste(this)">Copy</button></div><pre>Help me map where my messages land. Here are the places: <i>[list every app, inbox and group]</i>
+Group them into areas (for example Family, Team, Business, Social). For each place, say which way it can reach you: a connector, email notices, or paste. If you're not sure an app has a connector or sends email, say so and tell me to check its help page. Don't guess.</pre></div>
+
+<div class="step"><b class="n">2</b><b>Check what's connected now.</b> Open your AI's settings and list the connected apps (ChatGPT: Settings, Apps or Connectors; Claude: Settings, Connectors). The settings page is the real list. The AI's own answer is only a cross-check.</div>
+
+<div class="step"><b class="n">3</b><b>Make one label per area.</b> In Gmail, search for the sender, choose "Create filter," and apply a label named for the area. Keep the email in your inbox too, so you still see it if the brief misses a day. Keep each label narrow: your AI reads whatever lands in it, including email from strangers.</div>
+
+<div class="step"><b class="n">4</b><b>Add the area to your brief.</b></div>
+<div class="paste"><div class="bar"><span>Morning brief</span><button onclick="copyPaste(this)">Copy</button></div><pre>Morning brief for <i>[date]</i>.
+Check: my calendar for today; email from the last 24 hours labelled <i>[area labels]</i>; anything I paste below.
+Give me:
+1. What needs me today, with the reason, first.
+2. What came in that can wait, one line each.
+3. Replies you'd draft, marked as drafts. Never send.
+If a notice only says a message arrived, say "open <i>[app]</i> to read it." Don't guess what it says.
+Pasted: <i>[texts or group messages, names removed]</i></pre></div>
+
+<div class="step"><b class="n">5</b><b>Watch it for three days.</b> Note what showed up and what didn't. Anything missing is a notice that isn't switched on, or a filter that missed a sender. Fix those before adding the next area.</div>
+
+<div class="step"><b class="n">6</b><b>Repeat, one area at a time.</b> Same pattern, a new label for each.</div>
+
+<h2>Rules to keep</h2>
+<ul>
+<li>Connect what the work needs, and nothing more. You can switch any connector off.</li>
+<li>Your AI drafts. A person sends. Some apps keep every message as a permanent record, so send those by hand inside the app.</li>
+<li>If a menu has moved, the app's own help page has the current steps.</li>
+</ul>
+
+<p class="foot">Made by Kevin Mears with Claude, from a setup he built for a small team. Change anything; it's yours. This page sends nothing and saves nothing.</p>
+
+<section id="decide" style="font:16px/1.55 Georgia,serif;margin:40px 0 0;border-top:2px solid #2f5d50;padding-top:16px">
+<style>
+  #decide h2 { font-size:21px; font-weight:normal; margin:0 0 4px; border:none; }
+  #decide .q { color:#5f5a52; margin:0 0 12px; }
+  #decide .params { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; background:#f3efe6; border-radius:8px; padding:12px; }
+  #decide label { display:block; font:14px system-ui,sans-serif; color:#5f5a52; }
+  #decide input, #decide select { width:100%; font:16px system-ui,sans-serif; padding:6px 8px; border:1px solid #cfc7b6; border-radius:6px; background:#fff; }
+  #decide .calc { margin:10px 0 0; font:15px system-ui,sans-serif; color:#22201c; }
+  #decide .calc b { color:#2f5d50; }
+  #decide .br { background:#fff; border:1px solid #e2ddd3; border-radius:8px; padding:12px 14px; margin:12px 0; }
+  #decide .br.fit { border:2px solid #2f5d50; }
+  #decide .br h3 { font-size:17px; margin:0 0 4px; }
+  #decide .fitnote { display:none; font:13px system-ui,sans-serif; color:#2f5d50; }
+  #decide .br.fit .fitnote { display:inline; }
+  #decide .row { margin:6px 0; }
+  #decide .row b { font:13px system-ui,sans-serif; text-transform:uppercase; letter-spacing:.04em; color:#5f5a52; display:block; }
+  #decide ul { margin:4px 0; padding-left:18px; }
+  #decide .src { font-size:13px; color:#5f5a52; }
+  #decide .fine { font:13px system-ui,sans-serif; color:#5f5a52; margin-top:14px; }
+</style>
+<h2>Your decision</h2>
+<p class="q" id="dq"></p>
+<div class="params" id="dparams"></div>
+<div class="calc" id="dcalc"></div>
+<div id="dbranches"></div>
+<p class="fine">Every path is shown, whatever you enter. A green border means it fits the numbers you typed. That's the page's guess, not advice. "Not now" is always a path, and it costs nothing to take. Each fact has its source so you can check it. What you type stays on this page and is never sent or saved.</p>
+</section>
+<script>
+(function(){
+  const S = {"question":"Where will your morning brief run?","params":[{"id":"places","label":"Places messages land","def":8},{"id":"areas","label":"Areas (Family, Team, ...)","def":4},{"id":"ai","label":"Your AI","options":["ChatGPT","Claude","Gmail only"],"def":"ChatGPT"},{"id":"plan","label":"Your plan","options":["free","paid"],"def":"paid"}],"calcs":[{"id":"weeks","label":"Weeks to connect every area, three days each","expr":"Math.ceil(areas*3/7)"}],"branches":[{"name":"A ChatGPT scheduled task","fitsIf":"ai==='ChatGPT'","fits":"You use ChatGPT and want the brief waiting each morning.","costs":"One of your task slots. Gmail and Calendar access, if you switch them on.","known":[{"t":"Scheduled tasks are on all plans, Free included. Active limits: 3 Free, 5 Plus, 15 Pro. A task runs at most once an hour, and can use connected apps like Gmail.","src":"OpenAI Help","url":"https://help.openai.com/en/articles/10291617","date":"2026"},{"t":"The Gmail and Calendar connectors came to paid plans first, and not in the EEA, Switzerland or UK at launch. Free access is not confirmed.","src":"Search Engine Journal","url":"https://www.searchenginejournal.com/chatgpt-5-now-connects-to-gmail-calendar-and-contacts/553718/","date":"2025"},{"t":"Individual plans can turn off \"Improve the model for everyone.\"","src":"OpenAI Help","url":"https://help.openai.com/en/articles/5722486","date":"undated"}],"first":"In ChatGPT, check which apps are connected, then make a daily task with the brief."},{"name":"Claude with connectors","fitsIf":"ai==='Claude'","fits":"You use Claude and want it to read Gmail, Calendar and Drive.","costs":"Scheduled runs need a paid plan.","known":[{"t":"Gmail, Calendar and Drive connectors are on all plans. Claude asks before sending by default. On Team plans an owner must enable them.","src":"Claude Help","url":"https://support.claude.com/en/articles/10166901","date":"2026"},{"t":"Scheduled tasks are on paid plans only.","src":"Claude Help","url":"https://support.claude.com/en/articles/13854387","date":"undated"},{"t":"Consumer plans train on chats unless you opt out.","src":"Anthropic","url":"https://www.anthropic.com/news/updates-to-our-consumer-terms","date":"2025"}],"first":"In Claude, open Settings, then Connectors, and switch on only what the brief needs."},{"name":"Gmail’s own summaries","fitsIf":"ai==='Gmail only'","fits":"Most of what matters arrives by email, and you’d rather not connect another app.","costs":"It summarizes email only. No calendar, no texts.","known":[{"t":"Gemini thread summaries are rolling out to free, paid and Workspace accounts, and can be turned off under smart features.","src":"Android Authority","url":"https://androidauthority.com/google-gmail-ai-summaries-global-turn-off-3677798/","date":"2026"},{"t":"Gemini in Gmail is on by default for Workspace users, and admins can disable it.","src":"Google Workspace Updates","url":"https://workspaceupdates.googleblog.com/2026/11/expanding-gemini-in-gmail-to-more-Google-Workspace-users.html","date":"2026"}],"first":"Make the labels (step 3), and read them each morning."},{"name":"Paste it in each morning","fitsIf":"plan==='free'","fits":"You’re on a free plan, or you don’t want any app connected.","costs":"About five minutes of copying each morning.","known":[{"t":"Pasted content in ChatGPT follows your data controls; rating a reply can make that chat usable for training.","src":"OpenAI Help","url":"https://help.openai.com/en/articles/5722486","date":"undated"}],"first":"Keep the brief prompt in a note, and paste into it each morning."}],"notnow":{"name":"Not now","fits":"Any time. Nothing here has to be decided today.","costs":"Nothing. Your inbox works as it does now.","known":[],"first":"Close this page. It will be the same when you come back."}};
+  const $ = id => document.getElementById(id);
+  $('dq').textContent = S.question;
+  const vals = {};
+  const box = $('dparams');
+  S.params.forEach(p => {
+    const w = document.createElement('div');
+    const l = document.createElement('label'); l.textContent = p.label; l.htmlFor = 'p_'+p.id;
+    let el;
+    if (p.options) { el = document.createElement('select'); p.options.forEach(o => { const op = document.createElement('option'); op.value = o; op.textContent = o; el.appendChild(op); }); el.value = p.def; }
+    else { el = document.createElement('input'); el.type = p.type || 'number'; el.value = p.def; if (el.type === 'number') { el.min = 0; el.inputMode = 'decimal'; } }
+    el.id = 'p_'+p.id; el.addEventListener('input', render);
+    w.appendChild(l); w.appendChild(el); box.appendChild(w);
+  });
+  function read(){ S.params.forEach(p => { const v = $('p_'+p.id).value; vals[p.id] = (p.options || p.type === 'text') ? v : (parseFloat(v) || 0); }); }
+  function ev(expr){ try { const f = new Function(...Object.keys(vals), 'return (' + expr + ');'); return f(...Object.values(vals)); } catch(e) { return ''; } }
+  function fill(t){ return String(t).replace(/\{([a-zA-Z_]\w*)\}/g, (m,k) => { const v = vals[k]; if (v === undefined) return m; return typeof v === 'number' ? (Math.round(v*10)/10).toLocaleString() : v; }); }
+  function esc(s){ return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+  function render(){
+    read();
+    (S.calcs||[]).forEach(c => { vals[c.id] = ev(c.expr); });
+    $('dcalc').innerHTML = (S.calcs||[]).map(c => esc(c.label) + ': <b>' + esc(fill('{'+c.id+'}')) + '</b>').join(' &nbsp;·&nbsp; ');
+    const all = S.branches.concat([S.notnow]);
+    $('dbranches').innerHTML = all.map(b => {
+      const fit = b.fitsIf ? !!ev(b.fitsIf) : false;
+      const known = (b.known||[]).map(k => '<li>' + esc(fill(k.t)) + (k.url ? ' <span class="src">(<a href="' + k.url + '">' + esc(k.src) + '</a>' + (k.date ? ', ' + esc(k.date) : '') + ')</span>' : (k.src ? ' <span class="src">(' + esc(k.src) + ')</span>' : '')) + '</li>').join('');
+      return '<div class="br' + (fit ? ' fit' : '') + '"><h3>' + esc(fill(b.name)) + ' <span class="fitnote">· fits what you entered</span></h3>'
+        + '<div class="row"><b>When it fits</b>' + esc(fill(b.fits)) + '</div>'
+        + '<div class="row"><b>What it costs</b>' + esc(fill(b.costs)) + '</div>'
+        + (known ? '<div class="row"><b>What’s known</b><ul>' + known + '</ul></div>' : '')
+        + '<div class="row"><b>First step</b>' + esc(fill(b.first)) + '</div></div>';
+    }).join('');
+  }
+  render();
+})();
+</script>
+</main></body></html>

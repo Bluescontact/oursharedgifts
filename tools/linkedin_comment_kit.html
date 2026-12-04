@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The LinkedIn Comment Kit</title>
+<style>
+  :root { --bg:#faf8f4; --ink:#22201c; --soft:#5f5a52; --line:#e2ddd3; --card:#fff; --acc:#2f5d50; --fill:#fff3c4; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 Georgia, "Iowan Old Style", serif; }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 80px; }
+  h1 { font-size:28px; font-weight:normal; margin:0 0 6px; }
+  h2 { font-size:20px; font-weight:normal; margin:34px 0 8px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+  h3 { font-size:17px; margin:0 0 6px; }
+  .lede { color:var(--soft); }
+  .note { background:#eef4f1; border-radius:8px; padding:10px 14px; margin:12px 0; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; }
+  .step b.n { display:inline-block; width:24px; color:var(--acc); }
+  .paste { background:var(--card); border:1px solid var(--line); border-radius:8px; margin:10px 0; }
+  .paste .bar { display:flex; justify-content:space-between; align-items:center; padding:8px 12px; border-bottom:1px solid var(--line); font:14px system-ui,sans-serif; }
+  .paste pre { margin:0; padding:12px; white-space:pre-wrap; word-wrap:break-word; font:14px/1.5 ui-monospace,Consolas,monospace; }
+  .paste pre i { background:var(--fill); font-style:normal; }
+  button { font:14px system-ui,sans-serif; border:1px solid var(--acc); color:var(--acc); background:#fff; border-radius:6px; padding:4px 10px; cursor:pointer; }
+  ul { padding-left:20px; }
+  table { border-collapse:collapse; width:100%; font-size:15px; }
+  td, th { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-weight:normal; color:var(--soft); }
+  .foot { color:var(--soft); font-size:14px; margin-top:40px; }
+</style>
+<script>
+  function copyPaste(btn){ const t=btn.closest('.paste').querySelector('pre').innerText; navigator.clipboard.writeText(t).then(()=>{btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1500);},()=>{btn.textContent='Select and copy by hand';}); }
+</script>
+
+</head><body><main>
+<div style="font:15px/1.5 system-ui,sans-serif;background:#f3efe6;color:#22201c;border:1px solid #ddd5c4;border-radius:8px;padding:12px 14px;margin:0 0 20px">
+  <div style="font-size:14px"><a href="../toolkits.html">&larr; Toolkits</a> · Our Shared Gifts</div>
+  <div style="font-weight:600">The LinkedIn Comment Kit</div>
+  <div>Everything one person needs to comment on LinkedIn for a team, on their own.</div>
+  <div style="color:#5f5a52;font-size:14px">About 15 minutes to set up. Yours as a gift: use it, change it, pass it on, with nothing owed. Nothing you type is sent or saved anywhere. The decision page is at the end: <a href="#decide">go to it</a>.</div>
+</div>
+
+<h1>The LinkedIn Comment Kit</h1>
+<p class="lede">For the one person on a team who comments on LinkedIn for the brand. Everything they need to run it alone: find a post, draft in their own voice, check it, post it by hand, and keep a log. The AI drafts. The person decides and posts.</p>
+
+<div class="note"><b>Try it in 15 minutes.</b> Set up the Project (step 1), paste one post into the daily batch, and post the one comment you'd stand behind. One good comment is the whole test.</div>
+
+<h2>The rules this kit keeps</h2>
+<ul>
+<li><b>No tie, skip it.</b> Comment only where there's a real connection: a 1st-degree contact, someone you've met, worked with, or written to. A warm comment from a stranger reads as a campaign.</li>
+<li><b>The AI never opens LinkedIn.</b> A person scrolls and copies. The AI only reads what's pasted. LinkedIn's terms forbid automation and scraping tools on the site.</li>
+<li><b>A person rewrites and posts every comment,</b> in their own words.</li>
+<li><b>Nothing private goes in a comment.</b> No deal terms, rates, or anything said by email, unless that person posted it publicly.</li>
+<li><b>One comment from the team per person per week,</b> whoever writes it.</li>
+</ul>
+
+<h2>The steps</h2>
+<div class="step"><b class="n">1</b><b>Set up a Project.</b> In ChatGPT or Claude, make a Project called "LinkedIn comments." Paste the instructions below into its instructions, and add one file: a short page about the commenter (role, what they really know, things they've actually tried). Put a version date at the top so everyone can tell if they have the latest.</div>
+
+<div class="paste"><div class="bar"><span>Project instructions</span><button onclick="copyPaste(this)">Copy</button></div><pre>Version: <i>[date]</i>
+You help <i>[name]</i> comment on LinkedIn posts for <i>[organization]</i>. You never open LinkedIn, never post, and never use browser tools on it. <i>[Name]</i> scrolls, copies, and pastes. You draft.
+
+For each post in a daily batch:
+1. Tie check. If the tie line says "none," write "skip: no tie" and stop.
+2. Already this week? If the log rows show a comment to this person in the last 7 days, write "skip: already this week."
+3. Find the one sentence in their post that carries what they mean. Quote it.
+4. Pick one move: add one thing from <i>[name]</i>'s real experience, offer one distinction, or answer their question. Use only facts from the profile file or the batch. Never invent a product, a number, a reader, or an experience.
+5. Draft one comment, 40 to 120 words, opening on their sentence. No stock opener or closer. No link. No ask.
+6. Check it: does it open on their words, add one thing, ask for nothing, invent nothing, and sound like a person? Fix only what fails.
+Work in groups of five. Say "next five?" between groups.
+
+Never use private details from email in a comment unless <i>[name]</i> okays it by name for that comment.
+
+Mode, they replied: <i>[name]</i> pastes the comment, the reply and the link. Draft one short answer that thanks them for something specific and asks for nothing. If they open a door (a question, a call, working together), don't draft past it. Say so.</pre></div>
+
+<div class="step"><b class="n">2</b><b>Scroll and copy.</b> Set a timer. Copy posts from people you have a tie with, each with its own link. Leave out names of anyone else in the thread.</div>
+
+<div class="paste"><div class="bar"><span>Daily batch</span><button onclick="copyPaste(this)">Copy</button></div><pre>daily batch
+POST 1
+Link: <i>[the post's own link]</i>
+Person and company: <i>[ ]</i>
+Tie I know of (1st-degree, met at, worked together, none): <i>[ ]</i>
+Post text: <i>[ ]</i>
+
+POST 2
+Link:
+Person and company:
+Tie I know of:
+Post text:
+
+Log rows from the last 7 days: <i>[paste]</i></pre></div>
+
+<div class="step"><b class="n">3</b><b>Rewrite and post by hand.</b> Read each draft, change it into your own words, and post it yourself. If you wouldn't say it out loud to them, don't post it.</div>
+
+<div class="step"><b class="n">4</b><b>Log it.</b> One row per comment, in a shared sheet.</div>
+<table>
+<tr><th>Column</th><th>What goes in it</th></tr>
+<tr><td>Date</td><td>When it went up</td></tr>
+<tr><td>Person</td><td>Who it was for</td></tr>
+<tr><td>Link</td><td>The comment's own link</td></tr>
+<tr><td>Draft / posted</td><td>Both versions, so the edits teach the next draft</td></tr>
+<tr><td>Came back</td><td>Nothing, a like, or real (a reply, a message, an intro, a meeting)</td></tr>
+<tr><td>Minutes</td><td>How long that one took</td></tr>
+</table>
+
+<div class="step"><b class="n">5</b><b>Once a week, look back.</b></div>
+<div class="paste"><div class="bar"><span>Weekly look</span><button onclick="copyPaste(this)">Copy</button></div><pre>Here are this week's log rows: <i>[paste]</i>
+Report only what the rows show:
+- How many comments, and the average minutes each
+- How many got a real return (reply, message, intro, meeting), and from whom
+- Where my posted version differed from the draft, and any pattern in those changes
+If it's too early to tell, say so.</pre></div>
+
+<h2>Before day one, decide</h2>
+<ul>
+<li>Does the commenter write as themselves, or in someone else's voice? Their own lands better. Ten minutes reading the profile file together settles it.</li>
+<li>When someone replies or asks to talk, who carries it on?</li>
+<li>What will you say if someone asks whether a comment was AI-drafted? Decide it now.</li>
+<li>What would make this worth keeping after a month? Name it, for example "three people we now message directly."</li>
+</ul>
+
+<p class="foot">Made by Kevin Mears with Claude, from his own comment practice and the kits he built for a small team. Change anything; it's yours. This page sends nothing and saves nothing.</p>
+
+<section id="decide" style="font:16px/1.55 Georgia,serif;margin:40px 0 0;border-top:2px solid #2f5d50;padding-top:16px">
+<style>
+  #decide h2 { font-size:21px; font-weight:normal; margin:0 0 4px; border:none; }
+  #decide .q { color:#5f5a52; margin:0 0 12px; }
+  #decide .params { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; background:#f3efe6; border-radius:8px; padding:12px; }
+  #decide label { display:block; font:14px system-ui,sans-serif; color:#5f5a52; }
+  #decide input, #decide select { width:100%; font:16px system-ui,sans-serif; padding:6px 8px; border:1px solid #cfc7b6; border-radius:6px; background:#fff; }
+  #decide .calc { margin:10px 0 0; font:15px system-ui,sans-serif; color:#22201c; }
+  #decide .calc b { color:#2f5d50; }
+  #decide .br { background:#fff; border:1px solid #e2ddd3; border-radius:8px; padding:12px 14px; margin:12px 0; }
+  #decide .br.fit { border:2px solid #2f5d50; }
+  #decide .br h3 { font-size:17px; margin:0 0 4px; }
+  #decide .fitnote { display:none; font:13px system-ui,sans-serif; color:#2f5d50; }
+  #decide .br.fit .fitnote { display:inline; }
+  #decide .row { margin:6px 0; }
+  #decide .row b { font:13px system-ui,sans-serif; text-transform:uppercase; letter-spacing:.04em; color:#5f5a52; display:block; }
+  #decide ul { margin:4px 0; padding-left:18px; }
+  #decide .src { font-size:13px; color:#5f5a52; }
+  #decide .fine { font:13px system-ui,sans-serif; color:#5f5a52; margin-top:14px; }
+</style>
+<h2>Your decision</h2>
+<p class="q" id="dq"></p>
+<div class="params" id="dparams"></div>
+<div class="calc" id="dcalc"></div>
+<div id="dbranches"></div>
+<p class="fine">Every path is shown, whatever you enter. A green border means it fits the numbers you typed. That's the page's guess, not advice. "Not now" is always a path, and it costs nothing to take. Each fact has its source so you can check it. What you type stays on this page and is never sent or saved.</p>
+</section>
+<script>
+(function(){
+  const S = {"question":"How will your team run LinkedIn comments?","params":[{"id":"minutes","label":"Minutes a day for this","def":30},{"id":"per","label":"Minutes per comment","def":6},{"id":"ties","label":"People with a real tie","def":40},{"id":"as","label":"Comment as","options":["a person","the Page"],"def":"a person"}],"calcs":[{"id":"day","label":"Comments a day","expr":"Math.floor(minutes/Math.max(per,1))"},{"id":"week","label":"a week","expr":"Math.floor(minutes/Math.max(per,1))*5"},{"id":"round","label":"Weeks to reach every tie once","expr":"Math.ceil(ties/Math.max(Math.floor(minutes/Math.max(per,1))*5,1))"}],"branches":[{"name":"Comment as a person","fitsIf":"as==='a person'","fits":"The commenter has their own profile and says who they work for.","costs":"Their name on every comment.","known":[{"t":"In 670,000+ posts, personal profiles had a 63% higher engagement rate than Company Pages, with similar impressions. Two months a year were sampled.","src":"Metricool via Social Media Today","url":"https://www.socialmediatoday.com/press-release/20260413-metricools-2026-linkedin-study-reveals-the-rise-of-invisible-interactions/","date":"2026"},{"t":"Other studies disagree: one found Pages ahead per follower; another found profiles had about twice the reach and far more comments.","src":"LigoSocial","url":"https://ligosocial.com/research/linkedin-company-pages-2026","date":"2026"}],"first":"Add the organization to the commenter’s headline."},{"name":"Comment as the Page","fitsIf":"as==='the Page'","fits":"The brand should speak, not a person.","costs":"It works only on public posts, and needs a Page admin.","known":[{"t":"A Page can react and comment on public posts in the feed or search. The person must be a super admin or content admin.","src":"LinkedIn Help","url":"https://www.linkedin.com/help/learning/answer/a700698","date":"undated"},{"t":"How replies to a Page’s comment compare with a person’s: no source measures it. Not confirmed.","src":"research note, 2026-12-03"}],"first":"Check who on the team is a Page admin."},{"name":"Start slow: 5 a day for a week","fitsIf":"day>5","fits":"Your numbers allow {day} a day, but the commenter is still learning the kit.","costs":"A slower first week.","known":[{"t":"LinkedIn publishes no daily comment limit. Its 2026 posts name volume and patterns as signals, with no number.","src":"LinkedIn","url":"https://news.linkedin.com/2026/keeping-conversations-real-on-linkedin","date":"2026"}],"first":"Log minutes for every comment the first week."},{"name":"Full pace: {day} a day","fitsIf":"day<=5","fits":"You will reach every tie once in about {round} weeks.","costs":"{minutes} minutes a day.","known":[{"t":"\"It’s ok to use AI to help you write\" if comments are your own voice and views. LinkedIn targets comments posted at scale by automation, and comments that only repeat the post.","src":"LinkedIn","url":"https://news.linkedin.com/2026/keeping-conversations-real-on-linkedin","date":"2026"},{"t":"LinkedIn reported over 20% fewer views of \"slop\" comments and added a \"Seems like AI slop\" button.","src":"Fortune","url":"https://fortune.com/2026/07/31/linkedin-seems-like-ai-slop-button-billions-automated-comments-attempts/","date":"2026"}],"first":"Run the weekly look every Friday."},{"name":"Use an automation tool","fitsIf":"false","fits":"Shown so the whole field is in view. Nothing in this kit uses one.","costs":"The account itself.","known":[{"t":"LinkedIn bans third-party software and extensions that scrape or automate activity, including commenting. Accounts can be restricted or shut down.","src":"LinkedIn Help","url":"https://www.linkedin.com/help/linkedin/answer/a1341387","date":"undated"},{"t":"Comments detected as automated may be dropped from \"Most Relevant.\"","src":"Social Media Today","url":"https://www.socialmediatoday.com/news/linkedin-limit-visibility-of-comments-made-via-automation-tools","date":"2026"}],"first":"Don’t."}],"notnow":{"name":"Not now","fits":"Any time. Nothing here has to be decided today.","costs":"Nothing. The kit keeps until you start.","known":[],"first":"Close this page. It will be the same when you come back."}};
+  const $ = id => document.getElementById(id);
+  $('dq').textContent = S.question;
+  const vals = {};
+  const box = $('dparams');
+  S.params.forEach(p => {
+    const w = document.createElement('div');
+    const l = document.createElement('label'); l.textContent = p.label; l.htmlFor = 'p_'+p.id;
+    let el;
+    if (p.options) { el = document.createElement('select'); p.options.forEach(o => { const op = document.createElement('option'); op.value = o; op.textContent = o; el.appendChild(op); }); el.value = p.def; }
+    else { el = document.createElement('input'); el.type = p.type || 'number'; el.value = p.def; if (el.type === 'number') { el.min = 0; el.inputMode = 'decimal'; } }
+    el.id = 'p_'+p.id; el.addEventListener('input', render);
+    w.appendChild(l); w.appendChild(el); box.appendChild(w);
+  });
+  function read(){ S.params.forEach(p => { const v = $('p_'+p.id).value; vals[p.id] = (p.options || p.type === 'text') ? v : (parseFloat(v) || 0); }); }
+  function ev(expr){ try { const f = new Function(...Object.keys(vals), 'return (' + expr + ');'); return f(...Object.values(vals)); } catch(e) { return ''; } }
+  function fill(t){ return String(t).replace(/\{([a-zA-Z_]\w*)\}/g, (m,k) => { const v = vals[k]; if (v === undefined) return m; return typeof v === 'number' ? (Math.round(v*10)/10).toLocaleString() : v; }); }
+  function esc(s){ return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+  function render(){
+    read();
+    (S.calcs||[]).forEach(c => { vals[c.id] = ev(c.expr); });
+    $('dcalc').innerHTML = (S.calcs||[]).map(c => esc(c.label) + ': <b>' + esc(fill('{'+c.id+'}')) + '</b>').join(' &nbsp;·&nbsp; ');
+    const all = S.branches.concat([S.notnow]);
+    $('dbranches').innerHTML = all.map(b => {
+      const fit = b.fitsIf ? !!ev(b.fitsIf) : false;
+      const known = (b.known||[]).map(k => '<li>' + esc(fill(k.t)) + (k.url ? ' <span class="src">(<a href="' + k.url + '">' + esc(k.src) + '</a>' + (k.date ? ', ' + esc(k.date) : '') + ')</span>' : (k.src ? ' <span class="src">(' + esc(k.src) + ')</span>' : '')) + '</li>').join('');
+      return '<div class="br' + (fit ? ' fit' : '') + '"><h3>' + esc(fill(b.name)) + ' <span class="fitnote">· fits what you entered</span></h3>'
+        + '<div class="row"><b>When it fits</b>' + esc(fill(b.fits)) + '</div>'
+        + '<div class="row"><b>What it costs</b>' + esc(fill(b.costs)) + '</div>'
+        + (known ? '<div class="row"><b>What’s known</b><ul>' + known + '</ul></div>' : '')
+        + '<div class="row"><b>First step</b>' + esc(fill(b.first)) + '</div></div>';
+    }).join('');
+  }
+  render();
+})();
+</script>
+</main></body></html>

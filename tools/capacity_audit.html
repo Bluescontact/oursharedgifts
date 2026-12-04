@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capacity Audit</title>
+<style>
+:root{
+  --bg:#faf8f3; --card:#ffffff; --ink:#24221e; --muted:#6b665c; --line:#ddd7ca;
+  --accent:#4f6b3a; --accent-ink:#ffffff; --chip:#eef1e8;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1c1b18; --card:#262521; --ink:#ece8de; --muted:#a39d90; --line:#3a3832;
+         --accent:#8fae73; --accent-ink:#1c1b18; --chip:#2f3329; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
+main{max-width:760px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:2rem;margin:0 0 4px;font-weight:normal}
+.sub{color:var(--muted);margin:0 0 28px}
+h2{font-size:1.1rem;margin:32px 0 12px;font-weight:normal;border-bottom:1px solid var(--line);padding-bottom:6px}
+form,.row{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}
+fieldset{border:0;margin:0;padding:0}
+legend{font-size:.95rem;margin:18px 0 2px;padding:0}
+label{display:block;font-size:.9rem;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px}
+textarea{min-height:56px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.two{grid-template-columns:1fr}}
+button{font:inherit;cursor:pointer;border-radius:4px;padding:8px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.filters button[aria-pressed="true"]{background:var(--chip);border-color:var(--accent)}
+.row{margin-bottom:10px}
+.head{font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{background:var(--chip);border-radius:999px;padding:1px 10px;font-size:.85rem}
+.meta{color:var(--muted);font-size:.9rem;margin-top:6px}
+.say{margin-top:8px;padding-left:10px;border-left:2px solid var(--accent)}
+.row .actions{margin-top:8px}
+.row .actions button{padding:4px 10px;font-size:.85rem}
+.empty{color:var(--muted);font-style:italic}
+.note{color:var(--muted);font-size:.85rem;margin-top:8px}
+.why p{margin:0 0 10px}
+.q{font-size:.9rem;color:var(--muted);margin:10px 0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:6px}
+.choices label{display:inline-flex;align-items:center;gap:6px;margin:0;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.9rem;cursor:pointer}
+.choices input{width:auto;margin:0;accent-color:var(--accent)}
+.choices label:has(input:checked){background:var(--chip);border-color:var(--accent)}
+footer{margin-top:48px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:12px}
+@media print{
+  form,.filters,.actions,.no-print{display:none!important}
+  body{background:#fff;color:#000}
+  .row{border:1px solid #999;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+<div style="font:15px/1.5 system-ui,sans-serif;background:#f3efe6;color:#22201c;border:1px solid #ddd5c4;border-radius:8px;padding:12px 14px;margin:0 0 20px">
+  <div style="font-size:14px"><a href="../toolkits.html">&larr; Toolkits</a> · Our Shared Gifts</div>
+  <div style="font-weight:600">Capacity Audit</div>
+  <div>See what you're carrying, what it draws on, and whether you can keep carrying it.</div>
+  <div style="color:#5f5a52;font-size:14px">About 20 minutes. Yours as a gift: use it, change it, pass it on, with nothing owed. Nothing you type is sent or saved anywhere. The decision page is at the end: <a href="#decide">go to it</a>.</div>
+</div>
+
+  <h1>Capacity Audit</h1>
+  <p class="sub">What you're carrying, what it draws on, and whether you can keep carrying it. Every answer on this page is yours. The page doesn't suggest any, adds nothing up, and keeps no score.</p>
+
+  <h2>What this is, before you start</h2>
+  <div class="why">
+    <p>Most of what wears a person down isn't the giving. It's what rides along with it: the need that stays unsaid, the limit no one knows about, the request that came as a must and has to be kept up. Each of these takes a little attention every day it goes on. That attention is the tax, and it's paid out of the same capacity the giving comes from.</p>
+    <p>An invitation can be declined, and something extended can go unanswered, so neither needs guarding. A must has to be watched to be kept, by whoever holds it. Silence has to be kept up too.</p>
+    <p>So the page asks how each thing began, whether you could stop, and what's unsaid in it, next to whether you can keep carrying it. Nothing is added up. Each row is read on its own, by you.</p>
+    <p>Every question and every choice is on this page, open, below. Nothing appears later. Any field can stay blank, and a blank isn't a no. Everything you enter stays in this browser on this machine unless you export, copy, or print it.</p>
+  </div>
+
+  <h2>One thing you're carrying</h2>
+  <form id="f" autocomplete="off">
+    <input type="hidden" id="id">
+    <label for="carry">What you're carrying</label>
+    <input id="carry" placeholder="A weekly call, covering a shift, a promise you keep, a need you haven't said">
+    <div class="two">
+      <div>
+        <label for="to">For whom, or for what</label>
+        <input id="to">
+      </div>
+      <div>
+        <label for="draws">What it draws on</label>
+        <input id="draws" placeholder="Time, attention, sleep, money, your body, your judgment">
+      </div>
+    </div>
+
+    <fieldset>
+      <legend>How it's held</legend>
+      <div>
+        <div>
+          <p class="q" id="began-q">How it began</p>
+          <div class="choices" role="radiogroup" aria-labelledby="began-q">
+<label><input type="radio" name="began" value="" checked> Leave open</label>
+<label><input type="radio" name="began" value="I offered it"> I offered it</label>
+<label><input type="radio" name="began" value="I was invited, and said yes"> I was invited, and said yes</label>
+<label><input type="radio" name="began" value="It was asked of me as a must"> It was asked of me as a must</label>
+<label><input type="radio" name="began" value="I made it a must for myself"> I made it a must for myself</label>
+<label><input type="radio" name="began" value="I asked it of someone as a must"> I asked it of someone as a must</label>
+<label><input type="radio" name="began" value="No one said anything. It just started"> No one said anything. It just started</label>
+</div>
+        </div>
+        <div>
+          <p class="q" id="stop-q">Could you say no, or stop, without paying for it?</p>
+          <div class="choices" role="radiogroup" aria-labelledby="stop-q">
+<label><input type="radio" name="stop" value="" checked> Leave open</label>
+<label><input type="radio" name="stop" value="Yes"> Yes</label>
+<label><input type="radio" name="stop" value="Not easily"> Not easily</label>
+<label><input type="radio" name="stop" value="No"> No</label>
+</div>
+        </div>
+      </div>
+      <p class="q" id="keep-q">Can you keep carrying this, as you are now?</p>
+      <div class="choices" role="radiogroup" aria-labelledby="keep-q">
+<label><input type="radio" name="keep" value="" checked> Leave open</label>
+<label><input type="radio" name="keep" value="Yes"> Yes</label>
+<label><input type="radio" name="keep" value="For a while"> For a while</label>
+<label><input type="radio" name="keep" value="No, it's past what I have"> No, it's past what I have</label>
+</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>What's unsaid</legend>
+      <p class="q" id="held-q">Is something in it held unsaid? A need, a limit, a cost the other side doesn't know about.</p>
+      <div class="choices" role="radiogroup" aria-labelledby="held-q">
+<label><input type="radio" name="held" value="" checked> Leave open</label>
+<label><input type="radio" name="held" value="No"> No</label>
+<label><input type="radio" name="held" value="Yes"> Yes</label>
+</div>
+      <label for="heldwhat">If so, what</label>
+      <textarea id="heldwhat"></textarea>
+      <label for="tax">What does carrying it take, beyond the thing itself?</label>
+      <textarea id="tax" placeholder="Watching for signs, rehearsing what to say, keeping track, bracing, waiting to be asked"></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>If you said it</legend>
+      <label for="say">If you put it as an invitation, one the other person could decline, what would you say?</label>
+      <textarea id="say" placeholder="One sentence. It doesn't have to be sent."></textarea>
+      <label for="next">One next step, if there is one</label>
+      <input id="next">
+    </fieldset>
+
+    <div class="actions">
+      <button class="primary" type="submit" id="save">Add</button>
+      <button type="button" id="cancel" hidden>Cancel edit</button>
+    </div>
+  </form>
+
+  <h2>What you're carrying</h2>
+  <div class="filters" id="filters" role="group" aria-label="Filter"></div>
+  <div id="list"></div>
+  <div class="actions no-print">
+    <button type="button" id="csv">Export CSV</button>
+    <button type="button" id="copy">Copy as text</button>
+    <button type="button" onclick="window.print()">Print</button>
+  </div>
+  <p class="note" id="status" aria-live="polite"></p>
+  <p class="note">Everything you enter stays in this browser on this machine unless you export it.</p>
+
+
+  <footer>Built by Kevin Mears, written with AI assistance. Free to use, change, and pass on.</footer>
+
+<section id="decide" style="font:16px/1.55 Georgia,serif;margin:40px 0 0;border-top:2px solid #2f5d50;padding-top:16px">
+<style>
+  #decide h2 { font-size:21px; font-weight:normal; margin:0 0 4px; border:none; }
+  #decide .q { color:#5f5a52; margin:0 0 12px; }
+  #decide .params { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; background:#f3efe6; border-radius:8px; padding:12px; }
+  #decide label { display:block; font:14px system-ui,sans-serif; color:#5f5a52; }
+  #decide input, #decide select { width:100%; font:16px system-ui,sans-serif; padding:6px 8px; border:1px solid #cfc7b6; border-radius:6px; background:#fff; }
+  #decide .calc { margin:10px 0 0; font:15px system-ui,sans-serif; color:#22201c; }
+  #decide .calc b { color:#2f5d50; }
+  #decide .br { background:#fff; border:1px solid #e2ddd3; border-radius:8px; padding:12px 14px; margin:12px 0; }
+  #decide .br.fit { border:2px solid #2f5d50; }
+  #decide .br h3 { font-size:17px; margin:0 0 4px; }
+  #decide .fitnote { display:none; font:13px system-ui,sans-serif; color:#2f5d50; }
+  #decide .br.fit .fitnote { display:inline; }
+  #decide .row { margin:6px 0; }
+  #decide .row b { font:13px system-ui,sans-serif; text-transform:uppercase; letter-spacing:.04em; color:#5f5a52; display:block; }
+  #decide ul { margin:4px 0; padding-left:18px; }
+  #decide .src { font-size:13px; color:#5f5a52; }
+  #decide .fine { font:13px system-ui,sans-serif; color:#5f5a52; margin-top:14px; }
+</style>
+<h2>Your decision</h2>
+<p class="q" id="dq"></p>
+<div class="params" id="dparams"></div>
+<div class="calc" id="dcalc"></div>
+<div id="dbranches"></div>
+<p class="fine">Every path is shown, whatever you enter. A green border means it fits the numbers you typed. That's the page's guess, not advice. "Not now" is always a path, and it costs nothing to take. Each fact has its source so you can check it. What you type stays on this page and is never sent or saved.</p>
+</section>
+<script>
+(function(){
+  const S = {"question":"One thing you are carrying. What do you do with it?","params":[{"id":"hours","label":"Hours a week it takes","def":15},{"id":"weeks","label":"Weeks you have carried it","def":12},{"id":"rest","label":"Days off from it last month","def":2},{"id":"support","label":"Support you have with it","options":["none","some","steady"],"def":"some"}],"calcs":[{"id":"total","label":"Hours carried so far","expr":"hours*weeks"}],"branches":[{"name":"Keep carrying it","fitsIf":"rest>=4 && support==='steady'","fits":"You have rest and steady support, and it still matters to you.","costs":"{hours} hours a week, going on.","known":[{"t":"Burnout has three parts: exhaustion, cynicism and a sense of not being effective. Research on what helps is still thin.","src":"Maslach & Leiter","url":"https://pmc.ncbi.nlm.nih.gov/articles/4911781","date":"2016"},{"t":"High demands mainly predict exhaustion. A lack of resources mainly predicts disengagement.","src":"Demerouti et al.","url":"https://pubmed.ncbi.nlm.nih.gov/11419809/","date":"2001"}],"first":"Put a date in the calendar to run this page again."},{"name":"Carry it with support","fitsIf":"support!=='steady'","fits":"It matters, and part of it could be shared.","costs":"Asking, and being specific about what kind of help.","known":[{"t":"Support protects people mainly when it matches the needs the stress creates. Later reviews call the evidence mixed.","src":"Cohen & Wills","url":"https://pubmed.ncbi.nlm.nih.gov/3901065/","date":"1985"},{"t":"Resources like support and autonomy are proposed to soften demands; reviews describe that softening as weak and only partly supported.","src":"Bakker & Demerouti","url":"https://pubmed.ncbi.nlm.nih.gov/27732008/","date":"2017"}],"first":"Write the one part someone else could carry, and who."},{"name":"Set it down for a while","fitsIf":"rest<2","fits":"You have had {rest} days off from it in a month.","costs":"Someone may need to cover, or it waits.","known":[{"t":"A review of respite care for dementia carers found no evidence of benefit on carer burden. The evidence was very low quality, and the authors say good trials are missing.","src":"Cochrane, Maayan et al.","url":"https://www.cochrane.org/evidence/CD004396_respite-care-people-dementia-and-their-carers","date":"2014"}],"first":"Pick the dates, and tell the people it touches."},{"name":"Hand it on for good","fitsIf":"total>=300","fits":"You have carried it {total} hours and it is no longer yours to carry.","costs":"Letting go of how it is done.","known":[{"t":"People hand off more when the options are unappealing; the authors read this as avoiding responsibility. Be clear with yourself which this is.","src":"Steffel et al.","url":"https://www.buffalo.edu/news/news-releases.host.html/content/shared/mgt/news/delegating-effectively-avoiding-responsibility.detail.html","date":"2016"},{"t":"No solid study was found on handing a responsibility on for good. Not confirmed.","src":"research note, 2026-12-03"}],"first":"Name who could take it, and what they would need from you once."}],"notnow":{"name":"Not now","fits":"Any time. Nothing here has to be decided today.","costs":"Nothing. Nothing changes, and nothing is lost by waiting.","known":[],"first":"Close this page. It will be the same when you come back."}};
+  const $ = id => document.getElementById(id);
+  $('dq').textContent = S.question;
+  const vals = {};
+  const box = $('dparams');
+  S.params.forEach(p => {
+    const w = document.createElement('div');
+    const l = document.createElement('label'); l.textContent = p.label; l.htmlFor = 'p_'+p.id;
+    let el;
+    if (p.options) { el = document.createElement('select'); p.options.forEach(o => { const op = document.createElement('option'); op.value = o; op.textContent = o; el.appendChild(op); }); el.value = p.def; }
+    else { el = document.createElement('input'); el.type = p.type || 'number'; el.value = p.def; if (el.type === 'number') { el.min = 0; el.inputMode = 'decimal'; } }
+    el.id = 'p_'+p.id; el.addEventListener('input', render);
+    w.appendChild(l); w.appendChild(el); box.appendChild(w);
+  });
+  function read(){ S.params.forEach(p => { const v = $('p_'+p.id).value; vals[p.id] = (p.options || p.type === 'text') ? v : (parseFloat(v) || 0); }); }
+  function ev(expr){ try { const f = new Function(...Object.keys(vals), 'return (' + expr + ');'); return f(...Object.values(vals)); } catch(e) { return ''; } }
+  function fill(t){ return String(t).replace(/\{([a-zA-Z_]\w*)\}/g, (m,k) => { const v = vals[k]; if (v === undefined) return m; return typeof v === 'number' ? (Math.round(v*10)/10).toLocaleString() : v; }); }
+  function esc(s){ return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+  function render(){
+    read();
+    (S.calcs||[]).forEach(c => { vals[c.id] = ev(c.expr); });
+    $('dcalc').innerHTML = (S.calcs||[]).map(c => esc(c.label) + ': <b>' + esc(fill('{'+c.id+'}')) + '</b>').join(' &nbsp;·&nbsp; ');
+    const all = S.branches.concat([S.notnow]);
+    $('dbranches').innerHTML = all.map(b => {
+      const fit = b.fitsIf ? !!ev(b.fitsIf) : false;
+      const known = (b.known||[]).map(k => '<li>' + esc(fill(k.t)) + (k.url ? ' <span class="src">(<a href="' + k.url + '">' + esc(k.src) + '</a>' + (k.date ? ', ' + esc(k.date) : '') + ')</span>' : (k.src ? ' <span class="src">(' + esc(k.src) + ')</span>' : '')) + '</li>').join('');
+      return '<div class="br' + (fit ? ' fit' : '') + '"><h3>' + esc(fill(b.name)) + ' <span class="fitnote">· fits what you entered</span></h3>'
+        + '<div class="row"><b>When it fits</b>' + esc(fill(b.fits)) + '</div>'
+        + '<div class="row"><b>What it costs</b>' + esc(fill(b.costs)) + '</div>'
+        + (known ? '<div class="row"><b>What’s known</b><ul>' + known + '</ul></div>' : '')
+        + '<div class="row"><b>First step</b>' + esc(fill(b.first)) + '</div></div>';
+    }).join('');
+  }
+  render();
+})();
+</script>
+</main>
+<script>
+(function(){
+  var KEY = 'capacity-audit-v1';
+  var FIELDS = ['carry','to','draws','began','stop','keep','held','heldwhat','tax','say','next'];
+  var LABELS = {carry:'Carrying',to:'For',draws:'Draws on',began:'Began',stop:'Could stop without paying',keep:'Can keep carrying',held:'Held unsaid',heldwhat:'What is unsaid',tax:'What carrying it takes',say:'If I said it',next:'Next step'};
+  var MUSTS = ['It was asked of me as a must','I made it a must for myself','I asked it of someone as a must'];
+  var rows = load();
+  var filter = 'All';
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || []; }catch(e){ return []; } }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(rows)); }catch(e){ say('This browser is not saving. Export before you close the page.'); } }
+  function $(id){ return document.getElementById(id); }
+  function radios(k){ return document.querySelectorAll('input[name="'+k+'"]'); }
+  function getv(k){ var r=radios(k); if(r.length){ for(var i=0;i<r.length;i++){ if(r[i].checked) return r[i].value; } return ''; } return $(k).value.trim(); }
+  function setv(k,v){ var r=radios(k); if(r.length){ for(var i=0;i<r.length;i++){ r[i].checked=(r[i].value===(v||'')); } return; } $(k).value=v||''; }
+  function say(t){ $('status').textContent = t; }
+  function esc(s){ return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  var OPTS = ['All','Held unsaid','Past what I have','Can’t stop freely','Began as a must','No one said anything'];
+  function renderFilters(){
+    $('filters').innerHTML = OPTS.map(function(o){
+      return '<button type="button" data-f="'+esc(o)+'" aria-pressed="'+(o===filter)+'">'+esc(o)+'</button>';
+    }).join('');
+  }
+  function match(r){
+    switch(filter){
+      case 'Held unsaid': return r.held==='Yes';
+      case 'Past what I have': return r.keep==='No, it’s past what I have' || r.keep==="No, it's past what I have";
+      case 'Can’t stop freely': return r.stop==='No' || r.stop==='Not easily';
+      case 'Began as a must': return MUSTS.indexOf(r.began)>-1;
+      case 'No one said anything': return r.began==='No one said anything. It just started';
+      default: return true;
+    }
+  }
+  function render(){
+    renderFilters();
+    var shown = rows.filter(match);
+    if(!rows.length){ $('list').innerHTML = '<p class="empty">Nothing here yet.</p>'; return; }
+    if(!shown.length){ $('list').innerHTML = '<p class="empty">Nothing under this filter.</p>'; return; }
+    $('list').innerHTML = shown.map(function(r){
+      var head = '<div class="head">'+(r.carry?esc(r.carry):'<span class="empty">Not named yet</span>')+(r.to?' <span class="meta">for '+esc(r.to)+'</span>':'')+'</div>';
+      var chips = [];
+      if(r.began) chips.push(r.began);
+      if(r.stop) chips.push('Could stop: '+r.stop);
+      if(r.keep) chips.push('Can keep carrying: '+r.keep);
+      if(r.held) chips.push('Held unsaid: '+r.held);
+      var meta = [];
+      if(r.draws) meta.push('Draws on: '+esc(r.draws));
+      if(r.heldwhat) meta.push('Unsaid: '+esc(r.heldwhat));
+      if(r.tax) meta.push('What carrying it takes: '+esc(r.tax));
+      if(r.next) meta.push('Next: '+esc(r.next));
+      return '<div class="row">'+head+
+        (chips.length?'<div class="chips">'+chips.map(function(c){return '<span class="chip">'+esc(c)+'</span>';}).join('')+'</div>':'')+
+        (meta.length?'<div class="meta">'+meta.join('<br>')+'</div>':'')+
+        (r.say?'<div class="say">'+esc(r.say)+'</div>':'')+
+        '<div class="actions"><button type="button" data-edit="'+r.id+'">Edit</button>'+
+        '<button type="button" data-del="'+r.id+'">Remove</button></div></div>';
+    }).join('');
+  }
+  function clearForm(){
+    $('f').reset(); $('id').value=''; $('save').textContent='Add'; $('cancel').hidden=true;
+  }
+  $('f').addEventListener('submit',function(e){
+    e.preventDefault();
+    var r = {}; FIELDS.forEach(function(k){ r[k] = getv(k); });
+    if(!FIELDS.some(function(k){ return r[k]; })){ say('Nothing written yet.'); return; }
+    var id = $('id').value;
+    if(id){ rows = rows.map(function(x){ return x.id===id ? Object.assign({id:id},r) : x; }); say('Updated.'); }
+    else { r.id = String(Date.now()); rows.push(r); say('Added.'); }
+    save(); clearForm(); render();
+  });
+  $('cancel').addEventListener('click',clearForm);
+  $('filters').addEventListener('click',function(e){ var f=e.target.getAttribute('data-f'); if(f){ filter=f; render(); } });
+  $('list').addEventListener('click',function(e){
+    var ed=e.target.getAttribute('data-edit'), del=e.target.getAttribute('data-del');
+    if(ed){ var r=rows.filter(function(x){return x.id===ed;})[0]; if(!r) return;
+      $('id').value=r.id; FIELDS.forEach(function(k){ setv(k,r[k]); });
+      $('save').textContent='Save'; $('cancel').hidden=false; $('carry').focus(); window.scrollTo(0,0); }
+    if(del){ if(confirm('Remove this row?')){ rows=rows.filter(function(x){return x.id!==del;}); save(); render(); say('Removed.'); } }
+  });
+  $('csv').addEventListener('click',function(){
+    var q=function(s){ return '"'+String(s||'').replace(/"/g,'""')+'"'; };
+    var out=[FIELDS.map(function(k){return q(LABELS[k]);}).join(',')].concat(rows.map(function(r){ return FIELDS.map(function(k){return q(r[k]);}).join(','); })).join('\r\n');
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([out],{type:'text/csv'}));
+    a.download='capacity-audit.csv'; document.body.appendChild(a); a.click(); a.remove();
+  });
+  $('copy').addEventListener('click',function(){
+    var txt = rows.map(function(r){
+      return FIELDS.filter(function(k){return r[k];}).map(function(k){return LABELS[k]+': '+r[k];}).join('\n');
+    }).join('\n\n');
+    if(!txt){ say('Nothing to copy yet.'); return; }
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function(){ say('Copied.'); },function(){
+      var t=document.createElement('textarea'); t.value=txt; document.body.appendChild(t); t.select();
+      try{ document.execCommand('copy'); say('Copied.'); }catch(e){ say('Copy failed. Select the rows and copy by hand.'); } t.remove();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turn One Job Into a Kit</title>
+<style>
+  :root { --bg:#faf8f4; --ink:#22201c; --soft:#5f5a52; --line:#e2ddd3; --card:#fff; --acc:#2f5d50; --fill:#fff3c4; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 Georgia, "Iowan Old Style", serif; }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 80px; }
+  h1 { font-size:28px; font-weight:normal; margin:0 0 6px; }
+  h2 { font-size:20px; font-weight:normal; margin:34px 0 8px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+  h3 { font-size:17px; margin:0 0 6px; }
+  .lede { color:var(--soft); }
+  .note { background:#eef4f1; border-radius:8px; padding:10px 14px; margin:12px 0; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; }
+  .step b.n { display:inline-block; width:24px; color:var(--acc); }
+  .paste { background:var(--card); border:1px solid var(--line); border-radius:8px; margin:10px 0; }
+  .paste .bar { display:flex; justify-content:space-between; align-items:center; padding:8px 12px; border-bottom:1px solid var(--line); font:14px system-ui,sans-serif; }
+  .paste pre { margin:0; padding:12px; white-space:pre-wrap; word-wrap:break-word; font:14px/1.5 ui-monospace,Consolas,monospace; }
+  .paste pre i { background:var(--fill); font-style:normal; }
+  button { font:14px system-ui,sans-serif; border:1px solid var(--acc); color:var(--acc); background:#fff; border-radius:6px; padding:4px 10px; cursor:pointer; }
+  ul { padding-left:20px; }
+  table { border-collapse:collapse; width:100%; font-size:15px; }
+  td, th { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-weight:normal; color:var(--soft); }
+  .foot { color:var(--soft); font-size:14px; margin-top:40px; }
+</style>
+<script>
+  function copyPaste(btn){ const t=btn.closest('.paste').querySelector('pre').innerText; navigator.clipboard.writeText(t).then(()=>{btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1500);},()=>{btn.textContent='Select and copy by hand';}); }
+</script>
+
+</head><body><main>
+<div style="font:15px/1.5 system-ui,sans-serif;background:#f3efe6;color:#22201c;border:1px solid #ddd5c4;border-radius:8px;padding:12px 14px;margin:0 0 20px">
+  <div style="font-size:14px"><a href="../toolkits.html">&larr; Toolkits</a> · Our Shared Gifts</div>
+  <div style="font-weight:600">Turn One Job Into a Kit</div>
+  <div>Write down one job so someone else can pick it up and run it.</div>
+  <div style="color:#5f5a52;font-size:14px">About 30 minutes. Yours as a gift: use it, change it, pass it on, with nothing owed. Nothing you type is sent or saved anywhere. The decision page is at the end: <a href="#decide">go to it</a>.</div>
+</div>
+
+<h1>Turn One Job Into a Kit</h1>
+<p class="lede">Take one job someone does, or one you do that could be handed on, and write it down so another person can pick it up and run it. One page, one try, one fix. The person who does the job is the one who knows it, so they write it with you.</p>
+
+<div class="note"><b>Try it in 30 minutes.</b> Pick the smallest job that repeats every week. Fill in the form below with the person who does it. Hand the draft to someone else and watch them try it once.</div>
+
+<h2>Pick the job</h2>
+<p>A good first job repeats, has a clear finish, and lives in one person's head. Not the most important job. The one where "ask so-and-so" is the only instruction that exists now.</p>
+
+<h2>The form</h2>
+<p>Fill it in with the person who does the job. Their words, not a cleaned-up version.</p>
+<div class="paste"><div class="bar"><span>Job form</span><button onclick="copyPaste(this)">Copy</button></div><pre>The job: <i>[one line]</i>
+Who does it now: <i>[name]</i>   How often: <i>[ ]</i>   How long it takes: <i>[ ]</i>
+It's done when: <i>[the finish, in one line]</i>
+What you need before you start (logins, files, people): <i>[ ]</i>
+The steps, as you actually do them: <i>[list]</i>
+Where it goes wrong, and what you do then: <i>[ ]</i>
+What you never do: <i>[ ]</i>
+Who to ask when stuck: <i>[ ]</i>
+An example of it done well: <i>[link or paste]</i></pre></div>
+
+<h2>Turn the form into a kit</h2>
+<div class="paste"><div class="bar"><span>Kit maker</span><button onclick="copyPaste(this)">Copy</button></div><pre>Here is a filled-in job form: <i>[paste]</i>
+Turn it into a one-page kit someone new could run alone:
+1. One line: what this job is and when it's done.
+2. "Try it in 15 minutes": the smallest real version of the job.
+3. What you need before you start.
+4. The steps, numbered, each starting with a verb. Keep the person's own words where they're clear.
+5. Where it goes wrong, and what to do.
+6. What you never do.
+7. If an AI helps with any step, a prompt for that step only, with the parts to fill in marked.
+Use only what's in the form. Where the form is thin, write "ask <i>[name]</i>" instead of guessing. Keep it to one page.</pre></div>
+
+<h2>Test it once, then fix it</h2>
+<div class="step"><b class="n">1</b><b>Someone new runs it,</b> while the person who wrote it watches and says nothing.</div>
+<div class="step"><b class="n">2</b><b>Mark every place they stopped</b> or asked a question. Each one is a missing line.</div>
+<div class="step"><b class="n">3</b><b>Fix only those lines.</b> Put a date at the top. Name who keeps it current.</div>
+
+<h2>Rules to keep</h2>
+<ul>
+<li>Short beats complete. A kit nobody opens doesn't help anyone.</li>
+<li>The kit belongs to the person who does the job. They can change it at any time.</li>
+<li>A kit doesn't replace asking. It says who to ask.</li>
+</ul>
+
+<p class="foot">Made by Kevin Mears with Claude, from the way he built six one-page kits for a small team. Change anything; it's yours. This page sends nothing and saves nothing.</p>
+
+<section id="decide" style="font:16px/1.55 Georgia,serif;margin:40px 0 0;border-top:2px solid #2f5d50;padding-top:16px">
+<style>
+  #decide h2 { font-size:21px; font-weight:normal; margin:0 0 4px; border:none; }
+  #decide .q { color:#5f5a52; margin:0 0 12px; }
+  #decide .params { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; background:#f3efe6; border-radius:8px; padding:12px; }
+  #decide label { display:block; font:14px system-ui,sans-serif; color:#5f5a52; }
+  #decide input, #decide select { width:100%; font:16px system-ui,sans-serif; padding:6px 8px; border:1px solid #cfc7b6; border-radius:6px; background:#fff; }
+  #decide .calc { margin:10px 0 0; font:15px system-ui,sans-serif; color:#22201c; }
+  #decide .calc b { color:#2f5d50; }
+  #decide .br { background:#fff; border:1px solid #e2ddd3; border-radius:8px; padding:12px 14px; margin:12px 0; }
+  #decide .br.fit { border:2px solid #2f5d50; }
+  #decide .br h3 { font-size:17px; margin:0 0 4px; }
+  #decide .fitnote { display:none; font:13px system-ui,sans-serif; color:#2f5d50; }
+  #decide .br.fit .fitnote { display:inline; }
+  #decide .row { margin:6px 0; }
+  #decide .row b { font:13px system-ui,sans-serif; text-transform:uppercase; letter-spacing:.04em; color:#5f5a52; display:block; }
+  #decide ul { margin:4px 0; padding-left:18px; }
+  #decide .src { font-size:13px; color:#5f5a52; }
+  #decide .fine { font:13px system-ui,sans-serif; color:#5f5a52; margin-top:14px; }
+</style>
+<h2>Your decision</h2>
+<p class="q" id="dq"></p>
+<div class="params" id="dparams"></div>
+<div class="calc" id="dcalc"></div>
+<div id="dbranches"></div>
+<p class="fine">Every path is shown, whatever you enter. A green border means it fits the numbers you typed. That's the page's guess, not advice. "Not now" is always a path, and it costs nothing to take. Each fact has its source so you can check it. What you type stays on this page and is never sent or saved.</p>
+</section>
+<script>
+(function(){
+  const S = {"question":"What kind of kit does this job need?","params":[{"id":"freq","label":"Times a month the job happens","def":4},{"id":"mins","label":"Minutes each time","def":45},{"id":"steps","label":"Steps in it","def":8},{"id":"people","label":"People who can do it now","def":1}],"calcs":[{"id":"year","label":"Hours a year this job takes","expr":"Math.round(freq*12*mins/60)"}],"branches":[{"name":"A do-confirm checklist","fitsIf":"freq>=4","fits":"The job happens {freq} times a month. People know it, and a list catches what slips.","costs":"One page, kept current.","known":[{"t":"A 19-item surgical checklist across 8 hospitals cut deaths from 1.5% to 0.8%.","src":"Haynes et al., NEJM","url":"https://pubmed.ncbi.nlm.nih.gov/19144931/","date":"2009"},{"t":"Replications were weaker: one found no significant change, and the effect depended on whether people used it.","src":"PubMed","url":"https://pubmed.ncbi.nlm.nih.gov/22123159/","date":"2012"},{"t":"In one study 85% of checklist items were ticked but only 54% of the tasks were done.","src":"PMC","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC7368994","date":"undated"}],"first":"Do the job, then check the list. Note any item that was never needed."},{"name":"A read-do checklist","fitsIf":"freq<2","fits":"The job is rare, so nobody remembers it between times.","costs":"Slower the first time.","known":[{"t":"Checklist design rules: a clear pause point, then read-do or do-confirm, kept short.","src":"Gawande, via Farnam Street","url":"https://fs.blog/the-checklist-manifesto/","date":"undated"}],"first":"Read each step aloud and do it, one at a time."},{"name":"A full written procedure","fitsIf":"steps>10","fits":"There are {steps} steps, too many for a short list.","costs":"It goes out of date. Someone has to keep it.","known":[{"t":"In 458 maintenance reports, the most common document problems were missing information (48%) and wrong information.","src":"Flight Safety Foundation","url":"https://flightsafety.org/asw-article/procedural-drift-causes-and-consequences/","date":"2017"},{"t":"Managers and workers see deviations differently: work as imagined, and work as done.","src":"Houston Methodist","url":"https://scholars.houstonmethodist.org/en/publications/the-realities-of-procedure-deviance-a-qualitative-examination-of-/","date":"undated"}],"first":"Name who keeps it, and date it."},{"name":"Show and shadow, no document yet","fitsIf":"steps<=5 && people<=1","fits":"Only {people} person can do it and it’s short. Watching once may be enough.","costs":"Two people’s time, once.","known":[{"t":"No solid study was found on shadowing compared with a written kit. Not confirmed.","src":"research note, 2026-12-03"}],"first":"Book one run where the new person does it and the old one watches."}],"notnow":{"name":"Not now","fits":"Any time. Nothing here has to be decided today.","costs":"Nothing. The job keeps running the way it does now.","known":[],"first":"Close this page. It will be the same when you come back."}};
+  const $ = id => document.getElementById(id);
+  $('dq').textContent = S.question;
+  const vals = {};
+  const box = $('dparams');
+  S.params.forEach(p => {
+    const w = document.createElement('div');
+    const l = document.createElement('label'); l.textContent = p.label; l.htmlFor = 'p_'+p.id;
+    let el;
+    if (p.options) { el = document.createElement('select'); p.options.forEach(o => { const op = document.createElement('option'); op.value = o; op.textContent = o; el.appendChild(op); }); el.value = p.def; }
+    else { el = document.createElement('input'); el.type = p.type || 'number'; el.value = p.def; if (el.type === 'number') { el.min = 0; el.inputMode = 'decimal'; } }
+    el.id = 'p_'+p.id; el.addEventListener('input', render);
+    w.appendChild(l); w.appendChild(el); box.appendChild(w);
+  });
+  function read(){ S.params.forEach(p => { const v = $('p_'+p.id).value; vals[p.id] = (p.options || p.type === 'text') ? v : (parseFloat(v) || 0); }); }
+  function ev(expr){ try { const f = new Function(...Object.keys(vals), 'return (' + expr + ');'); return f(...Object.values(vals)); } catch(e) { return ''; } }
+  function fill(t){ return String(t).replace(/\{([a-zA-Z_]\w*)\}/g, (m,k) => { const v = vals[k]; if (v === undefined) return m; return typeof v === 'number' ? (Math.round(v*10)/10).toLocaleString() : v; }); }
+  function esc(s){ return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+  function render(){
+    read();
+    (S.calcs||[]).forEach(c => { vals[c.id] = ev(c.expr); });
+    $('dcalc').innerHTML = (S.calcs||[]).map(c => esc(c.label) + ': <b>' + esc(fill('{'+c.id+'}')) + '</b>').join(' &nbsp;·&nbsp; ');
+    const all = S.branches.concat([S.notnow]);
+    $('dbranches').innerHTML = all.map(b => {
+      const fit = b.fitsIf ? !!ev(b.fitsIf) : false;
+      const known = (b.known||[]).map(k => '<li>' + esc(fill(k.t)) + (k.url ? ' <span class="src">(<a href="' + k.url + '">' + esc(k.src) + '</a>' + (k.date ? ', ' + esc(k.date) : '') + ')</span>' : (k.src ? ' <span class="src">(' + esc(k.src) + ')</span>' : '')) + '</li>').join('');
+      return '<div class="br' + (fit ? ' fit' : '') + '"><h3>' + esc(fill(b.name)) + ' <span class="fitnote">· fits what you entered</span></h3>'
+        + '<div class="row"><b>When it fits</b>' + esc(fill(b.fits)) + '</div>'
+        + '<div class="row"><b>What it costs</b>' + esc(fill(b.costs)) + '</div>'
+        + (known ? '<div class="row"><b>What’s known</b><ul>' + known + '</ul></div>' : '')
+        + '<div class="row"><b>First step</b>' + esc(fill(b.first)) + '</div></div>';
+    }).join('');
+  }
+  render();
+})();
+</script>
+</main></body></html>

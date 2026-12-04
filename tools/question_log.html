@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Question Log</title>
+<style>
+  :root { --bg:#faf8f4; --ink:#22201c; --soft:#5f5a52; --line:#e2ddd3; --card:#fff; --acc:#2f5d50; --fill:#fff3c4; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 Georgia, "Iowan Old Style", serif; }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 80px; }
+  h1 { font-size:28px; font-weight:normal; margin:0 0 6px; }
+  h2 { font-size:20px; font-weight:normal; margin:34px 0 8px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+  h3 { font-size:17px; margin:0 0 6px; }
+  .lede { color:var(--soft); }
+  .note { background:#eef4f1; border-radius:8px; padding:10px 14px; margin:12px 0; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; }
+  .step b.n { display:inline-block; width:24px; color:var(--acc); }
+  .paste { background:var(--card); border:1px solid var(--line); border-radius:8px; margin:10px 0; }
+  .paste .bar { display:flex; justify-content:space-between; align-items:center; padding:8px 12px; border-bottom:1px solid var(--line); font:14px system-ui,sans-serif; }
+  .paste pre { margin:0; padding:12px; white-space:pre-wrap; word-wrap:break-word; font:14px/1.5 ui-monospace,Consolas,monospace; }
+  .paste pre i { background:var(--fill); font-style:normal; }
+  button { font:14px system-ui,sans-serif; border:1px solid var(--acc); color:var(--acc); background:#fff; border-radius:6px; padding:4px 10px; cursor:pointer; }
+  ul { padding-left:20px; }
+  table { border-collapse:collapse; width:100%; font-size:15px; }
+  td, th { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-weight:normal; color:var(--soft); }
+  .foot { color:var(--soft); font-size:14px; margin-top:40px; }
+</style>
+<script>
+  function copyPaste(btn){ const t=btn.closest('.paste').querySelector('pre').innerText; navigator.clipboard.writeText(t).then(()=>{btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1500);},()=>{btn.textContent='Select and copy by hand';}); }
+</script>
+
+</head><body><main>
+<div style="font:15px/1.5 system-ui,sans-serif;background:#f3efe6;color:#22201c;border:1px solid #ddd5c4;border-radius:8px;padding:12px 14px;margin:0 0 20px">
+  <div style="font-size:14px"><a href="../toolkits.html">&larr; Toolkits</a> · Our Shared Gifts</div>
+  <div style="font-weight:600">The Question Log</div>
+  <div>Keep the real questions people ask, and turn the unanswered ones into what you make next.</div>
+  <div style="color:#5f5a52;font-size:14px">About 15 minutes to start. Yours as a gift: use it, change it, pass it on, with nothing owed. Nothing you type is sent or saved anywhere. The decision page is at the end: <a href="#decide">go to it</a>.</div>
+</div>
+
+<h1>The Question Log</h1>
+<p class="lede">Keep the real questions people ask in groups, in their own words. Once a week, the unanswered ones become your list of what to make next. Replying is optional. The log is the point.</p>
+
+<div class="note"><b>Try it in 15 minutes.</b> Scroll one group for ten minutes. Copy every real question with its link. Paste them into the sorter. You now have the first rows of your log.</div>
+
+<h2>What counts as a question</h2>
+<p>A person asking something they don't know. A stance with a question mark, a rant, a news share or a grief post isn't one. Most posts aren't questions, so expect a low hit rate and keep the bar high.</p>
+
+<h2>The steps</h2>
+<div class="step"><b class="n">1</b><b>Build your answer shelf once.</b> A list of what you've already made that answers common questions: articles, recipes, guides, videos.</div>
+<div class="paste"><div class="bar"><span>Answer shelf</span><button onclick="copyPaste(this)">Copy</button></div><pre>Help me build an answer shelf. Here are our titles and links: <i>[paste up to 50]</i>
+List 25 questions a real person might ask that one of these answers. Include questions from spaces where nobody uses our niche's words (parents, budget cooks, beginners). For each: the question in everyday words, the title that answers it, and sure / check it.
+Mark the list as a best guess. You don't know how often people ask.</pre></div>
+
+<div class="step"><b class="n">2</b><b>A person scrolls.</b> AI tools can't see inside Facebook groups, and the site's terms forbid automated collection. Set a timer, read each group's rules, and copy only the question and its link. Leave names out. Nothing from a group is shared outside your log.</div>
+
+<div class="step"><b class="n">3</b><b>Sort and log.</b></div>
+<div class="paste"><div class="bar"><span>Sorter</span><button onclick="copyPaste(this)">Copy</button></div><pre>Here are questions copied from groups, no names, each with its link: <i>[paste]</i>
+Here is our answer shelf: <i>[paste]</i>
+For each, first say whether it's a real open question. If not, write "not a question" and move on.
+For each real one, give a log row:
+Date | Where | Link | Their question (exact words) | Friction (one or two words; reuse labels that fit) | Already answered? (shelf title, partly, or no) | Replied? | Came back
+Never guess a link to our content. If it isn't on the shelf, write "check."</pre></div>
+
+<div class="step"><b class="n">4</b><b>Reply only where there's a gap.</b> Read the replies already there. If someone said it, don't add a tenth version. If there's a gap, answer the literal question in the reply itself, under 80 words, and post it by hand. Links only where the group allows them.</div>
+
+<div class="step"><b class="n">5</b><b>Once a week, count.</b></div>
+<div class="paste"><div class="bar"><span>Weekly count</span><button onclick="copyPaste(this)">Copy</button></div><pre>Here are this week's log rows: <i>[paste]</i>
+Count questions by Friction. List every "no" under Already answered, with the exact question. Name the three frictions that came up most. Report only what the rows show. If it's too early to tell, say so.</pre></div>
+
+<h2>The log</h2>
+<table>
+<tr><th>Column</th><th>What goes in it</th></tr>
+<tr><td>Date · Where · Link</td><td>When, which group, the post's own link</td></tr>
+<tr><td>Their question</td><td>Exact words, quoted. Not a summary.</td></tr>
+<tr><td>Friction</td><td>One or two words you choose as you go. Let the list grow from what people ask.</td></tr>
+<tr><td>Already answered?</td><td>Which piece, partly, or no</td></tr>
+<tr><td>Replied? · Came back</td><td>Filled in later</td></tr>
+</table>
+
+<p class="foot">Made by Kevin Mears with Claude, from his own practice of finding open questions on three platforms. Change anything; it's yours. This page sends nothing and saves nothing.</p>
+
+<section id="decide" style="font:16px/1.55 Georgia,serif;margin:40px 0 0;border-top:2px solid #2f5d50;padding-top:16px">
+<style>
+  #decide h2 { font-size:21px; font-weight:normal; margin:0 0 4px; border:none; }
+  #decide .q { color:#5f5a52; margin:0 0 12px; }
+  #decide .params { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; background:#f3efe6; border-radius:8px; padding:12px; }
+  #decide label { display:block; font:14px system-ui,sans-serif; color:#5f5a52; }
+  #decide input, #decide select { width:100%; font:16px system-ui,sans-serif; padding:6px 8px; border:1px solid #cfc7b6; border-radius:6px; background:#fff; }
+  #decide .calc { margin:10px 0 0; font:15px system-ui,sans-serif; color:#22201c; }
+  #decide .calc b { color:#2f5d50; }
+  #decide .br { background:#fff; border:1px solid #e2ddd3; border-radius:8px; padding:12px 14px; margin:12px 0; }
+  #decide .br.fit { border:2px solid #2f5d50; }
+  #decide .br h3 { font-size:17px; margin:0 0 4px; }
+  #decide .fitnote { display:none; font:13px system-ui,sans-serif; color:#2f5d50; }
+  #decide .br.fit .fitnote { display:inline; }
+  #decide .row { margin:6px 0; }
+  #decide .row b { font:13px system-ui,sans-serif; text-transform:uppercase; letter-spacing:.04em; color:#5f5a52; display:block; }
+  #decide ul { margin:4px 0; padding-left:18px; }
+  #decide .src { font-size:13px; color:#5f5a52; }
+  #decide .fine { font:13px system-ui,sans-serif; color:#5f5a52; margin-top:14px; }
+</style>
+<h2>Your decision</h2>
+<p class="q" id="dq"></p>
+<div class="params" id="dparams"></div>
+<div class="calc" id="dcalc"></div>
+<div id="dbranches"></div>
+<p class="fine">Every path is shown, whatever you enter. A green border means it fits the numbers you typed. That's the page's guess, not advice. "Not now" is always a path, and it costs nothing to take. Each fact has its source so you can check it. What you type stays on this page and is never sent or saved.</p>
+</section>
+<script>
+(function(){
+  const S = {"question":"How will you gather the questions?","params":[{"id":"minutes","label":"Minutes a week scrolling","def":60},{"id":"rate","label":"Real questions found per hour (a guess)","def":4},{"id":"weeks","label":"Weeks to try it","def":4},{"id":"reply","label":"Reply too?","options":["no, just log","where there is a gap","as our Page"],"def":"where there is a gap"}],"calcs":[{"id":"total","label":"Questions logged by the end","expr":"Math.round(minutes/60*rate*weeks)"}],"branches":[{"name":"Log only, no replies","fitsIf":"reply==='no, just log'","fits":"The point is learning what people need, not being seen.","costs":"{minutes} minutes a week. About {total} questions in {weeks} weeks.","known":[{"t":"Group admins can download Group Insights, but they cover counts and members, not post text. There is no confirmed official export of posts.","src":"Social Media Examiner","url":"https://www.socialmediaexaminer.com/how-to-understand-facebook-group-insights/","date":"undated"}],"first":"Set a weekly timer and make the sheet."},{"name":"Log, and reply where there is a gap","fitsIf":"reply==='where there is a gap'","fits":"You want to help, and only where the thread missed something.","costs":"More time per question, and care with links.","known":[{"t":"Meta’s spam standard bars engaging at very high frequency, and lower-frequency activity can be restricted when it repeats.","src":"Meta","url":"https://transparency.meta.com/policies/community-standards/spam/","date":"undated"},{"t":"Group admins can auto-decline posts with links, or decline likely spam.","src":"Meta","url":"https://about.fb.com/news/2021/06/new-tools-to-help-group-admins-manage-their-communities/","date":"2021"}],"first":"Read each group’s rules on links before the first reply."},{"name":"Reply as your Page","fitsIf":"reply==='as our Page'","fits":"The group allows Pages, and the brand should answer.","costs":"Some groups won’t allow it.","known":[{"t":"Admins decide whether Pages can join a group, and can ban a Page like any member. Current defaults are not confirmed.","src":"Jon Loomer","url":"https://www.jonloomer.com/pages-join-facebook-groups/","date":"2019"}],"first":"Check each group’s settings for Pages."},{"name":"Collect them automatically","fitsIf":"false","fits":"Shown so the whole field is in view. Nothing in this kit does it.","costs":"Breaking Meta’s terms.","known":[{"t":"Collecting data from Meta products by automated means without permission is barred, even if it fails.","src":"Meta","url":"https://developers.facebook.com/docs/development/terms-and-policies/automated-data-collection/","date":"undated"},{"t":"A court found a data-harvesting company breached Meta’s terms.","src":"Courthouse News","url":"https://www.courthousenews.com/judge-rules-brandtotals-data-harvesting-violates-metas-terms-of-use-and-anti-hacking-laws/","date":"2022"}],"first":"Don’t. A person scrolls."}],"notnow":{"name":"Not now","fits":"Any time. Nothing here has to be decided today.","costs":"Nothing. The questions will still be there.","known":[],"first":"Close this page. It will be the same when you come back."}};
+  const $ = id => document.getElementById(id);
+  $('dq').textContent = S.question;
+  const vals = {};
+  const box = $('dparams');
+  S.params.forEach(p => {
+    const w = document.createElement('div');
+    const l = document.createElement('label'); l.textContent = p.label; l.htmlFor = 'p_'+p.id;
+    let el;
+    if (p.options) { el = document.createElement('select'); p.options.forEach(o => { const op = document.createElement('option'); op.value = o; op.textContent = o; el.appendChild(op); }); el.value = p.def; }
+    else { el = document.createElement('input'); el.type = p.type || 'number'; el.value = p.def; if (el.type === 'number') { el.min = 0; el.inputMode = 'decimal'; } }
+    el.id = 'p_'+p.id; el.addEventListener('input', render);
+    w.appendChild(l); w.appendChild(el); box.appendChild(w);
+  });
+  function read(){ S.params.forEach(p => { const v = $('p_'+p.id).value; vals[p.id] = (p.options || p.type === 'text') ? v : (parseFloat(v) || 0); }); }
+  function ev(expr){ try { const f = new Function(...Object.keys(vals), 'return (' + expr + ');'); return f(...Object.values(vals)); } catch(e) { return ''; } }
+  function fill(t){ return String(t).replace(/\{([a-zA-Z_]\w*)\}/g, (m,k) => { const v = vals[k]; if (v === undefined) return m; return typeof v === 'number' ? (Math.round(v*10)/10).toLocaleString() : v; }); }
+  function esc(s){ return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+  function render(){
+    read();
+    (S.calcs||[]).forEach(c => { vals[c.id] = ev(c.expr); });
+    $('dcalc').innerHTML = (S.calcs||[]).map(c => esc(c.label) + ': <b>' + esc(fill('{'+c.id+'}')) + '</b>').join(' &nbsp;·&nbsp; ');
+    const all = S.branches.concat([S.notnow]);
+    $('dbranches').innerHTML = all.map(b => {
+      const fit = b.fitsIf ? !!ev(b.fitsIf) : false;
+      const known = (b.known||[]).map(k => '<li>' + esc(fill(k.t)) + (k.url ? ' <span class="src">(<a href="' + k.url + '">' + esc(k.src) + '</a>' + (k.date ? ', ' + esc(k.date) : '') + ')</span>' : (k.src ? ' <span class="src">(' + esc(k.src) + ')</span>' : '')) + '</li>').join('');
+      return '<div class="br' + (fit ? ' fit' : '') + '"><h3>' + esc(fill(b.name)) + ' <span class="fitnote">· fits what you entered</span></h3>'
+        + '<div class="row"><b>When it fits</b>' + esc(fill(b.fits)) + '</div>'
+        + '<div class="row"><b>What it costs</b>' + esc(fill(b.costs)) + '</div>'
+        + (known ? '<div class="row"><b>What’s known</b><ul>' + known + '</ul></div>' : '')
+        + '<div class="row"><b>First step</b>' + esc(fill(b.first)) + '</div></div>';
+    }).join('');
+  }
+  render();
+})();
+</script>
+</main></body></html>
