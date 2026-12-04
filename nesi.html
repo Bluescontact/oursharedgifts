@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NESI · Our Shared Gifts</title>
+<meta name="description" content="NESI: a private place on your own computer to set down what you carry, in your own words. It can't send, notify, count or score you.">
+<link rel="stylesheet" href="site.css">
+<style>
+  .band{padding-top:30px;padding-bottom:30px;border-top:1px solid var(--line)}
+  .band h2{font-size:clamp(26px,3vw,32px);margin:0 0 8px}
+  .nevers{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:10px 0}
+  .never{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:17px;line-height:1.5}
+  .never b{display:block;font-family:var(--display);font-weight:500;font-size:21px}
+  .state{background:var(--card);border:1px solid var(--line);border-left:5px solid #8a6420;border-radius:10px;padding:14px 18px}
+  .state p{margin:0 0 6px}
+  .modes{margin:8px 0;padding-left:20px}
+  .modes li{margin:4px 0}
+  .nz{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .nz-l{display:block;font-family:var(--sans);font-size:14px;color:var(--ink-soft);margin-bottom:4px}
+  .nz textarea{width:100%;font:17px/1.5 var(--serif);padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);box-sizing:border-box}
+  .nz-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .nz-end{justify-content:flex-end;border-top:1px solid var(--line);padding-top:10px;margin-bottom:0}
+  .nz-b{font-family:var(--sans);font-size:14px;padding:8px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);cursor:pointer}
+  .nz-main{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .nz-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 8px}
+  .nz-tab{font-family:var(--sans);font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);cursor:pointer}
+  .nz-tab[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .nz-place{margin:12px 0 4px;font-family:var(--sans);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+  .nz-piece{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0;background:var(--paper)}
+  .nz-piece p{margin:0 0 6px;white-space:pre-wrap}
+  .nz-piece select,.nz-piece label{font-family:var(--sans);font-size:13px;color:var(--ink-soft)}
+  .nz-empty{color:var(--ink-soft);font-size:16px}
+  .made{font-family:var(--sans);font-size:14px;color:var(--ink-soft)}
+</style>
+<!--META--><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta property="og:type" content="website"><meta property="og:site_name" content="Our Shared Gifts"><meta property="og:title" content="NESI · Our Shared Gifts"><meta property="og:description" content="NESI: a private place on your own computer to set down what you carry, in your own words. It can't send, notify, count or score you."><meta property="og:url" content="https://www.oursharedgifts.org/nesi.html"><meta property="og:image" content="https://www.oursharedgifts.org/assets/img/kevin.jpg"><meta property="og:image:alt" content="Kevin Mears, smiling, in front of his green school bus"><meta name="twitter:card" content="summary"><!--/META-->
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="mark" href="index.html">Our Shared Gifts</a>
+      <nav aria-label="Site">
+        <a href="four.html">The four</a>
+        <a href="library.html">Library</a>
+        <a href="toolkits.html">Toolkits</a>
+        <a href="kevin.html">Kevin</a>
+        <a href="nesi.html" aria-current="page">NESI</a>
+        <a href="gives.html">How this site gives</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="wrap prose wide" style="padding-top:44px">
+      <p class="eyebrow">A program I'm building</p>
+      <h1>NESI</h1>
+      <p class="lede">A place to set things down. NESI holds what you carry, in your own words, on one map you can see all at once. It stays on your own computer, locked. It sends nothing on its own.</p>
+    </section>
+
+    <section class="wrap prose wide band">
+      <h2>Where it stands</h2>
+      <div class="state">
+        <p><b>There's no download yet.</b> NESI runs on Windows 10 and 11, and the code is public, but there isn't an installer anyone can download. When there is one, it will be linked here. <a href="#try">You can try a small part of it right here.</a></p>
+        <p>It's free, and it stays free. The code is open, under the MIT and Apache licenses, so anyone can use it, change it, or build on it.</p>
+        <p class="made">As of December 3, 2026.</p>
+      </div>
+    </section>
+
+
+    <section class="wrap prose wide band" id="try">
+      <h2>Try a small part of it here</h2>
+      <p>This is a small part of NESI, running in your browser. Whatever you set down stays in this browser only. It can't send anything, it doesn't count anything, and you can take it all out or delete it at any time.</p>
+      <div class="nz">
+        <label for="nz-text" class="nz-l">Set something down, in a word or many</label>
+        <textarea id="nz-text" rows="3"></textarea>
+        <div class="nz-row"><button type="button" class="nz-b nz-main" id="nz-set">Set it down</button></div>
+        <div class="nz-tabs" role="tablist">
+          <button type="button" role="tab" class="nz-tab" data-v="rest" aria-selected="true">Rest: everything</button>
+          <button type="button" role="tab" class="nz-tab" data-v="out" aria-selected="false">Out: only what you chose to show</button>
+        </div>
+        <div id="nz-view" aria-live="polite"></div>
+        <div class="nz-row nz-end">
+          <button type="button" class="nz-b" id="nz-take">Take it all out, as a file</button>
+          <button type="button" class="nz-b" id="nz-del">Delete everything</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap prose wide band">
+      <h2>What NESI can never do</h2>
+      <p>These are missing on purpose.</p>
+      <div class="nevers">
+        <div class="never"><b>It can't send on its own.</b>No email, no posting, no uploading. If you switch on an AI, you see exactly what would go before it goes.</div>
+        <div class="never"><b>It can't notify you.</b>It waits until you open it.</div>
+        <div class="never"><b>It can't decide for you.</b>An AI can only suggest, and nothing is yours until you keep it.</div>
+        <div class="never"><b>It can't read you.</b>There's no place to store your mood, your feelings or a score.</div>
+        <div class="never"><b>It can't count you.</b>No streaks, no totals, no ranks.</div>
+        <div class="never"><b>It can't keep you in.</b>You can take everything out as plain files, or delete it all, at any time.</div>
+      </div>
+    </section>
+
+    <section class="wrap prose wide band">
+      <h2>What it does</h2>
+      <p>You set something down, in a word or many. Then you can move it to where it belongs: something you need, something you're holding, something you can give, or something between you and other people. If you've made <a href="your-tetra.html">your page in four boxes</a>, these will feel familiar.</p>
+      <ul class="modes">
+        <li><b>Rest:</b> your pieces, and a way to find them.</li>
+        <li><b>Motion:</b> what's waiting, and what you did today.</li>
+        <li><b>Map:</b> your own sentences, connected, so you can see the whole at once.</li>
+        <li><b>Out:</b> only what you choose to show other people.</li>
+      </ul>
+    </section>
+
+    <section class="wrap prose wide band">
+      <h2>How it fits here</h2>
+      <p>NESI is a gift, like the tools: free, with nothing owed. If you'd like to try it when there's a download, <a href="contact.html">write to me</a>.</p>
+      <p>The code and the full list of what it can never do are public, on other sites of mine: <a href="https://github.com/Bluescontact/NESI">the code, on GitHub</a>, and <a href="https://bluescontact.github.io/NESI/CHARTER.html">the charter</a>.</p>
+      <p class="made">How this was made: I drafted this page with an AI and chose to share it as my own.</p>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Take what holds. No cookies, no analytics, and nothing is owed back.</p>
+      <p><a href="kevin.html#ways">Ways in</a> · <a href="book.html">Book an hour</a> · <a href="contact.html">Write to Kevin</a> · <a href="give.html">Give something back</a> · <a href="dance.html">Dance</a> · <a href="somatic-witnessing.html">Somatic Witnessing</a></p>
+    </div>
+  </footer>
+  <script>
+  // A small part of NESI, in the browser. Kept only in this browser (localStorage). No network calls,
+  // no counts, no notices. Take it out as a plain file, or delete it all.
+  (function () {
+    var KEY = 'nesi-embedded-v1', PLACES = [['unsure','Not sure yet'],['need','Something I need'],['hold','Something I\u2019m holding'],['give','Something I can give'],['between','Between me and other people']];
+    var S = []; try { S = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { S = []; }
+    var view = 'rest', $ = function (id) { return document.getElementById(id); };
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    function render() {
+      var list = view === 'out' ? S.filter(function (p) { return p.show; }) : S, html = '';
+      if (!list.length) html = '<p class="nz-empty">' + (view === 'out' ? 'Nothing is marked to show yet. Out holds only what you choose.' : 'Nothing set down yet.') + '</p>';
+      PLACES.forEach(function (pl) {
+        var here = list.filter(function (p) { return p.place === pl[0]; });
+        if (!here.length) return;
+        html += '<p class="nz-place">' + pl[1] + '</p>';
+        here.forEach(function (p) {
+          html += '<div class="nz-piece"><p>' + esc(p.text) + '</p>' + (view === 'rest'
+            ? '<label>Put it in <select data-id="' + p.id + '">' + PLACES.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === p.place ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label> &nbsp; <label><input type="checkbox" data-show="' + p.id + '"' + (p.show ? ' checked' : '') + '> Show in Out</label> &nbsp; <button type="button" class="nz-b" data-rm="' + p.id + '">Remove</button>'
+            : '') + '</div>';
+        });
+      });
+      $('nz-view').innerHTML = html;
+    }
+    $('nz-set').addEventListener('click', function () {
+      var t = $('nz-text').value.trim(); if (!t) return;
+      S.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), text: t, place: 'unsure', show: false, at: new Date().toISOString().slice(0, 10) });
+      $('nz-text').value = ''; save(); render();
+    });
+    $('nz-view').addEventListener('change', function (e) {
+      var id = e.target.dataset.id || e.target.dataset.show, p = S.find(function (x) { return x.id === id; }); if (!p) return;
+      if (e.target.dataset.id) p.place = e.target.value; else p.show = e.target.checked;
+      save(); render();
+    });
+    $('nz-view').addEventListener('click', function (e) {
+      var id = e.target.dataset.rm; if (!id) return;
+      S = S.filter(function (x) { return x.id !== id; }); save(); render();
+    });
+    document.querySelectorAll('.nz-tab').forEach(function (b) {
+      b.addEventListener('click', function () { view = b.dataset.v; document.querySelectorAll('.nz-tab').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); }); render(); });
+    });
+    $('nz-take').addEventListener('click', function () {
+      var lines = ['What I set down in NESI, taken out ' + new Date().toISOString().slice(0, 10), ''];
+      PLACES.forEach(function (pl) { var here = S.filter(function (p) { return p.place === pl[0]; }); if (!here.length) return; lines.push(pl[1].toUpperCase()); here.forEach(function (p) { lines.push('- ' + p.text + (p.show ? '   (shown in Out)' : '') + '   [' + p.at + ']'); }); lines.push(''); });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/plain' })); a.download = 'nesi-set-down.txt'; a.click();
+    });
+    $('nz-del').addEventListener('click', function () {
+      if (!S.length || !confirm('Delete everything you set down here? This can\u2019t be undone.')) return;
+      S = []; try { localStorage.removeItem(KEY); } catch (e) {} render();
+    });
+    render();
+  })();
+  </script>
+</body>
+</html>

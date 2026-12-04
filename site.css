@@ -132,7 +132,7 @@ blockquote{margin:8px 0 1.4em;padding:2px 0 2px 22px;border-left:3px solid var(-
 @media (max-width:640px){.tool{grid-template-columns:1fr;gap:12px}}
 
 /* gives */
-.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 1.2em}
+.ways{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:0 0 1.2em}
 .way{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--k);border-radius:10px;padding:14px}
 .way h3{font-family:var(--display);font-size:24px;font-weight:500;margin:0 0 4px}
 .way p{font-size:16px;line-height:1.55;margin:0}

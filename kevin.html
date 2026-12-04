@@ -23,20 +23,21 @@
   .word cite{display:block;font-family:var(--sans);font-size:13px;font-style:normal;color:var(--ink-soft)}
 
   .ways-wrap{overflow-x:auto;margin:10px 0 18px}
-  table.ways{border-collapse:collapse;width:100%;min-width:640px;font-size:16px}
-  .ways th,.ways td{border:1px solid var(--line);padding:10px;vertical-align:top;text-align:left;background:var(--card)}
-  .ways thead th{font-family:var(--sans);font-size:14px;font-weight:600;background:var(--paper)}
-  .ways tbody th{font-family:var(--sans);font-size:14px;white-space:nowrap;background:var(--paper)}
-  .ways td p{margin:0 0 8px;line-height:1.4}
-  .ways td span{display:block;font-family:var(--sans);font-size:13px;color:var(--ink-soft)}
-  .ways .none{color:var(--ink-soft)}
-  @media (max-width:640px){table.ways{min-width:0}.ways thead{display:none}.ways tr{display:block;border:1px solid var(--line);border-radius:10px;margin:0 0 12px;overflow:hidden}.ways tbody th{display:block;border:none;border-bottom:1px solid var(--line)}.ways td{display:block;border:none;border-bottom:1px solid var(--line)}.ways td::before{content:attr(data-col);display:block;font-family:var(--sans);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:4px}}
+  table.waymap{border-collapse:collapse;width:100%;min-width:640px;font-size:16px}
+  .waymap th,.waymap td{border:1px solid var(--line);padding:10px;vertical-align:top;text-align:left;background:var(--card)}
+  .waymap thead th{font-family:var(--sans);font-size:14px;font-weight:600;background:var(--paper)}
+  .waymap tbody th{font-family:var(--sans);font-size:14px;white-space:nowrap;background:var(--paper)}
+  .waymap td p{margin:0 0 8px;line-height:1.4}
+  .waymap td span{display:block;font-family:var(--sans);font-size:13px;color:var(--ink-soft)}
+  .waymap .none{color:var(--ink-soft)}
+  @media (max-width:640px){table.waymap{min-width:0}.waymap thead{display:none}.waymap tr{display:block;border:1px solid var(--line);border-radius:10px;margin:0 0 12px;overflow:hidden}.waymap tbody th{display:block;border:none;border-bottom:1px solid var(--line)}.waymap td{display:block;border:none;border-bottom:1px solid var(--line)}.waymap td::before{content:attr(data-col);display:block;font-family:var(--sans);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:4px}}
   .floor{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;background:var(--paper-2,#efeae0);border-radius:10px;padding:12px}
   .floor label{font-family:var(--sans);font-size:14px;color:var(--ink-soft)}
   .floor input{display:block;width:100%;font:16px var(--sans);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);margin-top:4px}
   .floor-out{font-family:var(--sans);font-size:17px;margin:12px 0 4px}
   .made{font-family:var(--sans);font-size:14px;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:14px;margin-top:28px}
 </style>
+<!--META--><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta property="og:type" content="website"><meta property="og:site_name" content="Our Shared Gifts"><meta property="og:title" content="Kevin Mears · Our Shared Gifts"><meta property="og:description" content="Builder, dancer, musician, friend. What I can share, where I am now, and where you can help."><meta property="og:url" content="https://www.oursharedgifts.org/kevin.html"><meta property="og:image" content="https://www.oursharedgifts.org/assets/img/kevin.jpg"><meta property="og:image:alt" content="Kevin Mears, smiling, in front of his green school bus"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://www.oursharedgifts.org/#kevin", "name": "Kevin Mears", "description": "Builder, dancer, musician, friend.", "url": "https://www.oursharedgifts.org/kevin.html", "image": "https://www.oursharedgifts.org/assets/img/kevin.jpg", "sameAs": ["https://kevinmears.substack.com", "https://github.com/Bluescontact"]}, {"@type": "WebSite", "@id": "https://www.oursharedgifts.org/#site", "name": "Our Shared Gifts", "url": "https://www.oursharedgifts.org/", "author": {"@id": "https://www.oursharedgifts.org/#kevin"}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "creditText": "Drafted with an AI and shared by Kevin Mears as his own."}]}</script><!--/META-->
 </head>
 <body>
   <header class="top">
@@ -47,7 +48,7 @@
         <a href="library.html">Library</a>
         <a href="toolkits.html">Toolkits</a>
         <a href="kevin.html" aria-current="page">Kevin</a>
-        <a href="https://bluescontact.github.io/NESI/">NESI app</a>
+        <a href="nesi.html">NESI</a>
         <a href="gives.html">How this site gives</a>
       </nav>
     </div>
@@ -220,7 +221,7 @@
           <h3>Dance</h3>
           <p>A class, a private lesson, or teaching at your event, where others share the running of it with me.</p>
           <p class="help-get"><span>What you get:</span> a floor where nervous beginners find their feet.</p>
-          <a class="help-go" href="dance.html">About dance →</a>
+          <a class="help-go" href="contact.html">Write to me about this →</a>
         </article>
         <article class="help" data-tag="dance">
           <p class="help-tag">Dance and gathering</p>
@@ -275,12 +276,12 @@
 
 
       <h2 id="ways">Ways in, and the floor</h2>
-      <p>Everything here moves one of three ways: as a gift, as a trade, or paid. A gift can run either way, from me or to me. You name the amount for anything paid or given. The sizes are reference points, not prices.</p>
-      <div class="ways-wrap"><table class="ways">
+      <p>Everything here moves one of four ways: a gift from me, a trade, paid work, or a gift to me. You name the amount for anything paid or given. The sizes are reference points, not prices.</p>
+      <div class="ways-wrap"><table class="waymap">
         <thead><tr><th></th><th scope="col" title="Given because you want to, with no terms. Complete the moment it's given. Nothing is owed after.">From me, as a gift</th><th scope="col" title="Each of us gives something the other values, agreed in writing first. From my side, anything on the menu.">A trade</th><th scope="col" title="Money for a defined thing, at an amount you set. I'll send an invoice if you need one.">Paid for</th><th scope="col" title="Money given because you want to, with no terms. It buys nothing and binds no one.">Given to me</th></tr></thead>
         <tbody>
-<tr><th scope="row">About $5</th><td data-col="From me, as a gift"><p><a href="toolkits.html">Any of the tools</a><span>yours as a gift</span></p></td><td data-col="A trade"><p class="none">—</p></td><td data-col="Paid for"><p>undefined</p></td><td data-col="Given to me"><p><a href="toolkits.html">A tool you used</a><span>paid for instead, if you’d like</span></p></td></tr>
-<tr><th scope="row">About $100</th><td data-col="From me, as a gift"><p><a href="https://bluescontact.github.io/tetra/">Pass my page to one person</a><span>with a stuck problem or a power setup that worries them</span></p></td><td data-col="A trade"><p><a href="#help">An hour of listening or a problem</a><span>for something you value, written down first</span></p></td><td data-col="Paid for"><p><a href="book.html">An hour</a><span>suggested $50 an hour</span></p><p><a href="#power">A look at your power setup</a><span>written, remote</span></p><p><a href="#stuck">A read of your writing</a></p></td><td data-col="Given to me"><p><a href="https://venmo.com/u/Kevin-Mears-11">$100</a><span>a week of groceries</span></p><p><a href="https://venmo.com/u/Kevin-Mears-11">$150</a><span>diesel for the next stretch</span></p></td></tr>
+<tr><th scope="row">About $5</th><td data-col="From me, as a gift"><p><a href="toolkits.html">Any of the tools</a><span>yours as a gift</span></p></td><td data-col="A trade"><p class="none">—</p></td><td data-col="Paid for"><p><a href="contact.html">A tool you used</a><span>paid for instead, if you’d like; no pay link yet, so write to me</span></p></td><td data-col="Given to me"><p><a href="https://venmo.com/u/Kevin-Mears-11">Any amount, by Venmo</a></p><p><a href="index.html">Passing this site to one person</a><span>costs nothing</span></p></td></tr>
+<tr><th scope="row">About $100</th><td data-col="From me, as a gift"><p><a href="contact.html">A sponsored hour</a><span>if you can’t pay; four were sponsored as of November 1, 2026</span></p></td><td data-col="A trade"><p><a href="#help">An hour of listening or a problem</a><span>for something you value, written down first</span></p></td><td data-col="Paid for"><p><a href="book.html">An hour</a><span>suggested $50 an hour</span></p><p><a href="#power">A look at your power setup</a><span>written, remote</span></p><p><a href="#stuck">A read of your writing</a></p></td><td data-col="Given to me"><p><a href="https://venmo.com/u/Kevin-Mears-11">$100</a><span>a week of groceries</span></p><p><a href="https://venmo.com/u/Kevin-Mears-11">$150</a><span>diesel for the next stretch</span></p></td></tr>
 <tr><th scope="row">About $1,000</th><td data-col="From me, as a gift"><p><a href="#power">A floor for someone in their vehicle</a><span>I install it free; they own it outright</span></p></td><td data-col="A trade"><p><a href="#project">A project built alongside you</a><span>for something you value, written down first</span></p></td><td data-col="Paid for"><p><a href="#power">A power system designed for you</a></p><p><a href="#team">A look at how your group runs, and a session</a></p><p><a href="#project">A week of land work</a><span>rate named up front</span></p></td><td data-col="Given to me"><p><a href="#power">Parts for someone’s floor</a><span>about $1,200 to $2,000</span></p><p><a href="https://venmo.com/u/Kevin-Mears-11">$1,200</a><span>one month of basics</span></p></td></tr>
 <tr><th scope="row">Every month</th><td data-col="From me, as a gift"><p><a href="library.html">The writing</a><span>free, and it stays free</span></p></td><td data-col="A trade"><p><a href="#stuck">An hour a week</a><span>traded, for a stretch we agree on</span></p></td><td data-col="Paid for"><p><a href="#stuck">An hour a week</a><span>paid, for a stretch we agree on</span></p></td><td data-col="Given to me"><p><a href="https://kevinmears.substack.com/subscribe">A paid subscription</a><span>unlocks nothing, leaves nothing owed</span></p></td></tr>
         </tbody>
@@ -295,7 +296,7 @@
         <label>Given, in dollars<input type="number" min="0" value="100" data-v="1"></label>
       </div>
       <p class="floor-out" id="floor-out"></p>
-      <p class="quiet">Any one route alone: 240 tools at $5, or 24 hours at $50, or 12 pieces around $100, or about one piece around $1,000. Five clients at an hour a week, at $50, comes to about $1,000 a month.</p>
+      <p class="quiet">Paid work is the route that can carry it: about 24 hours a month at $50. Tools paid for and gifts add to it.</p>
       <script>
       (function () {
         var ins = document.querySelectorAll('.floor input'), out = document.getElementById('floor-out');
@@ -310,11 +311,11 @@
 
       <h2>What I know</h2>
       <p>What I’ve written is in <a href="library.html">the library</a>, grouped by the four things every place that holds people is doing. What I learned by doing: elevators and the safety rules around them, building and renovation, solar and off-grid power, pest control, aquaponics, and holding a room full of people.</p>
-      <p>I had six wonderful hosts over the summer, and another six reached out after I posted about it to offer space for next season. I helped hosts with everything from chicken coops and shade cloth to reclaiming land from the blackberry invasion. A labor journalist has since published an article on my story.</p>
-      <p>Public, and yours to check: <a href="https://github.com/Bluescontact/building-9980-account">the documentation of my own case</a>, <a href="https://github.com/Bluescontact/setting-the-floor-dance">Setting the Floor</a>, and <a href="https://bluescontact.github.io/NESI/">NESI</a>. My standing list of what I’m open to: <a href="https://kevinmears.substack.com/p/invitations-im-open-to">Invitations I’m Open To</a>.</p>
+      <p>I had six wonderful hosts over the summer of 2026, and another six reached out after I posted about it to offer space for next season. I helped hosts with everything from chicken coops and shade cloth to reclaiming land from the blackberry invasion. A labor journalist has since published an article on my story.</p>
+      <p>Public, and yours to check: <a href="https://github.com/Bluescontact/building-9980-account">the documentation of my own case</a>, <a href="https://github.com/Bluescontact/setting-the-floor-dance">Setting the Floor</a>, and <a href="nesi.html">NESI</a>. My standing list of what I’m open to: <a href="https://kevinmears.substack.com/p/invitations-im-open-to">Invitations I’m Open To</a>.</p>
 
       <h2>How to meet me</h2>
-      <p>No brand sponsors this site, and it carries no affiliate links. I answer in writing, and I don’t promise a time.</p>
+      <p>I answer in writing, and I don’t promise a time.</p>
       <p>As a gift, with nothing owed. As a trade, agreed in writing first. Or paid, at an amount you name. <a href="book.html">Book an hour</a>, or <a href="contact.html">write to me</a>. I answer better in writing. How everything here is given: <a href="gives.html">how this site gives</a>.</p>
 
       <p class="made">How this was made: I drafted this page with an AI and chose to share it as my own. Where I am now, as of December 3, 2026.</p>
@@ -322,7 +323,7 @@
   </main>
   <footer class="foot">
     <div class="wrap foot-row">
-      <p>Take what holds. Nothing here is tracked, and nothing is owed back.</p>
+      <p>Take what holds. No cookies, no analytics, and nothing is owed back.</p>
       <p><a href="kevin.html#ways">Ways in</a> · <a href="book.html">Book an hour</a> · <a href="contact.html">Write to Kevin</a> · <a href="give.html">Give something back</a> · <a href="dance.html">Dance</a> · <a href="somatic-witnessing.html">Somatic Witnessing</a></p>
     </div>
   </footer>

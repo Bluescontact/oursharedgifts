@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", function () {
         status.className = "form-status note";
         form.appendChild(status);
       }
-      status.textContent = "Sent. It's with Kevin now.";
+      status.textContent = "Handed to the form service. Kevin answers in writing and doesn't promise a time. If you hear nothing, writing again is always fine.";
       status.setAttribute("role", "status");
       if (submitBtn) submitBtn.disabled = false;
     });
