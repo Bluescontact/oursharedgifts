@@ -21,6 +21,20 @@
   .word{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--line);font-size:16px}
   .word p{margin:0}
   .word cite{display:block;font-family:var(--sans);font-size:13px;font-style:normal;color:var(--ink-soft)}
+
+  .ways-wrap{overflow-x:auto;margin:10px 0 18px}
+  table.ways{border-collapse:collapse;width:100%;min-width:640px;font-size:16px}
+  .ways th,.ways td{border:1px solid var(--line);padding:10px;vertical-align:top;text-align:left;background:var(--card)}
+  .ways thead th{font-family:var(--sans);font-size:14px;font-weight:600;background:var(--paper)}
+  .ways tbody th{font-family:var(--sans);font-size:14px;white-space:nowrap;background:var(--paper)}
+  .ways td p{margin:0 0 8px;line-height:1.4}
+  .ways td span{display:block;font-family:var(--sans);font-size:13px;color:var(--ink-soft)}
+  .ways .none{color:var(--ink-soft)}
+  @media (max-width:640px){table.ways{min-width:0}.ways thead{display:none}.ways tr{display:block;border:1px solid var(--line);border-radius:10px;margin:0 0 12px;overflow:hidden}.ways tbody th{display:block;border:none;border-bottom:1px solid var(--line)}.ways td{display:block;border:none;border-bottom:1px solid var(--line)}.ways td::before{content:attr(data-col);display:block;font-family:var(--sans);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:4px}}
+  .floor{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;background:var(--paper-2,#efeae0);border-radius:10px;padding:12px}
+  .floor label{font-family:var(--sans);font-size:14px;color:var(--ink-soft)}
+  .floor input{display:block;width:100%;font:16px var(--sans);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);margin-top:4px}
+  .floor-out{font-family:var(--sans);font-size:17px;margin:12px 0 4px}
   .made{font-family:var(--sans);font-size:14px;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:14px;margin-top:28px}
 </style>
 </head>
@@ -259,6 +273,41 @@
         </article>
       </div>
 
+
+      <h2 id="ways">Ways in, and the floor</h2>
+      <p>Everything here moves one of three ways: as a gift, as a trade, or paid. A gift can run either way, from me or to me. You name the amount for anything paid or given. The sizes are reference points, not prices.</p>
+      <div class="ways-wrap"><table class="ways">
+        <thead><tr><th></th><th scope="col" title="Given because you want to, with no terms. Complete the moment it's given. Nothing is owed after.">From me, as a gift</th><th scope="col" title="Each of us gives something the other values, agreed in writing first. From my side, anything on the menu.">A trade</th><th scope="col" title="Money for a defined thing, at an amount you set. I'll send an invoice if you need one.">Paid for</th><th scope="col" title="Money given because you want to, with no terms. It buys nothing and binds no one.">Given to me</th></tr></thead>
+        <tbody>
+<tr><th scope="row">About $5</th><td data-col="From me, as a gift"><p><a href="toolkits.html">Any of the tools</a><span>yours as a gift</span></p></td><td data-col="A trade"><p class="none">—</p></td><td data-col="Paid for"><p>undefined</p></td><td data-col="Given to me"><p><a href="toolkits.html">A tool you used</a><span>paid for instead, if you’d like</span></p></td></tr>
+<tr><th scope="row">About $100</th><td data-col="From me, as a gift"><p><a href="https://bluescontact.github.io/tetra/">Pass my page to one person</a><span>with a stuck problem or a power setup that worries them</span></p></td><td data-col="A trade"><p><a href="#help">An hour of listening or a problem</a><span>for something you value, written down first</span></p></td><td data-col="Paid for"><p><a href="book.html">An hour</a><span>suggested $50 an hour</span></p><p><a href="#power">A look at your power setup</a><span>written, remote</span></p><p><a href="#stuck">A read of your writing</a></p></td><td data-col="Given to me"><p><a href="https://venmo.com/u/Kevin-Mears-11">$100</a><span>a week of groceries</span></p><p><a href="https://venmo.com/u/Kevin-Mears-11">$150</a><span>diesel for the next stretch</span></p></td></tr>
+<tr><th scope="row">About $1,000</th><td data-col="From me, as a gift"><p><a href="#power">A floor for someone in their vehicle</a><span>I install it free; they own it outright</span></p></td><td data-col="A trade"><p><a href="#project">A project built alongside you</a><span>for something you value, written down first</span></p></td><td data-col="Paid for"><p><a href="#power">A power system designed for you</a></p><p><a href="#team">A look at how your group runs, and a session</a></p><p><a href="#project">A week of land work</a><span>rate named up front</span></p></td><td data-col="Given to me"><p><a href="#power">Parts for someone’s floor</a><span>about $1,200 to $2,000</span></p><p><a href="https://venmo.com/u/Kevin-Mears-11">$1,200</a><span>one month of basics</span></p></td></tr>
+<tr><th scope="row">Every month</th><td data-col="From me, as a gift"><p><a href="library.html">The writing</a><span>free, and it stays free</span></p></td><td data-col="A trade"><p><a href="#stuck">An hour a week</a><span>traded, for a stretch we agree on</span></p></td><td data-col="Paid for"><p><a href="#stuck">An hour a week</a><span>paid, for a stretch we agree on</span></p></td><td data-col="Given to me"><p><a href="https://kevinmears.substack.com/subscribe">A paid subscription</a><span>unlocks nothing, leaves nothing owed</span></p></td></tr>
+        </tbody>
+      </table></div>
+      <h3 id="floor">The floor</h3>
+      <p>What keeps me able to keep doing this: about $40 a day, $280 a week, $1,200 a month. In my words, what would meet it: “Have 5 to 10 consulting clients.” Put in any mix below and see how close it comes.</p>
+      <div class="floor">
+        <label>Tools paid for, at $5<input type="number" min="0" value="10" data-v="5"></label>
+        <label>Hours, at $50<input type="number" min="0" value="8" data-v="50"></label>
+        <label>Pieces around $100<input type="number" min="0" value="2" data-v="100"></label>
+        <label>Pieces around $1,000<input type="number" min="0" value="0" data-v="1000"></label>
+        <label>Given, in dollars<input type="number" min="0" value="100" data-v="1"></label>
+      </div>
+      <p class="floor-out" id="floor-out"></p>
+      <p class="quiet">Any one route alone: 240 tools at $5, or 24 hours at $50, or 12 pieces around $100, or about one piece around $1,000. Five clients at an hour a week, at $50, comes to about $1,000 a month.</p>
+      <script>
+      (function () {
+        var ins = document.querySelectorAll('.floor input'), out = document.getElementById('floor-out');
+        function run() {
+          var t = 0; ins.forEach(function (i) { t += (parseFloat(i.value) || 0) * parseFloat(i.dataset.v); });
+          var pct = Math.round(t / 1200 * 100);
+          out.innerHTML = 'This month: <b>$' + t.toLocaleString() + '</b> of about $1,200, ' + pct + '% of the floor.' + (t >= 1200 ? ' The floor is met.' : ' $' + (1200 - t).toLocaleString() + ' short.');
+        }
+        ins.forEach(function (i) { i.addEventListener('input', run); }); run();
+      })();
+      </script>
+
       <h2>What I know</h2>
       <p>What I’ve written is in <a href="library.html">the library</a>, grouped by the four things every place that holds people is doing. What I learned by doing: elevators and the safety rules around them, building and renovation, solar and off-grid power, pest control, aquaponics, and holding a room full of people.</p>
       <p>I had six wonderful hosts over the summer, and another six reached out after I posted about it to offer space for next season. I helped hosts with everything from chicken coops and shade cloth to reclaiming land from the blackberry invasion. A labor journalist has since published an article on my story.</p>
@@ -274,7 +323,7 @@
   <footer class="foot">
     <div class="wrap foot-row">
       <p>Take what holds. Nothing here is tracked, and nothing is owed back.</p>
-      <p><a href="book.html">Book an hour</a> · <a href="contact.html">Write to Kevin</a> · <a href="give.html">Give something back</a> · <a href="dance.html">Dance</a> · <a href="somatic-witnessing.html">Somatic Witnessing</a></p>
+      <p><a href="kevin.html#ways">Ways in</a> · <a href="book.html">Book an hour</a> · <a href="contact.html">Write to Kevin</a> · <a href="give.html">Give something back</a> · <a href="dance.html">Dance</a> · <a href="somatic-witnessing.html">Somatic Witnessing</a></p>
     </div>
   </footer>
   <script>
@@ -285,8 +334,11 @@
       cards.forEach(function (c) { c.hidden = !(f === 'all' || c.dataset.tag === f); });
     }
     chips.forEach(function (c) { c.addEventListener('click', function () { show(c.dataset.f); history.replaceState(null, '', c.dataset.f === 'all' ? '#help' : '#' + c.dataset.f); }); });
-    var h = location.hash.slice(1);
-    if (h && document.querySelector('.chip[data-f="' + h + '"]')) { show(h); document.getElementById('help').scrollIntoView(); }
+    function fromHash() {
+      var h = location.hash.slice(1);
+      if (h && document.querySelector('.chip[data-f="' + h + '"]')) { show(h); document.getElementById('help').scrollIntoView(); }
+    }
+    window.addEventListener('hashchange', fromHash); fromHash();
   })();
   </script>
 </body>
