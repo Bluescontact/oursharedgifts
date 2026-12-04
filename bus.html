@@ -26,6 +26,7 @@
   .going{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:12px 0}
   .going div{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--k);border-radius:10px;padding:12px 14px;font-size:16px;line-height:1.5}
   .going b{display:block;font-family:var(--display);font-weight:500;font-size:21px}
+  .going a.give{display:inline-block;margin-top:10px;font-family:var(--sans);font-size:15px;font-weight:600}
   .going span{display:block;font-family:var(--sans);font-size:14px;color:var(--ink-soft);margin-top:4px}
   .doors3{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
   .doors3 a{font-family:var(--sans);font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 16px;text-decoration:none}
@@ -57,7 +58,7 @@
     <section class="wrap prose wide bus-hero">
       <img src="assets/img/bus/front.jpg" alt="The front of a green and white school bus with NESI on the grille, a ladder leaning against it, under a blue sky" width="1129" height="1500">
       <div>
-        <p class="eyebrow">A 1995 International bus · around Quartzsite, Arizona, for now</p>
+        <p class="eyebrow">A 1995 International bus · around Joshua Tree, California, for now</p>
         <h1>NESI, the bus</h1>
         <p class="line">NESI is a bus that is a workshop. Parked in a field in direct sunlight, she takes care of everything a site needs power-wise, with refrigeration, a place to weld and a place to cut, so a dozen people can camp around her with what they need.</p>
         <p>She runs on her own power and needs level ground, not a hookup. She climbs hills slowly.</p>
@@ -93,12 +94,12 @@
       </div>
       <div class="chapter">
         <h3>Panels by trade, onto her roof</h3>
-        <p>This fall, in a nomad camp, I restored power in another nomad’s bus, and she traded me three 380-watt panels for the work. Those panels are on NESI’s roof now.</p>
+        <p>This fall, in a nomad camp, I restored power in another nomad’s bus, and she traded me three 380-watt panels for the work. Those panels are on NESI’s roof now. Next, four 440-watt panels go up beside them, as soon as the wind lets me.</p>
         <div class="shots"><figure><img src="assets/img/bus/racks.jpg" alt="A ladder against the bus, with a steel rail along the roof edge and panels behind it"><figcaption>November 2026. The rack going up.</figcaption></figure><figure><img src="assets/img/bus/roof-panels.jpg" alt="The side of the green and white bus with solar panels mounted flat along the roof"><figcaption>November 2026. Panels on the roof.</figcaption></figure></div>
       </div>
       <div class="chapter">
         <h3>Where she is now</h3>
-        <p>Around Quartzsite, Arizona, for now.</p>
+        <p>Near Joshua Tree, California, for now.</p>
         <div class="shots"><figure><img src="assets/img/bus/trees.jpg" alt="The bus parked on gravel among Joshua trees, with tables and a ladder set up beside it"><figcaption>November 2026. Set up and working.</figcaption></figure></div>
       </div>
     </section>
@@ -118,17 +119,135 @@
       </div>
     </section>
 
+    <section class="wrap prose wide band become">
+      <style>
+        .become .stage{background:var(--card,#fff);border:1px solid var(--line,#e4dccb);border-left:5px solid var(--k);border-radius:10px;padding:16px 18px;margin:14px 0;box-shadow:0 8px 20px rgba(26,20,8,.06)}
+        .become .stage h3{margin:6px 0 6px}
+        .become .stage p{margin:6px 0}
+        .become .chip{display:inline-block;font-family:var(--sans,system-ui,sans-serif);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--k);border-radius:99px;padding:3px 11px}
+        .become .drawn{margin:18px 0}
+        .become .drawn-scroll{overflow-x:auto;background:#fbf8f1;border:1px solid var(--line,#e4dccb);border-radius:10px;padding:8px}
+        .become .drawn svg{display:block;width:100%;min-width:640px;height:auto}
+        .become .drawn figcaption{font-family:var(--sans,system-ui,sans-serif);font-size:14px;color:var(--ink-soft,#6b6252);margin-top:6px}
+      </style>
+      <h2>What she can become</h2>
+      <p>This is the solarpunk part: a bus that carries what a small village needs to get started, and gives it out. Some of it is running now. Some of it is the plan below. Some of it is still an idea, and it’s marked that way.</p>
+
+      <figure class="drawn">
+        <div class="drawn-scroll">
+        <svg viewBox="0 150 1000 370" role="img" aria-labelledby="drawn-t drawn-d" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+          <title id="drawn-t">NESI, built out</title>
+          <desc id="drawn-d">A drawing of the bus parked at camp. Running now, in green: three 380-watt panels on the roof, the 15 kWh battery and 10 kW inverter, and the workshop under the awning. With the plan, in rust: four 440-watt panels on the roof, a second battery and inverter, a shared fridge and freezer, a ground array, power carried out to tents on 250 feet of cable, a 275-gallon water tank and hot timed showers. Still ideas, in blue: free showers for people without a home, a free market and potluck, and a month on someone's land.</desc>
+          <g font-size="15">
+            <rect x="20" y="160" width="18" height="18" rx="3" fill="#3f6b47"/><text x="46" y="174" fill="#231d12">Running now</text>
+            <rect x="170" y="160" width="18" height="18" rx="3" fill="#f6e3d8" stroke="#a4472a" stroke-width="2" stroke-dasharray="4 3"/><text x="196" y="174" fill="#231d12">With the plan below</text>
+            <rect x="370" y="160" width="18" height="18" rx="3" fill="#e2e8f0" stroke="#3d5a78" stroke-width="2" stroke-dasharray="4 3"/><text x="396" y="174" fill="#231d12">An idea, not built yet</text>
+          </g>
+          <line x1="0" y1="400" x2="1000" y2="400" stroke="#8a7d63" stroke-width="2"/>
+
+          <!-- roof panels -->
+          <g>
+            <rect x="372" y="236" width="36" height="10" fill="#3f6b47"/><rect x="412" y="236" width="36" height="10" fill="#3f6b47"/><rect x="452" y="236" width="36" height="10" fill="#3f6b47"/>
+            <rect x="505" y="236" width="40" height="10" fill="#f6e3d8" stroke="#a4472a" stroke-width="2" stroke-dasharray="4 3"/><rect x="549" y="236" width="40" height="10" fill="#f6e3d8" stroke="#a4472a" stroke-width="2" stroke-dasharray="4 3"/><rect x="593" y="236" width="40" height="10" fill="#f6e3d8" stroke="#a4472a" stroke-width="2" stroke-dasharray="4 3"/><rect x="637" y="236" width="40" height="10" fill="#f6e3d8" stroke="#a4472a" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="430" y="200" text-anchor="middle" font-size="14" fill="#3f6b47" font-weight="600">Three 380 W panels</text>
+            <text x="430" y="218" text-anchor="middle" font-size="14" fill="#3f6b47">up on the roof</text>
+            <text x="591" y="200" text-anchor="middle" font-size="14" fill="#a4472a" font-weight="600">Four 440 W panels</text>
+            <text x="591" y="218" text-anchor="middle" font-size="14" fill="#a4472a">going up next</text>
+          </g>
+
+          <!-- bus -->
+          <rect x="360" y="250" width="360" height="132" rx="14" fill="#f3ecdc" stroke="#231d12" stroke-width="2.5"/>
+          <g fill="#fff" stroke="#231d12" stroke-width="1.5">
+            <rect x="374" y="262" width="36" height="28" rx="3"/><rect x="422" y="262" width="36" height="28" rx="3"/><rect x="470" y="262" width="36" height="28" rx="3"/><rect x="518" y="262" width="36" height="28" rx="3"/><rect x="566" y="262" width="36" height="28" rx="3"/><rect x="614" y="262" width="36" height="28" rx="3"/><rect x="662" y="262" width="46" height="28" rx="3"/>
+          </g>
+          <circle cx="430" cy="384" r="24" fill="#231d12"/><circle cx="650" cy="384" r="24" fill="#231d12"/>
+          <circle cx="430" cy="384" r="9" fill="#8a7d63"/><circle cx="650" cy="384" r="9" fill="#8a7d63"/>
+
+          <!-- inside -->
+          <g font-size="13" text-anchor="middle">
+            <rect x="374" y="304" width="104" height="52" rx="6" fill="#dfeadf" stroke="#3f6b47" stroke-width="2"/>
+            <text x="426" y="326" fill="#231d12">15 kWh battery</text><text x="426" y="344" fill="#231d12">10 kW inverter</text>
+            <rect x="488" y="304" width="104" height="52" rx="6" fill="#f6e3d8" stroke="#a4472a" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="540" y="326" fill="#231d12">Second battery</text><text x="540" y="344" fill="#231d12">and inverter</text>
+            <rect x="602" y="304" width="104" height="52" rx="6" fill="#f6e3d8" stroke="#a4472a" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="654" y="326" fill="#231d12">Shared fridge</text><text x="654" y="344" fill="#231d12">and freezer</text>
+          </g>
+
+          <!-- awning and workshop -->
+          <polygon points="720,256 826,280 826,288 720,266" fill="#3f6b47"/>
+          <line x1="822" y1="286" x2="822" y2="400" stroke="#231d12" stroke-width="2"/>
+          <rect x="732" y="318" width="80" height="70" rx="6" fill="#dfeadf" stroke="#3f6b47" stroke-width="2"/>
+          <g font-size="13" text-anchor="middle" fill="#231d12"><text x="772" y="344">Workshop</text><text x="772" y="362">weld · cut</text><text x="772" y="378">grind</text></g>
+
+          <!-- water -->
+          <rect x="840" y="330" width="62" height="64" rx="6" fill="#f6e3d8" stroke="#a4472a" stroke-width="2" stroke-dasharray="4 3"/>
+          <g font-size="13" text-anchor="middle" fill="#231d12"><text x="871" y="356">275-gal</text><text x="871" y="374">water</text></g>
+          <rect x="914" y="282" width="68" height="114" rx="6" fill="#f6e3d8" stroke="#a4472a" stroke-width="2" stroke-dasharray="4 3"/>
+          <g font-size="13" text-anchor="middle" fill="#231d12"><text x="948" y="318">Hot,</text><text x="948" y="336">timed</text><text x="948" y="354">showers</text></g>
+          <path d="M902 384 H914" stroke="#a4472a" stroke-width="3" stroke-dasharray="4 3"/>
+
+          <!-- ground array -->
+          <g fill="#f6e3d8" stroke="#a4472a" stroke-width="2" stroke-dasharray="4 3">
+            <polygon points="232,390 262,346 290,346 260,390"/><polygon points="270,390 300,346 328,346 298,390"/>
+          </g>
+          <text x="282" y="424" text-anchor="middle" font-size="14" fill="#a4472a" font-weight="600">Ground array</text>
+          <text x="282" y="442" text-anchor="middle" font-size="13" fill="#a4472a">stood up at camp</text>
+
+          <!-- power out to the tents -->
+          <path d="M360 372 C 340 396, 300 397, 214 397" fill="none" stroke="#a4472a" stroke-width="3" stroke-dasharray="6 4"/>
+          <rect x="190" y="372" width="26" height="26" rx="3" fill="#f6e3d8" stroke="#a4472a" stroke-width="2" stroke-dasharray="4 3"/>
+          <path d="M190 392 H160" stroke="#a4472a" stroke-width="3" stroke-dasharray="6 4"/>
+          <polygon points="20,400 58,342 96,400" fill="#efe6d2" stroke="#231d12" stroke-width="2"/>
+          <polygon points="100,400 132,352 164,400" fill="#efe6d2" stroke="#231d12" stroke-width="2"/>
+          <text x="102" y="424" text-anchor="middle" font-size="14" fill="#a4472a" font-weight="600">Power out to tents</text>
+          <text x="102" y="442" text-anchor="middle" font-size="13" fill="#a4472a">on 250 ft of cable</text>
+
+          <!-- ideas -->
+          <g font-size="14" text-anchor="middle" fill="#3d5a78">
+            <rect x="20" y="464" width="300" height="42" rx="21" fill="#e2e8f0" stroke="#3d5a78" stroke-width="2" stroke-dasharray="5 4"/>
+            <text x="170" y="490">Free showers for people without a home</text>
+            <rect x="350" y="464" width="300" height="42" rx="21" fill="#e2e8f0" stroke="#3d5a78" stroke-width="2" stroke-dasharray="5 4"/>
+            <text x="500" y="490">A free market and a potluck</text>
+            <rect x="680" y="464" width="300" height="42" rx="21" fill="#e2e8f0" stroke="#3d5a78" stroke-width="2" stroke-dasharray="5 4"/>
+            <text x="830" y="490">A month on someone’s land</text>
+          </g>
+        </svg>
+        </div>
+        <figcaption>A drawing, not a photo. Green is running now. Rust is the plan below. Blue is still an idea.</figcaption>
+      </figure>
+
+      <div class="stage" style="--k:#3f6b47">
+        <span class="chip">Here now</span>
+        <h3>One bus, lighting another</h3>
+        <p>This fall another nomad’s bus had no power. I brought it back, and she paid me in solar panels. Her bus can charge other people’s phones now, and be a safe place to stop. She became somewhere others come for power.</p>
+      </div>
+
+      <div class="stage" style="--k:#a4472a">
+        <span class="chip">With the plan below</span>
+        <h3>Power, water and cold, for a dozen people</h3>
+        <p>Built out, she parks in a field in full sun and a dozen people camp around her. Power runs out to their tents on long cable. A shared fridge and freezer keep fresh food fresh. There are hot, timed showers, and a place to weld and cut. If one power system goes down, the second keeps the cold and the water running.</p>
+      </div>
+
+      <div class="stage" style="--k:#3d5a78">
+        <span class="chip">An idea, not built yet</span>
+        <h3>Showers, a market, and a month on someone’s land</h3>
+        <p>Further out: free showers from her side for people without a home, set up in about ten minutes. A free market and a potluck, when the timing is right. And a month at a time on an eco-village’s or a homesteader’s land as their scaffolding, with the terms written down before anyone arrives.</p>
+      </div>
+
+      <p>I’m not asking any one person to carry this. Each piece below has its own price, and each can be given on its own.</p>
+    </section>
+
     <section class="wrap prose wide band">
       <h2>Where she’s going</h2>
       <p>I’ve stopped imagining her as an RV. I think of her as a rolling electrical and water substation: power, water and cold, carried to where they’re missing. People who don’t have their own refrigeration don’t have fresh food. The point is to collapse the distance between a need and the ability to meet it.</p>
       <p>This is the plan, on a first pass. The prices are store listings I read on December 1, 2026, and they move.</p>
       <div class="going">
-        <div style="--k:#a4472a"><b>More solar</b>The roof array filled out, and a ground array carried on the bus and stood up at camp.<span>Three more roof panels: about $420 to $530</span></div>
-        <div style="--k:#3f6b47"><b>A second power system</b>A second battery and inverter, independent of the first. If one fails, the other keeps the cold and the showers running.<span>About $8,300 to $9,000</span></div>
-        <div style="--k:#3d5a78"><b>Power carried out to people</b>Two distribution boxes on 250 feet of cable, so power reaches a camp and not only the bus.<span>About $700 to $1,100 a box; cable not priced yet</span></div>
-        <div style="--k:#8a6420"><b>Water</b>A 275-gallon tank, timed showers, and hot water.<span>The tank: about $250 to $335</span></div>
-        <div style="--k:#a4472a"><b>Cold</b>A freezer and a shared fridge.<span>Not priced yet</span></div>
-        <div style="--k:#3f6b47"><b>Shelter</b>A frame that pulls out from the bus with canvas walls, for shade and cover.<span>Not priced yet</span></div>
+        <div style="--k:#a4472a"><b>More solar</b>The roof array filled out, and a ground array carried on the bus and stood up at camp.<span>Three more roof panels: about $420 to $530</span><a class="give" href="https://buy.stripe.com/4gMfZibkRgfG6INacnes003?client_reference_id=bus-more-solar" rel="noopener">Put something toward this →</a></div>
+        <div style="--k:#3f6b47"><b>A second power system</b>A second battery and inverter, independent of the first. If one fails, the other keeps the cold and the showers running.<span>About $8,300 to $9,000</span><a class="give" href="https://buy.stripe.com/4gMfZibkRgfG6INacnes003?client_reference_id=bus-second-power" rel="noopener">Put something toward this →</a></div>
+        <div style="--k:#3d5a78"><b>Power carried out to people</b>Two distribution boxes on 250 feet of cable, so power reaches a camp and not only the bus.<span>About $700 to $1,100 a box; cable not priced yet</span><a class="give" href="https://buy.stripe.com/4gMfZibkRgfG6INacnes003?client_reference_id=bus-power-out" rel="noopener">Put something toward this →</a></div>
+        <div style="--k:#8a6420"><b>Water</b>A 275-gallon tank, timed showers, and hot water.<span>The tank: about $250 to $335</span><a class="give" href="https://buy.stripe.com/4gMfZibkRgfG6INacnes003?client_reference_id=bus-water" rel="noopener">Put something toward this →</a></div>
+        <div style="--k:#a4472a"><b>Cold</b>A freezer and a shared fridge.<span>Not priced yet</span><a class="give" href="https://buy.stripe.com/4gMfZibkRgfG6INacnes003?client_reference_id=bus-cold" rel="noopener">Put something toward this →</a></div>
+        <div style="--k:#3f6b47"><b>Shelter</b>A frame that pulls out from the bus with canvas walls, for shade and cover.<span>Not priced yet</span><a class="give" href="https://buy.stripe.com/4gMfZibkRgfG6INacnes003?client_reference_id=bus-shelter" rel="noopener">Put something toward this →</a></div>
       </div>
     </section>
 
@@ -137,7 +256,7 @@
       <p><b>The nearest step.</b> Insulation and lumber for the bus floor, a hardware budget for roof brackets for the solar, a 12-volt setup for the water heater, and a gas refill for the welder.</p>
       <ul class="opens"><li>The floor rebuilt</li><li>Solar at full power</li><li>Hot water</li><li>Welding and building again</li></ul>
       <p><b>After that,</b> any piece of the plan above. If you have one of those parts, or want to put something toward one, tell me which and I’ll tell you where it stands.</p>
-      <p class="doors3"><a href="contact.html">Write to me about the bus →</a><a href="kevin.html#pay">Send something toward her →</a><a href="kevin.html#ways">Every way in, on one map →</a></p>
+      <p class="doors3"><a href="contact.html">Write to me about the bus →</a><a href="https://buy.stripe.com/4gMfZibkRgfG6INacnes003?client_reference_id=bus" rel="noopener">Send something toward her →</a><a href="kevin.html#ways">Every way in, on one map →</a></p>
     </section>
 
     <section class="wrap prose wide band">
