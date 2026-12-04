@@ -3,16 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Our Shared Gifts</title>
-<meta name="description" content="Look at any place that holds people. Four things are happening there, or someone is paying for the one that isn't.">
+<title>Our Shared Gifts · Kevin Mears</title>
+<meta name="description" content="Kevin Mears: builder, dancer, musician, friend. What he's done, what he gives, and where you can help.">
 <link rel="stylesheet" href="site.css">
+<style>
+  .hero{display:grid;grid-template-columns:180px 1fr;gap:32px;align-items:center;padding-top:48px;padding-bottom:36px}
+  .hero img{width:180px;height:180px;border-radius:50%;object-fit:cover;border:4px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+  .hero h1{font-size:clamp(38px,5vw,54px);margin:2px 0 4px;line-height:1.1}
+  .hero .who{font-size:21px;margin:0 0 10px}
+  .hero p{margin:0 0 8px}
+  .needline{font-family:var(--sans);font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:inline-block;margin-top:6px}
+  @media (max-width:600px){.hero{grid-template-columns:1fr;justify-items:start;gap:18px}.hero img{width:140px;height:140px}}
+  .band{padding-top:34px;padding-bottom:34px;border-top:1px solid var(--line)}
+  .band h2{font-size:clamp(28px,3.4vw,36px);margin:0 0 6px}
+  .band > p{color:var(--ink-soft);margin:0 0 18px;max-width:60ch}
+  .acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .act{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--k,var(--line));border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+  .act h3{font-family:var(--display);font-size:23px;font-weight:500;line-height:1.25;margin:0}
+  .act p{margin:0;font-size:17px;line-height:1.55}
+  .act a{margin-top:auto;font-family:var(--sans);font-size:14px;color:var(--ink-soft)}
+  .ways{display:flex;flex-wrap:wrap;gap:10px}
+  .way{font-family:var(--sans);font-size:15px;padding:10px 16px;border:1px solid var(--line);border-radius:99px;background:var(--card);text-decoration:none}
+  .way:hover{border-color:var(--ink-soft)}
+  .open-list{margin:0;padding-left:20px}
+  .open-list li{margin:4px 0}
+  .deeper{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+  .deep{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;display:block}
+  .deep b{font-family:var(--display);font-weight:500;font-size:22px;display:block}
+  .deep span{font-size:16px;color:var(--ink-soft)}
+  .hello{font-family:var(--sans);font-size:16px;color:var(--ink-soft);margin:0 !important}
+  .doors{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-bottom:28px}
+  .door{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+  .door b{display:block;font-family:var(--display);font-weight:500;font-size:22px}
+  .door span{font-size:17px}
+  @media (max-width:600px){.doors{grid-template-columns:1fr}}
+  .said{margin:2px 0 0;padding:6px 10px;border-left:3px solid var(--line);font-size:16px;font-style:italic}
+  .said cite{display:block;font-family:var(--sans);font-style:normal;font-size:13px;color:var(--ink-soft)}
+  .made{font-family:var(--sans);font-size:14px;color:var(--ink-soft)}
+</style>
 </head>
 <body>
   <header class="top">
     <div class="wrap top-row">
-      <a class="mark" href="index.html">Our Shared Gifts</a>
+      <a class="mark" href="index.html" aria-current="page">Our Shared Gifts</a>
       <nav aria-label="Site">
-        <a href="index.html" aria-current="page">The four</a>
+        <a href="four.html">The four</a>
         <a href="library.html">Library</a>
         <a href="toolkits.html">Toolkits</a>
         <a href="kevin.html">Kevin</a>
@@ -22,106 +57,106 @@
     </div>
   </header>
   <main>
-    <section class="hero wrap">
-      <div class="hero-text">
-        <h1>Look at any place that holds people. Four things are happening there, or someone is paying for the one that isn't.</h1>
-        <p class="for">For anyone who holds a room, a program, a community, or an organization. Given by <a href="kevin.html">Kevin Mears</a>.</p>
-        <p class="lede">A friendship, a crew, a dance floor, a care team, a household, a gift. Each one holds people, and each one rests on the same four. Look at any one of them where you are.</p>
-      </div>
-      <figure class="hero-fig">
-        <svg viewBox="0 0 420 330" class="tetra" role="group" aria-labelledby="tt-home">
-      <title id="tt-home">The shape the four make: a tetrahedron. Each corner is one of the four.</title>
-      <path d="M210 30 L52 268 L190 196 Z" class="face f1"/><path d="M210 30 L368 268 L190 196 Z" class="face f2"/><path d="M52 268 L368 268 L190 196 Z" class="face f3"/>
-      <g class="ln"><path d="M210 30 L52 268 L368 268 Z"/></g>
-      <g class="ln inner"><path d="M210 30 L190 196 M52 268 L190 196 M368 268 L190 196"/></g>
-      <a href="#differentiation" aria-label="Differentiation: a person can be distinguishable"><circle cx="210" cy="30" r="11" fill="#a4472a" class="vx"/><text x="210" y="12" class="vl" text-anchor="middle" aria-hidden="true">DIFFERENTIATION</text></a>
-      <a href="#connection" aria-label="Connection: capacity can find need"><circle cx="52" cy="268" r="11" fill="#3f6b47" class="vx"/><text x="52" y="298" class="vl" text-anchor="middle" aria-hidden="true">CONNECTION</text></a>
-      <a href="#boundaries" aria-label="Boundaries: a limit can be stated and received"><circle cx="368" cy="268" r="11" fill="#3d5a78" class="vx"/><text x="368" y="298" class="vl" text-anchor="middle" aria-hidden="true">BOUNDARIES</text></a>
-      <a href="#architecture" aria-label="Architecture: the load has a named holder, with a named fallback"><circle cx="190" cy="196" r="11" fill="#8a6420" class="vx"/><text x="200" y="178" class="vl" style="letter-spacing:.06em" aria-hidden="true">ARCHITECTURE</text></a>
-    </svg>
-        <figcaption>which of the four is missing where you are?</figcaption>
-      </figure>
-    </section>
-    <section class="wrap rooms-band" aria-labelledby="rooms-h">
-      <h2 id="rooms-h" class="eyebrow-h">Pick a room you know</h2>
-      <p class="hint">The four questions below change to fit the room you pick.</p>
-      <div class="chips" role="group" aria-label="Rooms"><button type="button" class="chip" data-room="0" data-slug="friendship" aria-pressed="true">A friendship</button><button type="button" class="chip" data-room="1" data-slug="crew" aria-pressed="false">A crew</button><button type="button" class="chip" data-room="2" data-slug="dance-floor" aria-pressed="false">A dance floor</button><button type="button" class="chip" data-room="3" data-slug="care-team" aria-pressed="false">A care team</button><button type="button" class="chip" data-room="4" data-slug="household" aria-pressed="false">A household</button><button type="button" class="chip" data-room="5" data-slug="gift" aria-pressed="false">A gift</button><button type="button" class="chip chip-yours" data-room="yours" data-slug="yours" aria-pressed="false" aria-controls="yours">Your room</button></div>
-      <p class="sr-only" id="room-said" aria-live="polite"></p>
-      <section class="yours" id="yours" hidden aria-labelledby="yours-h">
-        <h3 id="yours-h">Your room</h3>
-        <p class="hint">For a room you hold or belong to, in your own words. It isn't a test of anyone. Nothing is saved by the site: download it or print it when you're done.</p>
-        <label for="yr-name">The room</label>
-        <input id="yr-name" type="text" placeholder="A crew, a household, a class, a team…">
-        <label for="yr-d"><b class="d">Differentiation.</b> A person can be distinguishable. What do you see here?</label>
-        <textarea id="yr-d" rows="3"></textarea>
-        <label for="yr-c"><b class="c">Connection.</b> Capacity can find need. What do you see here?</label>
-        <textarea id="yr-c" rows="3"></textarea>
-        <label for="yr-b"><b class="b">Boundaries.</b> A limit can be stated and received. What do you see here?</label>
-        <textarea id="yr-b" rows="3"></textarea>
-        <label for="yr-a"><b class="a">Architecture.</b> The load has a named holder, with a named fallback. What do you see here?</label>
-        <textarea id="yr-a" rows="3"></textarea>
-        <label for="yr-load">Think of the last time this room was under load. Which corner showed?</label>
-        <textarea id="yr-load" rows="3"></textarea>
-        <div class="yours-act"><button type="button" class="button" id="yr-dl">Download as text</button> <button type="button" class="pause" id="yr-print">Print</button></div>
-      </section>
-      <div class="four">
-        <article class="tile d" id="differentiation">
-          <svg viewBox="0 0 240 120" class="fig" role="img"><title>Five people, each one distinct from the others</title>
-    <circle cx="40" cy="60" r="10" fill="#a4472a"/>
-    <rect x="72" y="50" width="20" height="20" fill="none" stroke="#a4472a" stroke-width="2"/>
-    <path d="M130 48 L141 70 L119 70 Z" fill="#a4472a" opacity=".55"/>
-    <rect x="164" y="51" width="18" height="18" transform="rotate(45 173 60)" fill="#a4472a" opacity=".8"/>
-    <circle cx="210" cy="60" r="9" fill="none" stroke="#a4472a" stroke-width="2" stroke-dasharray="3 3"/></svg>
-          <h3 class="tile-word">Differentiation</h3>
-          <span class="tile-line">A person can be distinguishable.</span>
-          <span class="tile-q" data-q="0">Does each of you get to be known as you are now, not as who you were when you met?</span>
-          <a class="tile-go" href="library.html#differentiation">Read on Differentiation →</a>
-        </article>
-        <article class="tile c" id="connection">
-          <svg viewBox="0 0 240 120" class="fig" role="img"><title>Need and capacity, meeting</title>
-    <path d="M20 26 C80 26 100 60 124 60" class="ln"/><path d="M20 94 C80 94 100 60 124 60" class="ln"/>
-    <path d="M124 60 L222 60" stroke="#3f6b47" stroke-width="2.2"/><circle cx="124" cy="60" r="5" fill="#3f6b47"/>
-    <text x="22" y="18" class="lab">NEED</text><text x="22" y="112" class="lab">CAPACITY</text></svg>
-          <h3 class="tile-word">Connection</h3>
-          <span class="tile-line">Capacity can find need.</span>
-          <span class="tile-q" data-q="1">When one of you needs something, does it get said, and does it reach the one who can help?</span>
-          <a class="tile-go" href="library.html#connection">Read on Connection →</a>
-        </article>
-        <article class="tile b" id="boundaries">
-          <svg viewBox="0 0 240 120" class="fig" role="img"><title>The no, as a point: contact deepens on one side and fades on the other</title>
-    <path d="M18 56 L120 56" stroke="#1a1408" stroke-width="1.5"/><path d="M120 56 L142 56" class="ln thin"/>
-    <path d="M152 56 L172 56 M180 56 L194 56 M202 56 L210 56 M216 56 L220 56" class="ln thin" opacity=".5"/>
-    <circle cx="120" cy="56" r="16" fill="#3d5a78" opacity=".12"/><circle cx="120" cy="56" r="4.5" fill="#3d5a78"/>
-    <text x="120" y="88" class="it" text-anchor="middle">someone says no</text><text x="18" y="34" class="lab">CONTACT DEEPENS</text><text x="222" y="34" class="lab" text-anchor="end">OR ENDS</text></svg>
-          <h3 class="tile-word">Boundaries</h3>
-          <span class="tile-line">A limit can be stated and received.</span>
-          <span class="tile-q" data-q="2">Can either of you say no without the friendship paying for it?</span>
-          <a class="tile-go" href="library.html#boundaries">Read on Boundaries →</a>
-        </article>
-        <article class="tile a" id="architecture">
-          <svg viewBox="0 0 240 120" class="fig" role="img"><title>A load, its named holder, and a fallback under it</title>
-    <rect x="102" y="10" width="36" height="24" fill="#8a6420"/>
-    <path d="M120 34 L120 54" stroke="#1a1408" stroke-width="1.5"/><circle cx="120" cy="60" r="6" fill="#1a1408"/>
-    <path d="M120 66 L120 88" class="ln thin" stroke-dasharray="3 3"/><circle cx="120" cy="94" r="6" fill="none" stroke="#1a1408" stroke-dasharray="2 2"/>
-    <text x="134" y="64" class="lab">HOLDER</text><text x="134" y="98" class="lab">FALLBACK</text></svg>
-          <h3 class="tile-word">Architecture</h3>
-          <span class="tile-line">The load has a named holder, with a named fallback.</span>
-          <span class="tile-q" data-q="3">When something heavy comes up, is it clear who carries it, and who steps in if they can't?</span>
-          <a class="tile-go" href="library.html#architecture">Read on Architecture →</a>
-        </article>
-      </div>
-    </section>
-    <section class="wrap person">
-      <img src="assets/img/kevin.jpg" alt="Kevin Mears, smiling, in front of his green school bus" width="160" height="160">
+    <section class="wrap prose wide hero">
+      <img src="assets/img/kevin.jpg" alt="Kevin Mears, smiling, in front of his green school bus" width="180" height="180">
       <div>
-        <p class="eyebrow">Given by</p>
-        <h2>Kevin Mears</h2>
-        <p>Builder, dancer, musician, friend.</p>
-        <p><a href="kevin.html">Where Kevin is now, and how this site receives →</a></p>
+        <p class="eyebrow">Around Quartzsite, Arizona, for now</p>
+        <p class="hello">Hi, I'm Kevin.</p>
+        <h1>Kevin Mears</h1>
+        <p class="who">Builder, dancer, musician, friend.</p>
+        <p>I worked as an elevator mechanic and left the trade as a whistleblower. I live and work in a bus I'm building out, on a solar system I designed. Most of what I make, I give.</p>
+        <p class="needline">What would help most right now: a handful of paid clients. <a href="kevin.html#help">Where you can help →</a></p>
       </div>
     </section>
-    <section class="wrap closing">
-      <p>Everything here is given. Take any piece, change it, pass it on. <a href="gives.html">How this site gives</a>, and how it tests itself against the four.</p>
+
+    <section class="wrap prose wide doors">
+      <div class="door"><b>If we haven't met</b><span>Start with <a href="#done">things I've done</a> and what's <a href="#open">in the open</a>.</span></div>
+      <div class="door"><b>If you know me</b><span>See <a href="#help">where you can help</a>, or <a href="kevin.html#hosted">leave a few words</a>.</span></div>
+    </section>
+
+    <section class="wrap prose wide band" id="done">
+      <h2>Things I've done</h2>
+      <p>Each one has a way to check it.</p>
+      <div class="acts">
+        <article class="act" style="--k:#a4472a">
+          <h3>I stood up for safety, and left the trade over it.</h3>
+          <p>I was a journeyman elevator mechanic. I left as a whistleblower, and a labor journalist has since published an article on my story. The documentation of my own case is public.</p>
+          <!--REFS:safety--><!--/REFS-->
+          <a href="https://github.com/Bluescontact/building-9980-account">The documentation, on GitHub →</a>
+        </article>
+        <article class="act" style="--k:#3f6b47">
+          <h3>Six hosts took me in over the summer.</h3>
+          <p>I helped them with everything from chicken coops and shade cloth to reclaiming land from the blackberry invasion. Another six reached out to offer space for next season.</p>
+          <!--REFS:home project--><!--/REFS-->
+          <a href="kevin.html#hosted">If you hosted me, leave a few words →</a>
+        </article>
+        <article class="act" style="--k:#3d5a78">
+          <h3>I build power for people living in their vehicles.</h3>
+          <p>750 watts of solar, 3,000 watt-hours of storage, one outlet, and 15 gallons of water with a pump and filter. I install it free, and the person who lives there owns it outright.</p>
+          <!--REFS:power--><!--/REFS-->
+          <a href="kevin.html#power">Power and solar →</a>
+        </article>
+        <article class="act" style="--k:#8a6420">
+          <h3>I held a dance floor.</h3>
+          <p>I organized and taught a dance community, running the lesson, the music and the door. I still teach.</p>
+          <!--REFS:dance--><!--/REFS-->
+          <a href="dance.html">About dance →</a>
+        </article>
+        <article class="act" style="--k:#a4472a">
+          <h3>I give away tools for the things that wear people down.</h3>
+          <p>A full plate, more than you can carry, a no that has to land somewhere, a job that lives in one person's head. Each one ends in a decision page, and each is yours as a gift.</p>
+          <!--REFS:team stuck--><!--/REFS-->
+          <a href="toolkits.html">The tools →</a>
+        </article>
+        <article class="act" style="--k:#3f6b47">
+          <h3>I write about what holds people together.</h3>
+          <p>Essays on recognition, refusal, and who carries the load, published free on Substack.</p>
+          <!--REFS:writing--><!--/REFS-->
+          <a href="library.html">The library →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap prose wide band">
+      <h2 id="help">Where you can help</h2>
+      <p>Every kind of help counts, from passing a tool on to a paid project. Pick what fits you. Each one opens the cards for that kind of help.</p>
+      <div class="ways">
+        <a class="way" href="kevin.html#home">Your home or pets, while you're away</a>
+        <a class="way" href="kevin.html#project">A project or a build</a>
+        <a class="way" href="kevin.html#power">Power and solar</a>
+        <a class="way" href="kevin.html#team">Your team or community</a>
+        <a class="way" href="kevin.html#stuck">Something you're stuck on</a>
+        <a class="way" href="kevin.html#dance">Dance and gathering</a>
+        <a class="way" href="kevin.html#paid">Paid work</a>
+        <a class="way" href="kevin.html#pass">Passing something on</a>
+        <a class="way" href="kevin.html#hosted">You've hosted me</a>
+      </div>
+    </section>
+
+    <section class="wrap prose wide band">
+      <h2 id="open">In the open</h2>
+      <p>So you can decide before we ever meet.</p>
+      <ul class="open-list">
+        <li>Nothing about your visit is tracked, and nothing here is owed back.</li>
+        <li>No brand sponsors this site, and it carries no affiliate links.</li>
+        <li>Four hours of my time have been sponsored by people who want this open to someone who can't pay. If that's you, <a href="contact.html">ask for one</a>.</li>
+        <li>I answer in writing, and I don't promise a time.</li>
+        <li>Gifts, trades and paid work are kept apart, and each thing says which it is.</li>
+        <li>Words from people I've worked with go up only with their yes, and come down when they ask.</li>
+        <li>The whole site is public, and every change is kept: <a href="https://github.com/Bluescontact/oursharedgifts">the source and its history, on GitHub</a>.</li>
+        <li>How I give, in full: <a href="gives.html">how this site gives</a>.</li>
+      </ul>
+    </section>
+
+    <section class="wrap prose wide band">
+      <h2>Go deeper</h2>
+      <div class="deeper">
+        <a class="deep" href="four.html"><b>The four</b><span>Every place that holds people is doing four things. Pick a room you know and look.</span></a>
+        <a class="deep" href="library.html"><b>The library</b><span>Everything I've written, grouped by the four.</span></a>
+        <a class="deep" href="toolkits.html"><b>Toolkits</b><span>Free tools, each ready to use.</span></a>
+        <a class="deep" href="kevin.html"><b>All of my page</b><span>Where I am now, and every way to meet me.</span></a>
+      </div>
+      <p class="made" style="margin-top:22px">How this was made: I drafted this site with an AI and chose to share it as my own. Where I am, as of December 3, 2026.</p>
     </section>
   </main>
   <footer class="foot">
@@ -130,58 +165,5 @@
       <p><a href="book.html">Book an hour</a> · <a href="contact.html">Write to Kevin</a> · <a href="give.html">Give something back</a> · <a href="dance.html">Dance</a> · <a href="somatic-witnessing.html">Somatic Witnessing</a></p>
     </div>
   </footer>
-  <script>
-  // Pick a room: the four become questions in that room's words. Without this, the first room shows.
-  // Each room has its own address (?room=crew), so someone can send exactly the one that fits.
-  (function () {
-    var rooms = [["Does each of you get to be known as you are now, not as who you were when you met?","When one of you needs something, does it get said, and does it reach the one who can help?","Can either of you say no without the friendship paying for it?","When something heavy comes up, is it clear who carries it, and who steps in if they can't?"],["Is each person seen for what they actually do, not only for their title or their speed?","When someone spots a problem or needs a hand, does it reach someone who can act?","Can someone stop the work and say “not safe” without paying for it later?","Who owns the decision nobody was assigned, and who covers it when they're out?"],["Can each dancer be seen as themselves, not as “the new one” or “the good lead”?","When someone needs a partner, a break, or help, does it reach someone who can give it?","When someone says no to a dance, does the night stay easy for them?","When something goes wrong on the floor, who handles it, and who if they can't?"],["Is the person being cared for seen as themselves, not as a diagnosis or a chart?","Does what they need reach whoever can give it, without them having to chase it?","Can the person, or a carer, say no to something and be heard the first time?","Is it written down who holds each task, and who takes it when that person can't?"],["Does each person in the house get to be different, with their own needs and rhythms?","When someone needs help, can they ask, and does someone with room to help hear it?","Can anyone say “not tonight” or “not me” and have it land as information, not betrayal?","For each job in the house, is there a named person, and a named backup?"],["Is the gift for this person as they are, or for anyone who'd take it?","Does it meet a need they actually have, or one the giver imagined?","Can they say no to it, or hand it back, with nothing owed?","Once it's given, is anything still claimable, and who carries what's left?"]];
-    var chips = document.querySelectorAll(".chip"), said = document.getElementById("room-said");
-    var panel = document.getElementById("yours");
-    function pick(c, announce) {
-      chips.forEach(function (x) { x.setAttribute("aria-pressed", String(x === c)); });
-      panel.hidden = c.dataset.room !== "yours";
-      if (!panel.hidden) {
-        if (announce) { said.textContent = "Your room: write what you see at each corner. Nothing is saved by the site."; document.getElementById("yr-name").focus(); }
-        return;
-      }
-      var n = +c.dataset.room;
-      document.querySelectorAll(".tile-q").forEach(function (q) {
-        q.textContent = rooms[n][+q.dataset.q];
-        q.classList.remove("flash"); void q.offsetWidth; q.classList.add("flash");
-      });
-      if (announce) said.textContent = "Showing the four questions for " + c.textContent.toLowerCase() + ".";
-    }
-    chips.forEach(function (c) {
-      c.addEventListener("click", function () {
-        pick(c, true);
-        if (history.replaceState) history.replaceState(null, "", "?room=" + c.dataset.slug + location.hash);
-      });
-    });
-    var want = new URLSearchParams(location.search).get("room");
-    chips.forEach(function (c) { if (c.dataset.slug === want) pick(c, false); });
-    var corners = [["d","Differentiation","A person can be distinguishable."],["c","Connection","Capacity can find need."],["b","Boundaries","A limit can be stated and received."],["a","Architecture","The load has a named holder, with a named fallback."]];
-    function text() {
-      var out = ["Your room: " + (document.getElementById("yr-name").value.trim() || "(unnamed)"), ""];
-      corners.forEach(function (c) { out.push(c[1] + ". " + c[2]); out.push(document.getElementById("yr-" + c[0]).value.trim() || "—"); out.push(""); });
-      out.push("The last time this room was under load, which corner showed?");
-      out.push(document.getElementById("yr-load").value.trim() || "—");
-      out.push("", "The four, from oursharedgifts.org. Yours to keep, change, and pass on.");
-      return out.join("\n");
-    }
-    document.getElementById("yr-dl").addEventListener("click", function () {
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([text()], { type: "text/plain" }));
-      a.download = "your-room.txt"; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
-    });
-    document.getElementById("yr-print").addEventListener("click", function () {
-      var f = document.createElement("iframe"); f.style.cssText = "position:fixed;width:0;height:0;border:0";
-      document.body.appendChild(f);
-      var d = f.contentDocument; d.open(); d.write("<pre style='font:15px/1.6 Georgia,serif;white-space:pre-wrap'></pre>"); d.close();
-      d.querySelector("pre").textContent = text();
-      f.contentWindow.focus(); f.contentWindow.print(); setTimeout(function () { f.remove(); }, 1500);
-    });
-  })();
-  </script>
 </body>
 </html>
