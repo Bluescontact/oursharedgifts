@@ -73,3 +73,33 @@ ul.doors b{font-size:1.35em}
 .doors3 a:nth-child(2){background:#3f6b47}.doors3 a:nth-child(3){background:#3d5a78}
 .foot{background:#efe6d6}
 @media (prefers-reduced-motion:reduce){ul.doors a{transition:none}}
+
+/* Shared building blocks, 2026-12-07, for every page (web-design-for-many-minds).
+   Layers: the top stays quiet; each visitor opens what they want, as deep as they want. */
+/* reading: body text stays 19px (18px on phones) with line height 1.7 from site.css; lines near 65ch */
+.prose.wide>ul:not(.doors),.prose.wide>ol,details.more>p{max-width:65ch}
+/* skip link: hidden until it has focus, then plain to see */
+.skip{position:absolute;left:12px;top:-200px;z-index:100;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:17px;line-height:1.3;padding:12px 18px;border-radius:8px;text-decoration:none}
+.skip:focus{top:12px;outline:3px solid #3d5a78;outline-offset:3px}
+/* focus that shows on every control */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #3d5a78;outline-offset:3px;border-radius:4px}
+.needline a:focus-visible{outline-color:#fffdf8}
+/* small labels no smaller than 14px */
+.eyebrow,.eyebrow-h,.item-t,.tile-word{font-size:14px!important}
+/* targets: 24px for links in lists, 44px for buttons and summaries */
+button{min-height:44px}
+.top nav a{display:inline-flex;align-items:center;min-height:44px}
+.foot a,.quiet-links a{display:inline-block;padding:6px 0}
+.foot-row{font-size:16px}
+.doors2 a{display:inline-flex;align-items:center;min-height:44px}
+/* a middle layer: <details class="more"><summary>what is inside</summary>...</details>, same as the front page */
+details.more{margin:6px 0 0}
+details.more > summary{list-style:none;cursor:pointer;font-family:var(--sans);font-size:17px;line-height:1.4;display:flex;align-items:center;gap:10px;padding:10px 0;min-height:44px;color:var(--ink)}
+details > summary::-webkit-details-marker{display:none}
+details.more > summary::before{content:"+";flex:none;width:24px;height:24px;border:1px solid var(--ink-soft);border-radius:50%;display:grid;place-items:center;font-size:16px;line-height:1;color:var(--ink);background:var(--card)}
+details[open].more > summary::before{content:"–"}
+details.more > summary:hover{color:var(--ink-soft)}
+details[open].more > :not(summary){animation:settle .35s ease}
+@keyframes settle{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+/* motion off for anyone who asks for less of it */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

@@ -6,9 +6,18 @@
 <title>The Shape · Our Shared Gifts</title>
 <meta name="description" content="The four make the simplest solid there is. What makes it rigid, and its three states.">
 <link rel="stylesheet" href="site.css">
+<script>document.documentElement.className += " js";</script>
+<style>
+  /* (2026-12-07) labels no smaller than 14px, body text no smaller than 17px */
+  .states h3{font-size:14px}
+  .states p{font-size:17px}
+  /* the moving shape is drawn by script; without it, hide the empty picture and its Pause button (the three still pictures below carry it) */
+  html:not(.js) .morph-fig{display:none}
+</style>
 <!--META--><link rel="stylesheet" href="look.css"><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta property="og:type" content="website"><meta property="og:site_name" content="Our Shared Gifts"><meta property="og:title" content="The Shape · Our Shared Gifts"><meta property="og:description" content="The four make the simplest solid there is. What makes it rigid, and its three states."><meta property="og:url" content="https://www.oursharedgifts.org/shape.html"><meta property="og:image" content="https://www.oursharedgifts.org/assets/img/kevin.jpg"><meta property="og:image:alt" content="Kevin Mears, smiling, in front of his green school bus"><meta name="twitter:card" content="summary"><!--/META-->
 </head>
 <body>
+  <a class="skip" href="#main">Skip to the main content</a>
   <header class="top">
     <div class="wrap top-row">
       <a class="mark" href="index.html">Our Shared Gifts</a>
@@ -20,7 +29,7 @@
       </nav>
     </div>
   </header>
-  <main>
+  <main id="main">
     <section class="wrap prose">
       <p class="eyebrow">The shape</p>
       <h1>Four corners</h1>
@@ -30,16 +39,16 @@
       <path d="M210 30 L52 268 L190 196 Z" class="face f1"/><path d="M210 30 L368 268 L190 196 Z" class="face f2"/><path d="M52 268 L368 268 L190 196 Z" class="face f3"/>
       <g class="ln"><path d="M210 30 L52 268 L368 268 Z"/></g>
       <g class="ln inner"><path d="M210 30 L190 196 M52 268 L190 196 M368 268 L190 196"/></g>
-      <a href="library.html#differentiation" aria-label="Differentiation: a person can be distinguishable"><circle cx="210" cy="30" r="11" fill="#a4472a" class="vx"/><text x="210" y="12" class="vl" text-anchor="middle" aria-hidden="true">DIFFERENTIATION</text></a>
-      <a href="library.html#connection" aria-label="Connection: capacity can find need"><circle cx="52" cy="268" r="11" fill="#3f6b47" class="vx"/><text x="52" y="298" class="vl" text-anchor="middle" aria-hidden="true">CONNECTION</text></a>
-      <a href="library.html#boundaries" aria-label="Boundaries: a limit can be stated and received"><circle cx="368" cy="268" r="11" fill="#3d5a78" class="vx"/><text x="368" y="298" class="vl" text-anchor="middle" aria-hidden="true">BOUNDARIES</text></a>
-      <a href="library.html#architecture" aria-label="Architecture: the load has a named holder, with a named fallback"><circle cx="190" cy="196" r="11" fill="#8a6420" class="vx"/><text x="200" y="178" class="vl" style="letter-spacing:.06em" aria-hidden="true">ARCHITECTURE</text></a>
+      <a href="library.html#differentiation" aria-label="Differentiation: a person can be distinguishable"><circle cx="210" cy="30" r="20" fill="transparent"/><circle cx="210" cy="30" r="11" fill="#a4472a" class="vx"/><text x="210" y="12" class="vl" text-anchor="middle" aria-hidden="true">DIFFERENTIATION</text></a>
+      <a href="library.html#connection" aria-label="Connection: capacity can find need"><circle cx="52" cy="268" r="20" fill="transparent"/><circle cx="52" cy="268" r="11" fill="#3f6b47" class="vx"/><text x="52" y="298" class="vl" text-anchor="middle" aria-hidden="true">CONNECTION</text></a>
+      <a href="library.html#boundaries" aria-label="Boundaries: a limit can be stated and received"><circle cx="368" cy="268" r="20" fill="transparent"/><circle cx="368" cy="268" r="11" fill="#3d5a78" class="vx"/><text x="368" y="298" class="vl" text-anchor="middle" aria-hidden="true">BOUNDARIES</text></a>
+      <a href="library.html#architecture" aria-label="Architecture: the load has a named holder, with a named fallback"><circle cx="190" cy="196" r="20" fill="transparent"/><circle cx="190" cy="196" r="11" fill="#8a6420" class="vx"/><text x="200" y="178" class="vl" style="letter-spacing:.06em" aria-hidden="true">ARCHITECTURE</text></a>
     </svg></figure>
       <ul class="vlist">
-        <li class="d"><strong>Differentiation.</strong> A person can be distinguishable. <a href="library.html#differentiation">Read on this</a></li>
-        <li class="c"><strong>Connection.</strong> Capacity can find need. <a href="library.html#connection">Read on this</a></li>
-        <li class="b"><strong>Boundaries.</strong> A limit can be stated and received. <a href="library.html#boundaries">Read on this</a></li>
-        <li class="a"><strong>Architecture.</strong> The load has a named holder, with a named fallback. <a href="library.html#architecture">Read on this</a></li>
+        <li class="d"><strong>Differentiation.</strong> A person can be distinguishable. <a href="library.html#differentiation" aria-label="Read on this: Differentiation">Read on this</a></li>
+        <li class="c"><strong>Connection.</strong> Capacity can find need. <a href="library.html#connection" aria-label="Read on this: Connection">Read on this</a></li>
+        <li class="b"><strong>Boundaries.</strong> A limit can be stated and received. <a href="library.html#boundaries" aria-label="Read on this: Boundaries">Read on this</a></li>
+        <li class="a"><strong>Architecture.</strong> The load has a named holder, with a named fallback. <a href="library.html#architecture" aria-label="Read on this: Architecture">Read on this</a></li>
       </ul>
       <h2>What makes it rigid</h2>
       <blockquote>The vertices are capacities, the edges are incapacities. A container is rigid because of what it has made impossible, not what it offers.</blockquote>

@@ -6,9 +6,18 @@
 <title>The Four · Our Shared Gifts</title>
 <meta name="description" content="Look at any place that holds people. Four things are happening there, or someone is paying for the one that isn't.">
 <link rel="stylesheet" href="site.css">
+<script>document.documentElement.className += " js";</script>
+<style>
+  /* layers (2026-12-07): the room picker needs script, so without it the page shows the four questions for a friendship and no buttons that do nothing */
+  .room-pick{display:none}
+  .js .room-pick{display:block}
+  /* a link on its own line gets a taller target */
+  .tile-go{display:inline-block;padding:6px 0}
+</style>
 <!--META--><link rel="stylesheet" href="look.css"><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta property="og:type" content="website"><meta property="og:site_name" content="Our Shared Gifts"><meta property="og:title" content="The Four · Our Shared Gifts"><meta property="og:description" content="Look at any place that holds people. Four things are happening there, or someone is paying for the one that isn't."><meta property="og:url" content="https://www.oursharedgifts.org/four.html"><meta property="og:image" content="https://www.oursharedgifts.org/assets/img/kevin.jpg"><meta property="og:image:alt" content="Kevin Mears, smiling, in front of his green school bus"><meta name="twitter:card" content="summary"><!--/META-->
 </head>
 <body>
+  <a class="skip" href="#main">Skip to the main content</a>
   <header class="top">
     <div class="wrap top-row">
       <a class="mark" href="index.html">Our Shared Gifts</a>
@@ -20,7 +29,7 @@
       </nav>
     </div>
   </header>
-  <main>
+  <main id="main">
     <section class="hero wrap">
       <div class="hero-text">
         <h1>Look at any place that holds people. Four things are happening there, or someone is paying for the one that isn't.</h1>
@@ -33,19 +42,21 @@
       <path d="M210 30 L52 268 L190 196 Z" class="face f1"/><path d="M210 30 L368 268 L190 196 Z" class="face f2"/><path d="M52 268 L368 268 L190 196 Z" class="face f3"/>
       <g class="ln"><path d="M210 30 L52 268 L368 268 Z"/></g>
       <g class="ln inner"><path d="M210 30 L190 196 M52 268 L190 196 M368 268 L190 196"/></g>
-      <a href="#differentiation" aria-label="Differentiation: a person can be distinguishable"><circle cx="210" cy="30" r="11" fill="#a4472a" class="vx"/><text x="210" y="12" class="vl" text-anchor="middle" aria-hidden="true">DIFFERENTIATION</text></a>
-      <a href="#connection" aria-label="Connection: capacity can find need"><circle cx="52" cy="268" r="11" fill="#3f6b47" class="vx"/><text x="52" y="298" class="vl" text-anchor="middle" aria-hidden="true">CONNECTION</text></a>
-      <a href="#boundaries" aria-label="Boundaries: a limit can be stated and received"><circle cx="368" cy="268" r="11" fill="#3d5a78" class="vx"/><text x="368" y="298" class="vl" text-anchor="middle" aria-hidden="true">BOUNDARIES</text></a>
-      <a href="#architecture" aria-label="Architecture: the load has a named holder, with a named fallback"><circle cx="190" cy="196" r="11" fill="#8a6420" class="vx"/><text x="200" y="178" class="vl" style="letter-spacing:.06em" aria-hidden="true">ARCHITECTURE</text></a>
+      <a href="#differentiation" aria-label="Differentiation: a person can be distinguishable"><circle cx="210" cy="30" r="20" fill="transparent"/><circle cx="210" cy="30" r="11" fill="#a4472a" class="vx"/><text x="210" y="12" class="vl" text-anchor="middle" aria-hidden="true">DIFFERENTIATION</text></a>
+      <a href="#connection" aria-label="Connection: capacity can find need"><circle cx="52" cy="268" r="20" fill="transparent"/><circle cx="52" cy="268" r="11" fill="#3f6b47" class="vx"/><text x="52" y="298" class="vl" text-anchor="middle" aria-hidden="true">CONNECTION</text></a>
+      <a href="#boundaries" aria-label="Boundaries: a limit can be stated and received"><circle cx="368" cy="268" r="20" fill="transparent"/><circle cx="368" cy="268" r="11" fill="#3d5a78" class="vx"/><text x="368" y="298" class="vl" text-anchor="middle" aria-hidden="true">BOUNDARIES</text></a>
+      <a href="#architecture" aria-label="Architecture: the load has a named holder, with a named fallback"><circle cx="190" cy="196" r="20" fill="transparent"/><circle cx="190" cy="196" r="11" fill="#8a6420" class="vx"/><text x="200" y="178" class="vl" style="letter-spacing:.06em" aria-hidden="true">ARCHITECTURE</text></a>
     </svg>
         <figcaption>which of the four is missing where you are?</figcaption>
       </figure>
     </section>
     <section class="wrap rooms-band" aria-labelledby="rooms-h">
-      <h2 id="rooms-h" class="eyebrow-h">Pick a room you know</h2>
-      <p class="hint">The four questions below change to fit the room you pick.</p>
-      <div class="chips" role="group" aria-label="Rooms"><button type="button" class="chip" data-room="0" data-slug="friendship" aria-pressed="true">A friendship</button><button type="button" class="chip" data-room="1" data-slug="crew" aria-pressed="false">A crew</button><button type="button" class="chip" data-room="2" data-slug="dance-floor" aria-pressed="false">A dance floor</button><button type="button" class="chip" data-room="3" data-slug="care-team" aria-pressed="false">A care team</button><button type="button" class="chip" data-room="4" data-slug="household" aria-pressed="false">A household</button><button type="button" class="chip" data-room="5" data-slug="gift" aria-pressed="false">A gift</button><button type="button" class="chip chip-yours" data-room="yours" data-slug="yours" aria-pressed="false" aria-controls="yours">Your room</button></div>
-      <p class="sr-only" id="room-said" aria-live="polite"></p>
+      <div class="room-pick">
+        <h2 id="rooms-h" class="eyebrow-h">Pick a room you know</h2>
+        <p class="hint">The four questions below change to fit the room you pick.</p>
+        <div class="chips" role="group" aria-label="Rooms"><button type="button" class="chip" data-room="0" data-slug="friendship" aria-pressed="true">A friendship</button><button type="button" class="chip" data-room="1" data-slug="crew" aria-pressed="false">A crew</button><button type="button" class="chip" data-room="2" data-slug="dance-floor" aria-pressed="false">A dance floor</button><button type="button" class="chip" data-room="3" data-slug="care-team" aria-pressed="false">A care team</button><button type="button" class="chip" data-room="4" data-slug="household" aria-pressed="false">A household</button><button type="button" class="chip" data-room="5" data-slug="gift" aria-pressed="false">A gift</button><button type="button" class="chip chip-yours" data-room="yours" data-slug="yours" aria-pressed="false" aria-controls="yours">Your room</button></div>
+        <p class="sr-only" id="room-said" aria-live="polite"></p>
+      </div>
       <section class="yours" id="yours" hidden aria-labelledby="yours-h">
         <h3 id="yours-h">Your room</h3>
         <p class="hint">For a room you hold or belong to, in your own words. It isn't a test of anyone. Nothing is saved by the site: download it or print it when you're done.</p>
@@ -133,7 +144,7 @@
   // Pick a room: the four become questions in that room's words. Without this, the first room shows.
   // Each room has its own address (?room=crew), so someone can send exactly the one that fits.
   (function () {
-    var rooms = [["Does each of you get to be known as you are now, not as who you were when you met?","When one of you needs something, does it get said, and does it reach the one who can help?","Can either of you say no without the friendship paying for it?","When something heavy comes up, is it clear who carries it, and who steps in if they can't?"],["Is each person seen for what they actually do, not only for their title or their speed?","When someone spots a problem or needs a hand, does it reach someone who can act?","Can someone stop the work and say “not safe” without paying for it later?","Who owns the decision nobody was assigned, and who covers it when they're out?"],["Can each dancer be seen as themselves, not as “the new one” or “the good lead”?","When someone needs a partner, a break, or help, does it reach someone who can give it?","When someone says no to a dance, does the night stay easy for them?","When something goes wrong on the floor, who handles it, and who if they can't?"],["Is the person being cared for seen as themselves, not as a diagnosis or a chart?","Does what they need reach whoever can give it, without them having to chase it?","Can the person, or a carer, say no to something and be heard the first time?","Is it written down who holds each task, and who takes it when that person can't?"],["Does each person in the house get to be different, with their own needs and rhythms?","When someone needs help, can they ask, and does someone with room to help hear it?","Can anyone say “not tonight” or “not me” and have it land as information, not betrayal?","For each job in the house, is there a named person, and a named backup?"],["Is the gift for this person as they are, or for anyone who'd take it?","Does it meet a need they actually have, or one the giver imagined?","Can they say no to it, or hand it back, with nothing owed?","Once it's given, is anything still claimable, and who carries what's left?"]];
+    var rooms = [["Does each of you get to be known as you are now, not as who you were when you met?","When one of you needs something, does it get said, and does it reach the one who can help?","Can either of you say no without the friendship paying for it?","When something heavy comes up, is it clear who carries it, and who steps in if they can't?"],["Is each person seen for what they actually do, not only for their title or their speed?","When someone spots a problem or needs a hand, does it reach someone who can act?","Can someone stop the work and say “not safe” without paying for it later?","Who owns the decision nobody was assigned, and who covers it when they're out?"],["Can each dancer be seen as themselves, not as “the new one” or “the good lead”?","When someone needs a partner, a break, or help, does it reach someone who can give it?","When someone says no to a dance, does the night stay easy for them?","When something goes wrong on the floor, who handles it, and who if they can't?"],["Is the person being cared for seen as themselves, not as a diagnosis or a chart?","Does what they need reach whoever can give it, without them having to chase it?","Can the person, or a carer, say no to something and be heard the first time?","Is it written down who holds each task, and who takes it when that person can't?"],["Does each person in the house get to be different, with their own needs and rhythms?","When someone needs help, can they ask, and does someone with room to help hear it?","Can anyone say “not tonight” or “not me” and have it land as information, not betrayal?","For each job in the house, is there a named person, and a named backup?"],["Is the gift for this person as they are, or for anyone who'd take it?","Does it meet a need they actually have, or one the giver imagined?","Can they say no to it, or hand it back, with nothing owed?","Once it's given, is anything still owed, and who carries what's left?"]];
     var chips = document.querySelectorAll(".chip"), said = document.getElementById("room-said");
     var panel = document.getElementById("yours");
     function pick(c, announce) {

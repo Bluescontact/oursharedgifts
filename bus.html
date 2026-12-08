@@ -15,7 +15,7 @@
   .band{padding-top:36px;padding-bottom:36px;border-top:1px solid var(--line)}
   .band h2{font-size:clamp(28px,3.4vw,36px);margin:0 0 8px}
   .have{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:12px 0}
-  .have div{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--k);border-radius:10px;padding:12px 14px;font-size:16px;line-height:1.5}
+  .have div{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--k);border-radius:10px;padding:12px 14px;font-size:17px;line-height:1.5}
   .have b{display:block;font-family:var(--display);font-weight:500;font-size:22px}
   .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:12px 0}
   .shots figure{margin:0}
@@ -24,18 +24,20 @@
   .chapter h3{font-family:var(--display);font-weight:500;font-size:24px;margin:0 0 4px}
   .chapter>p{margin:0 0 4px}
   .going{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:12px 0}
-  .going div{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--k);border-radius:10px;padding:12px 14px;font-size:16px;line-height:1.5}
+  .going div{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--k);border-radius:10px;padding:12px 14px;font-size:17px;line-height:1.5}
   .going b{display:block;font-family:var(--display);font-weight:500;font-size:21px}
-  .going a.give{display:inline-block;margin-top:10px;font-family:var(--sans);font-size:15px;font-weight:600}
+  .going a.give{display:inline-block;margin-top:6px;padding:6px 0;font-family:var(--sans);font-size:16px;font-weight:600}
   .going span{display:block;font-family:var(--sans);font-size:14px;color:var(--ink-soft);margin-top:4px}
   .doors3{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
-  .doors3 a{font-family:var(--sans);font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 16px;text-decoration:none}
+  .doors3 a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--sans);font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 16px;text-decoration:none}
   .shots figcaption{font-family:var(--sans);font-size:14px;color:var(--ink-soft);padding:6px 2px 0}
   .helps{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:8px 0}
   .help{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
   .help h3{font-size:20px;margin:0}.help p{margin:0;font-size:17px;line-height:1.55}
   .help-get span{font-family:var(--sans);font-size:14px;color:var(--ink-soft)}
-  .help-go{margin-top:auto;padding-top:8px;font-family:var(--sans);font-size:15px}
+  .help-go{margin-top:auto;padding:8px 0 6px;font-family:var(--sans);font-size:16px}
+  .band.become .chip{font-size:14px}
+  .band details.more{margin-top:10px}
   .opens{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:10px 0}
   .opens li{font-family:var(--sans);font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px}
   .made{font-family:var(--sans);font-size:14px;color:var(--ink-soft)}
@@ -43,6 +45,7 @@
 <!--META--><link rel="stylesheet" href="look.css"><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta property="og:type" content="website"><meta property="og:site_name" content="Our Shared Gifts"><meta property="og:title" content="NESI, the bus · Our Shared Gifts"><meta property="og:description" content="NESI is a bus that is a workshop: her own power, a place to weld and cut, and room for a dozen people to camp around her."><meta property="og:url" content="https://www.oursharedgifts.org/bus.html"><meta property="og:image" content="https://www.oursharedgifts.org/assets/img/kevin.jpg"><meta property="og:image:alt" content="Kevin Mears, smiling, in front of his green school bus"><meta name="twitter:card" content="summary"><!--/META-->
 </head>
 <body>
+  <a class="skip" href="#main">Skip to the main content</a>
   <header class="top">
     <div class="wrap top-row">
       <a class="mark" href="index.html">Our Shared Gifts</a>
@@ -54,7 +57,7 @@
       </nav>
     </div>
   </header>
-  <main>
+  <main id="main">
     <section class="wrap prose wide bus-hero">
       <img src="assets/img/bus/front.jpg" alt="The front of a green and white school bus with NESI on the grille, a ladder leaning against it, under a blue sky" width="1129" height="1500">
       <div>
@@ -67,6 +70,8 @@
 
     <section class="wrap prose wide band">
       <h2>How she got here</h2>
+      <details class="more">
+        <summary>The story so far, in 7 short chapters with 10 photos</summary>
       <div class="chapter">
         <h3>A school bus with a name</h3>
         <p>NESI is a 1995 International school bus. Her name was on the front while she was still yellow.</p>
@@ -102,11 +107,14 @@
         <p>Near Joshua Tree, California, for now.</p>
         <div class="shots"><figure><img src="assets/img/bus/trees.jpg" alt="The bus parked on gravel among Joshua trees, with tables and a ladder set up beside it"><figcaption>November 2026. Set up and working.</figcaption></figure></div>
       </div>
+      </details>
     </section>
 
     <section class="wrap prose wide band">
       <h2>What she carries now</h2>
       <p>As listed on my page in November 2026.</p>
+      <details class="more">
+        <summary>8 kinds of gear, from power to getting around</summary>
       <div class="have">
         <div style="--k:#a4472a"><b>Power</b>15 kWh battery bank at 52V · 10 kW inverter · 2.6 kW of solar · 4 kW generator · mini split</div>
         <div style="--k:#3f6b47"><b>Metal</b>Welder (needs a gas fill) · plasma cutter (needs an air supply) · grinder</div>
@@ -117,6 +125,7 @@
         <div style="--k:#3d5a78"><b>Living</b>Four folding tables · four camp tables · tarps · shade cloth</div>
         <div style="--k:#8a6420"><b>Getting around</b>A 1995 International bus with a reliable mechanical diesel, registered and insured · a paid-off motorcycle (needs a bearing job)</div>
       </div>
+      </details>
     </section>
 
     <section class="wrap prose wide band become">
@@ -132,6 +141,8 @@
       </style>
       <h2>What she can become</h2>
       <p>This is the solarpunk part: a bus that carries what a small village needs to get started, and gives it out. Some of it is running now. Some of it is the plan below. Some of it is still an idea, and it’s marked that way.</p>
+      <details class="more">
+        <summary>A drawing of her built out, and 3 stages: here now, the plan, still an idea</summary>
 
       <figure class="drawn">
         <div class="drawn-scroll">
@@ -233,6 +244,7 @@
         <h3>Showers, a market, and a month on someone’s land</h3>
         <p>Further out: free showers from her side for people without a home, set up in about ten minutes. A free market and a potluck, when the timing is right. And a month at a time on an eco-village’s or a homesteader’s land as their scaffolding, with the terms written down before anyone arrives.</p>
       </div>
+      </details>
 
       <p>I’m not asking any one person to carry this. Each piece below has its own price, and each can be given on its own.</p>
     </section>
@@ -240,15 +252,18 @@
     <section class="wrap prose wide band">
       <h2>Where she’s going</h2>
       <p>I’ve stopped imagining her as an RV. I think of her as a rolling electrical and water substation: power, water and cold, carried to where they’re missing. People who don’t have their own refrigeration don’t have fresh food. The point is to collapse the distance between a need and the ability to meet it.</p>
+      <details class="more">
+        <summary>The plan in 6 pieces, each with its price and a way to give toward it</summary>
       <p>This is the plan, on a first pass. The prices are store listings I read on December 1, 2026, and they move.</p>
       <div class="going">
-        <div style="--k:#a4472a"><b>More solar</b>The roof array filled out, and a ground array carried on the bus and stood up at camp.<span>Three more roof panels: about $420 to $530</span><a class="give" href="https://buy.stripe.com/4gMfZibkRgfG6INacnes003?client_reference_id=bus-more-solar" rel="noopener">Put something toward this →</a></div>
-        <div style="--k:#3f6b47"><b>A second power system</b>A second battery and inverter, independent of the first. If one fails, the other keeps the cold and the showers running.<span>About $8,300 to $9,000</span><a class="give" href="https://buy.stripe.com/4gMfZibkRgfG6INacnes003?client_reference_id=bus-second-power" rel="noopener">Put something toward this →</a></div>
-        <div style="--k:#3d5a78"><b>Power carried out to people</b>Two distribution boxes on 250 feet of cable, so power reaches a camp and not only the bus.<span>About $700 to $1,100 a box; cable not priced yet</span><a class="give" href="https://buy.stripe.com/4gMfZibkRgfG6INacnes003?client_reference_id=bus-power-out" rel="noopener">Put something toward this →</a></div>
-        <div style="--k:#8a6420"><b>Water</b>A 275-gallon tank, timed showers, and hot water.<span>The tank: about $250 to $335</span><a class="give" href="https://buy.stripe.com/4gMfZibkRgfG6INacnes003?client_reference_id=bus-water" rel="noopener">Put something toward this →</a></div>
-        <div style="--k:#a4472a"><b>Cold</b>A freezer and a shared fridge.<span>Not priced yet</span><a class="give" href="https://buy.stripe.com/4gMfZibkRgfG6INacnes003?client_reference_id=bus-cold" rel="noopener">Put something toward this →</a></div>
-        <div style="--k:#3f6b47"><b>Shelter</b>A frame that pulls out from the bus with canvas walls, for shade and cover.<span>Not priced yet</span><a class="give" href="https://buy.stripe.com/4gMfZibkRgfG6INacnes003?client_reference_id=bus-shelter" rel="noopener">Put something toward this →</a></div>
+        <div style="--k:#a4472a"><b>More solar</b>The roof array filled out, and a ground array carried on the bus and stood up at camp.<span>Three more roof panels: about $420 to $530</span><a class="give" href="https://buy.stripe.com/4gMfZibkRgfG6INacnes003?client_reference_id=bus-more-solar" rel="noopener">Put something toward this, on Stripe →</a></div>
+        <div style="--k:#3f6b47"><b>A second power system</b>A second battery and inverter, independent of the first. If one fails, the other keeps the cold and the showers running.<span>About $8,300 to $9,000</span><a class="give" href="https://buy.stripe.com/4gMfZibkRgfG6INacnes003?client_reference_id=bus-second-power" rel="noopener">Put something toward this, on Stripe →</a></div>
+        <div style="--k:#3d5a78"><b>Power carried out to people</b>Two distribution boxes on 250 feet of cable, so power reaches a camp and not only the bus.<span>About $700 to $1,100 a box; cable not priced yet</span><a class="give" href="https://buy.stripe.com/4gMfZibkRgfG6INacnes003?client_reference_id=bus-power-out" rel="noopener">Put something toward this, on Stripe →</a></div>
+        <div style="--k:#8a6420"><b>Water</b>A 275-gallon tank, timed showers, and hot water.<span>The tank: about $250 to $335</span><a class="give" href="https://buy.stripe.com/4gMfZibkRgfG6INacnes003?client_reference_id=bus-water" rel="noopener">Put something toward this, on Stripe →</a></div>
+        <div style="--k:#a4472a"><b>Cold</b>A freezer and a shared fridge.<span>Not priced yet</span><a class="give" href="https://buy.stripe.com/4gMfZibkRgfG6INacnes003?client_reference_id=bus-cold" rel="noopener">Put something toward this, on Stripe →</a></div>
+        <div style="--k:#3f6b47"><b>Shelter</b>A frame that pulls out from the bus with canvas walls, for shade and cover.<span>Not priced yet</span><a class="give" href="https://buy.stripe.com/4gMfZibkRgfG6INacnes003?client_reference_id=bus-shelter" rel="noopener">Put something toward this, on Stripe →</a></div>
       </div>
+      </details>
     </section>
 
     <section class="wrap prose wide band">
@@ -256,16 +271,19 @@
       <p><b>The nearest step.</b> Insulation and lumber for the bus floor, a hardware budget for roof brackets for the solar, a 12-volt setup for the water heater, and a gas refill for the welder.</p>
       <ul class="opens"><li>The floor rebuilt</li><li>Solar at full power</li><li>Hot water</li><li>Welding and building again</li></ul>
       <p><b>After that,</b> any piece of the plan above. If you have one of those parts, or want to put something toward one, tell me which and I’ll tell you where it stands.</p>
-      <p class="doors3"><a href="contact.html">Write to me about the bus →</a><a href="https://buy.stripe.com/4gMfZibkRgfG6INacnes003?client_reference_id=bus" rel="noopener">Send something toward her →</a><a href="kevin.html#ways">Every way in, on one map →</a></p>
+      <p class="doors3"><a href="contact.html">Write to me about the bus →</a><a href="https://buy.stripe.com/4gMfZibkRgfG6INacnes003?client_reference_id=bus" rel="noopener">Send something toward her, on Stripe →</a><a href="kevin.html#ways">Every way in, on one map →</a></p>
     </section>
 
     <section class="wrap prose wide band">
       <h2>What she can do where you are</h2>
+      <details class="more">
+        <summary>3 offers, each with what you get and a way to write to me</summary>
       <div class="helps">
         <article class="help"><h3>The bus as a workshop</h3><p>I drive the bus to your land for a week.</p><p class="help-get"><span>What you get:</span> a welding, cutting and power station for your build.</p><a class="help-go" href="contact.html">Write to me about this →</a></article>
         <article class="help"><h3>Quiet power for a gathering</h3><p>The bus carries a 15 kWh battery bank and a 10 kW inverter.</p><p class="help-get"><span>What you get:</span> sound and lights for a dance floor, a workshop tent, or a camp's charging, silently, on solar.</p><a class="help-go" href="contact.html">Write to me about this →</a></article>
         <article class="help"><h3>A floor for someone living in their vehicle</h3><p>Power and water that fit the space a person has: 750 watts of solar, 3,000 watt-hours of storage, one 1,500-watt outlet, and 15 gallons of water with a pump and filter.</p><p class="help-get"><span>What you get:</span> I install it free. Sponsor the parts (about $1,200 to $2,000) or tell me who needs one. The person who lives there owns it outright.</p><a class="help-go" href="contact.html">Write to me about this →</a></article>
       </div>
+      </details>
       <p class="made">The bus is NESI. <a href="nesi.html">The program I'm building</a> has the same name. How this was made: I drafted this page with an AI and chose to share it as my own. The photos are mine.</p>
     </section>
   </main>

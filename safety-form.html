@@ -8,27 +8,29 @@
 <link rel="stylesheet" href="site.css">
 <style>
   .sf-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:26px 0 12px;font-family:var(--sans);font-size:.82em;color:var(--ink-soft)}
-  .sf-bar button{font:600 15px var(--sans);border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:8px;padding:10px 16px;cursor:pointer}
+  .sf-bar button{font:600 16px var(--sans);min-height:44px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:8px;padding:10px 16px;cursor:pointer}
   .sf-bar button:hover{background:#3a301c}
   .sf-sheet{max-width:820px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:34px 42px;margin:0 0 18px;font-size:16px;line-height:1.5;color:#1a1408}
   .sf-sheet h2{font-family:var(--display);font-size:26px;font-weight:600;margin:0 0 2px}
-  .sf-sheet h3{font:700 12.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--d);margin:16px 0 2px}
+  .sf-sheet h3{font:700 14px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--d);margin:16px 0 2px}
   .sf-sheet p{margin:0;max-width:none}
-  .sf-sub{color:var(--ink-soft);font-size:14px;margin:0 0 14px!important}
+  .sf-sub{color:var(--ink-soft);font-size:15px;margin:0 0 14px!important}
   .sf-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px 18px;margin:0 0 12px}
   .sf-row.two{grid-template-columns:1fr 1fr}
-  .sf-f{font:13px var(--sans);color:var(--ink-soft);border-bottom:1px solid #1a1408;padding:16px 0 2px}
+  .sf-f{font:14px var(--sans);color:var(--ink-soft);border-bottom:1px solid #1a1408;padding:16px 0 2px}
   .sf-line{border-bottom:1px solid var(--line);height:26px}
   .sf-lead{margin:6px 0 8px!important}
   .sf-last{margin-top:14px!important;padding-top:8px;border-top:1px solid var(--line);font-style:italic;font-size:14px}
   .sf-reply{border-top:2px solid #1a1408;margin-top:18px;padding-top:12px}
   .sf-reply h3{color:var(--b)}
-  .sf-check{font:13px var(--sans);color:var(--ink-soft);margin-top:12px!important}
+  .sf-check{font:14px var(--sans);color:var(--ink-soft);margin-top:12px!important}
   .sf-box{display:inline-block;width:13px;height:13px;border:1px solid #1a1408;vertical-align:-2px;margin-right:6px}
   .sf-why{max-width:var(--prose)}
   .sf-why h3{font-family:var(--display);font-size:25px;font-weight:600;margin:34px 0 4px}
   .sf-why .sf-on{font-family:var(--sans);font-size:.78em;color:var(--ink-soft);margin:0 0 10px}
   .sf-note{font-family:var(--sans);font-size:.8em;color:var(--ink-soft)}
+  .sf-why details.more{margin:10px 0 0}
+  .sf-why details.more > h3:first-of-type{margin-top:18px}
   @media (max-width:640px){.sf-sheet{padding:22px 18px}.sf-row,.sf-row.two{grid-template-columns:1fr}}
   @media print{
     header.top,footer.foot,.sf-noprint,.sf-why{display:none!important}
@@ -36,23 +38,26 @@
     .wrap,.prose{max-width:none!important;padding:0!important;margin:0!important}
     .sf-sheet{border:0;margin:0;padding:0;max-width:none;font-size:13.5px;line-height:1.38}
     .sf-line{height:19px}.sf-f{padding-top:10px}.sf-sheet h3{margin-top:9px}
+    .sf-sheet h3{font-size:12.5px}.sf-f,.sf-check{font-size:13px}.sf-sub{font-size:14px}
+    a.skip{display:none!important}
     @page{margin:.5in}
   }
 </style>
 <!--META--><link rel="stylesheet" href="look.css"><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta property="og:type" content="website"><meta property="og:site_name" content="Our Shared Gifts"><meta property="og:title" content="A safety form any worker can carry · Our Shared Gifts"><meta property="og:description" content="A one-page form for stopping unsafe work in writing, free to use, and why each part of it is there."><meta property="og:url" content="https://www.oursharedgifts.org/safety-form.html"><meta property="og:image" content="https://www.oursharedgifts.org/assets/img/kevin.jpg"><meta property="og:image:alt" content="Kevin Mears, smiling, in front of his green school bus"><meta name="twitter:card" content="summary"><!--/META--></head>
 <body>
+  <a class="skip" href="#main">Skip to the main content</a>
   <header class="top">
     <div class="wrap top-row">
       <a class="mark" href="index.html">Our Shared Gifts</a>
       <nav aria-label="Site">
         <a href="now.html">Where I am now</a>
-        <a href="share.html" aria-current="page">What I can share</a>
+        <a href="share.html" aria-current="true">What I can share</a>
         <a href="know.html">What I know</a>
         <a href="meet.html">How to meet me</a>
       </nav>
     </div>
   </header>
-  <main>
+  <main id="main">
     <section class="wrap prose wide" style="padding-top:40px;padding-bottom:40px">
       <div class="sf-noprint">
         <p class="eyebrow">A gift · free to use</p>
@@ -101,6 +106,8 @@
       <div class="sf-why">
         <h2>Why it’s built this way</h2>
         <p>A stop has to answer five questions. Each part of the page is there for one of them.</p>
+        <details class="more">
+          <summary>The 5 questions, and the part of the form that answers each</summary>
 
         <h3>What is the need?</h3>
         <p class="sf-on">On the form: Current condition, and the rule that governs it</p>
@@ -129,9 +136,13 @@
         <p>Both times I used it, the hazard was handled. My written refusal never got a written reply. Neither did the question under it: who holds the duty, and who pays for the wait.</p>
         <p>So the page now has a second half. It asks for a name, a date received, a date for a written reply, the person who holds it until it’s resolved, and the person who holds it if they can’t. The worker gets a copy.</p>
         <p>If your site already answers a stop in writing, by name and by date, you may only need the top half.</p>
+        </details>
 
         <h2>Where the idea comes from</h2>
+        <details class="more">
+          <summary>Cynthia Estlund’s idea of co-regulation, in one paragraph</summary>
         <p>The idea under it comes from Cynthia Estlund’s work on co-regulation (<i>Regoverning the Workplace</i>, 2010). A regulator can’t inspect every jobsite. So safety depends on workers having a real voice inside the employer’s own system, and on that voice being something the system can act on. Most of what that needs is bigger than one person: a committee, a program, a contract. This page is the smallest piece of it a single worker can carry onto a job alone.</p>
+        </details>
 
         <h2>Using it</h2>
         <p>Take it, print it, change it. Nothing is owed back. If you want the earlier version as plain text, it’s in <a href="https://github.com/Bluescontact/building-9980-account/blob/main/gifts/documents/Safety_Documentation_Template.md">my public record</a>, with <a href="https://github.com/Bluescontact/building-9980-account/blob/main/FOR-THE-NEXT-MECHANIC.md">a page for the next mechanic</a> on deadlines and where to file.</p>
