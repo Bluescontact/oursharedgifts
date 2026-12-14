@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Load Path Record</title>
+<meta name="description" content="One shared record for a crew and its leadership: every cost sorted into three rows, so friction reads as a finding and decisions read as trades.">
+<style>
+:root{--bg:#faf8f4;--ink:#22201c;--soft:#5d574d;--line:#ddd6c9;--card:#fff;--accent:#2f5d62;--accent-soft:#e3eeee;--warm:#9a5b2e;--warm-soft:#f6ebe0;--focus:#2f5d62;--r1:#3f6b47;--r2:#3d5a78;--r3:#a4472a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:720px;margin:0 auto;padding:40px 16px 64px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 .4rem;font-weight:normal;letter-spacing:-.01em}
+h2{font-size:1.2rem;margin:2.2rem 0 .5rem;font-weight:bold}
+h3{font-size:1.02rem;margin:1.4rem 0 .3rem}
+p{margin:.6rem 0}
+.lede{font-size:1.12rem;color:var(--soft)}
+.note{background:var(--accent-soft);border-left:3px solid var(--accent);padding:12px 16px;border-radius:4px;margin:1.2rem 0}
+.warm{background:var(--warm-soft);border-left-color:var(--warm)}
+.step{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 18px 14px;margin:16px 0}
+.step h3{margin-top:0}
+.num{display:inline-block;min-width:1.7em;color:var(--accent);font-weight:bold}
+label{display:block;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--soft);margin:.7rem 0 .25rem}
+textarea,input[type=text],select{width:100%;font:16px/1.5 Georgia,serif;color:var(--ink);background:#fffdf9;border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{min-height:4.5em;resize:vertical}
+textarea:focus,input:focus,select:focus,button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:10px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+button.quiet{background:transparent;color:var(--accent)}
+button.small{padding:6px 10px;font-size:13px}
+.choices{display:flex;flex-direction:column;gap:6px;margin:.3rem 0}
+.choices label{display:flex;gap:10px;align-items:flex-start;margin:0;font:15px/1.4 Georgia,serif;color:var(--ink);background:#fffdf9;border:1px solid var(--line);border-radius:6px;padding:10px 12px;cursor:pointer}
+.choices input{margin-top:3px}
+.rows{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.rowbox{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:8px;padding:14px 16px}
+.rowbox.r1{border-left-color:var(--r1)} .rowbox.r2{border-left-color:var(--r2)} .rowbox.r3{border-left-color:var(--r3)}
+.rowbox h3{margin:0 0 2px}
+.rowbox .sub{font:14px/1.4 system-ui,sans-serif;color:var(--soft);margin:0 0 8px}
+.rowbox .count{font:13px system-ui,sans-serif;color:var(--soft);float:right}
+.item{border-top:1px solid var(--line);padding:10px 0 6px}
+.item:first-of-type{border-top:none}
+.item .what{font-weight:bold}
+.item .meta{font:14px/1.5 system-ui,sans-serif;color:var(--soft);margin:2px 0}
+.item .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.empty{font:14px system-ui,sans-serif;color:var(--soft);font-style:italic}
+pre.out{white-space:pre-wrap;word-wrap:break-word;background:#fffdf9;border:1px dashed var(--line);border-radius:6px;padding:12px;font:14px/1.5 ui-monospace,Consolas,monospace;min-height:3em}
+.status{font:13px system-ui,sans-serif;color:var(--accent);min-height:1.2em;margin-top:6px}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--soft)}
+@media print{body{background:#fff;font-size:12pt}.row,.noprint,.acts{display:none!important}.step,.rowbox{break-inside:avoid;border-color:#bbb}main{padding:0}}
+</style>
+<!--META--><link rel="icon" href="../favicon.svg" type="image/svg+xml"><meta property="og:type" content="website"><meta property="og:site_name" content="Our Shared Gifts"><meta property="og:title" content="The Load Path Record"><meta property="og:description" content="One shared record for a crew and its leadership: every cost sorted into three rows, so friction reads as a finding and decisions read as trades."><meta property="og:url" content="https://www.oursharedgifts.org/tools/load_path_record.html"><meta property="og:image" content="https://www.oursharedgifts.org/assets/img/kevin.jpg"><meta property="og:image:alt" content="Kevin Mears, smiling, in front of his green school bus"><meta name="twitter:card" content="summary"><!--/META-->
+</head>
+<body>
+<main>
+<div class="noprint" style="font:15px/1.5 system-ui,sans-serif;background:#f3efe6;color:#22201c;border:1px solid #ddd5c4;border-radius:8px;padding:12px 14px;margin:0 0 20px">
+  <div style="font-size:14px"><a href="../toolkits.html">&larr; Toolkits</a> · Our Shared Gifts</div>
+  <div style="font-weight:600">The Load Path Record</div>
+  <div>One record a crew and its leadership can both read.</div>
+  <div style="color:#5f5a52;font-size:14px">About 15 minutes to start, then a few minutes whenever a new cost shows up. Yours as a gift: use it, change it, pass it on, with nothing owed. If you'd like to pay for it, it's $8: <a href="https://buy.stripe.com/aFa7sM88FfbC8QV0BNes000">Pay on Stripe</a>.</div>
+</div>
+
+<h1>The Load Path Record</h1>
+<p class="lede">The people doing the work and the people deciding about the work usually keep two different records of the same place. This is one record both can read.</p>
+
+<p>The people closest to the work see load nobody chose: the workaround that quietly became standard, the rework, the late call, the concern that went nowhere, the new person learning on their own time. Leadership sees a margin target, a deal, a debt, a deadline. Each side reads the other's record as noise.</p>
+
+<p>The Load Path Record puts every cost in one of three rows.</p>
+
+<div class="rows">
+  <div class="rowbox r1"><h3>Row 1. Decided, and carried by whoever decided.</h3><p class="sub">A leader approves a plan and takes on its risk themselves.</p></div>
+  <div class="rowbox r2"><h3>Row 2. Decided, and carried by someone else, by name.</h3><p class="sub">A change is approved, and the workload lands on the people who remain. This row is honest when it's written down.</p></div>
+  <div class="rowbox r3"><h3>Row 3. Carried without a decision.</h3><p class="sub">No one chose it, and someone carries it anyway.</p></div>
+</div>
+
+<div class="note"><strong>Two rules keep it usable.</strong><br>1. Write costs as durations and events: hours, weeks, repeats, trips, close calls. Leave dollar figures out, so the record stays about how the work runs instead of becoming a fight over a number.<br>2. Give every row-3 cost one line in terms leadership already plans for: keeping people, rework and repeat visits, losing customers, safety exposure, schedule risk.</div>
+
+<h2>Add a cost</h2>
+<section class="step">
+<h3><span class="num">1</span>Name the cost</h3>
+<label for="f-what">What is being carried?</label>
+<input type="text" id="f-what" placeholder="One line: what keeps happening, or what was taken on">
+<label for="f-who">Who carries it? (A role, a crew, a team. Leave individual names out.)</label>
+<input type="text" id="f-who" placeholder="For example: the night crew, new hires, the front desk">
+<label for="f-time">How it shows up, in durations and events</label>
+<textarea id="f-time" placeholder="For example: about 3 hours a week; happened 4 times since March; one close call in June"></textarea>
+</section>
+
+<section class="step">
+<h3><span class="num">2</span>Was it decided?</h3>
+<div class="choices" role="radiogroup" aria-label="Was it decided">
+  <label><input type="radio" name="decided" value="yes"> Yes, someone decided this.</label>
+  <label><input type="radio" name="decided" value="no"> No one decided it. It just landed.</label>
+  <label><input type="radio" name="decided" value="unsure"> Not sure. (It goes in row 3 until someone owns the decision.)</label>
+</div>
+<div id="decided-more" hidden>
+  <label for="f-by">Who decided? (A role or a body is enough.)</label>
+  <input type="text" id="f-by" placeholder="For example: the operations director, the board">
+  <label for="f-bought">What did the decision buy, or what does it protect?</label>
+  <input type="text" id="f-bought" placeholder="For example: meeting the quarter's margin, closing the deal on time">
+  <p style="margin:.8rem 0 .2rem">Does whoever decided also carry it?</p>
+  <div class="choices" role="radiogroup" aria-label="Does the decider carry it">
+    <label><input type="radio" name="carries" value="yes"> Yes, the decider carries it.</label>
+    <label><input type="radio" name="carries" value="no"> No, someone else carries it.</label>
+  </div>
+</div>
+</section>
+
+<section class="step">
+<h3><span class="num">3</span>Say it in leadership's terms</h3>
+<label for="f-terms">Which of these does it touch most?</label>
+<select id="f-terms">
+  <option value="">Choose one, or skip</option>
+  <option>Keeping people (retention)</option>
+  <option>Rework and repeat visits</option>
+  <option>Losing customers (churn)</option>
+  <option>Safety exposure</option>
+  <option>Schedule risk</option>
+  <option>Something else</option>
+</select>
+<label for="f-line">One line a leader would recognize</label>
+<input type="text" id="f-line" placeholder="For example: two people have left this year citing it">
+<div class="row"><button id="add">Add to the record</button></div>
+<div class="status" id="st-add" role="status"></div>
+</section>
+
+<h2>The record</h2>
+<div class="rows">
+  <div class="rowbox r1"><span class="count" id="c1"></span><h3>Row 1. Decided, and carried by whoever decided.</h3><div id="l1"></div></div>
+  <div class="rowbox r2"><span class="count" id="c2"></span><h3>Row 2. Decided, and carried by someone else.</h3><div id="l2"></div></div>
+  <div class="rowbox r3"><span class="count" id="c3"></span><h3>Row 3. Carried without a decision.</h3><div id="l3"></div></div>
+</div>
+
+<h2>Reading it</h2>
+<p><strong>For the people doing the work:</strong> one row-3 cost at a time is easy to wave off. A full row 3 is a finding: here is the load the structure passes to people with no decision behind it. Bring the whole row, not one complaint.</p>
+<p><strong>For leadership:</strong> put your own decisions in rows 1 and 2, each with what it bought and what it protects. Then the people carrying them can see the trade being made instead of guessing at it.</p>
+<div class="note warm"><strong>Understood is not the same as justified.</strong> A record can make a cost understood. A cost becomes justified when its row holds: decided, named, and carried by someone who agreed to carry it.</div>
+<p><strong>A "no" still moves it.</strong> When leadership decides not to change something, record that decision. The cost moves from row 3 to row 2, with a name beside it. That's progress, even when the cost stays.</p>
+
+<h2>Keep it, or bring it to the meeting</h2>
+<p>Copy the record into a note or an email, or print it and bring it to the table. You choose what goes.</p>
+<div class="row"><button id="copy">Copy the record</button><button class="quiet" id="print">Print</button><button class="quiet" id="clear">Clear this page</button></div>
+<div class="status" id="st1" role="status"></div>
+<pre class="out" id="out" aria-label="The record as text"></pre>
+
+<footer>
+<p>Everything you write here stays in this browser, on this device. Nothing is sent anywhere unless you copy it and send it yourself.</p>
+<p>Made by Kevin Mears with an AI, from his own writing and the way he works. Free to use, change, and pass on to anyone.</p>
+</footer>
+</main>
+<script>
+(function(){
+  var KEY="hourkit.loadpath.v1";
+  function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(d)?d:[]}catch(e){return []}}
+  function save(d){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+  var items=load();
+  function $(id){return document.getElementById(id)}
+  function val(name){var r=document.querySelector('input[name="'+name+'"]:checked');return r?r.value:''}
+  function rowOf(it){ if(it.decided!=='yes') return 3; return it.carries==='yes'?1:2; }
+  document.querySelectorAll('input[name="decided"]').forEach(function(r){
+    r.addEventListener('change',function(){ $('decided-more').hidden = val('decided')!=='yes'; });
+  });
+  function el(tag,cls,text){var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e;}
+  function render(){
+    [1,2,3].forEach(function(n){
+      var box=$('l'+n); box.replaceChildren();
+      var list=items.filter(function(it){return rowOf(it)===n});
+      $('c'+n).textContent = list.length ? (list.length+(list.length===1?' cost':' costs')) : '';
+      if(!list.length){ box.append(el('p','empty','Nothing here yet.')); return; }
+      list.forEach(function(it){
+        var d=el('div','item');
+        d.append(el('div','what',it.what));
+        if(it.who) d.append(el('div','meta','Carried by: '+it.who));
+        if(it.time) d.append(el('div','meta','How it shows up: '+it.time));
+        if(it.decided==='yes'){
+          if(it.by) d.append(el('div','meta','Decided by: '+it.by));
+          if(it.bought) d.append(el('div','meta','What it bought or protects: '+it.bought));
+        }
+        if(it.terms||it.line) d.append(el('div','meta','In leadership’s terms: '+[it.terms,it.line].filter(Boolean).join(' — ')));
+        var acts=el('div','acts');
+        if(n===3){
+          var mv=el('button','quiet small','A decision was made');
+          mv.addEventListener('click',function(){
+            var by=prompt('Who decided? (A role or a body is enough.)', it.by||''); if(by===null) return;
+            var bought=prompt('What did the decision buy, or what does it protect?', it.bought||''); if(bought===null) return;
+            var carries=confirm('Does whoever decided also carry this cost?\n\nOK = yes, the decider carries it.\nCancel = no, someone else carries it.');
+            it.decided='yes'; it.by=by; it.bought=bought; it.carries=carries?'yes':'no'; save(items); render();
+          });
+          acts.append(mv);
+        }
+        var rm=el('button','quiet small','Remove');
+        rm.addEventListener('click',function(){ items=items.filter(function(x){return x!==it}); save(items); render(); });
+        acts.append(rm); d.append(acts); box.append(d);
+      });
+    });
+    $('out').textContent=asText();
+  }
+  function asText(){
+    var heads={1:'ROW 1. Decided, and carried by whoever decided.',2:'ROW 2. Decided, and carried by someone else.',3:'ROW 3. Carried without a decision.'};
+    var out=['THE LOAD PATH RECORD',''];
+    [1,2,3].forEach(function(n){
+      out.push(heads[n]);
+      var list=items.filter(function(it){return rowOf(it)===n});
+      if(!list.length) out.push('  (nothing yet)');
+      list.forEach(function(it){
+        out.push('  - '+it.what);
+        if(it.who) out.push('    Carried by: '+it.who);
+        if(it.time) out.push('    How it shows up: '+it.time);
+        if(it.decided==='yes'&&it.by) out.push('    Decided by: '+it.by);
+        if(it.decided==='yes'&&it.bought) out.push('    What it bought or protects: '+it.bought);
+        if(it.terms||it.line) out.push('    In leadership’s terms: '+[it.terms,it.line].filter(Boolean).join(' — '));
+      });
+      out.push('');
+    });
+    out.push('Rules: durations and events, no dollar figures; individual names left out.');
+    out.push('A cost is justified when its row holds: decided, named, and carried by someone who agreed to carry it.');
+    out.push('Made with the Load Path Record, oursharedgifts.org/tools/load_path_record.html');
+    return out.join('\n');
+  }
+  $('add').addEventListener('click',function(){
+    var what=$('f-what').value.trim();
+    if(!what){ $('st-add').textContent='Name the cost first, in one line.'; $('f-what').focus(); return; }
+    var dec=val('decided')||'unsure';
+    var it={what:what,who:$('f-who').value.trim(),time:$('f-time').value.trim(),decided:dec,
+      by:dec==='yes'?$('f-by').value.trim():'',bought:dec==='yes'?$('f-bought').value.trim():'',
+      carries:dec==='yes'?(val('carries')||'no'):'',terms:$('f-terms').value,line:$('f-line').value.trim()};
+    items.push(it); save(items); render();
+    ['f-what','f-who','f-time','f-by','f-bought','f-line'].forEach(function(id){$(id).value=''});
+    $('f-terms').value='';
+    document.querySelectorAll('input[name="decided"],input[name="carries"]').forEach(function(r){r.checked=false});
+    $('decided-more').hidden=true;
+    $('st-add').textContent='Added to row '+rowOf(it)+'.';
+  });
+  $('copy').addEventListener('click',function(){
+    var text=asText(), s=$('st1');
+    function done(ok){ s.textContent= ok ? 'Copied. Paste it wherever you like.' : 'Copy did not work here. Select the text in the box below and copy it by hand.'; }
+    function fallback(){ try{ var t=document.createElement('textarea'); t.value=text; document.body.appendChild(t); t.select(); var ok=document.execCommand('copy'); document.body.removeChild(t); done(ok) }catch(e){ done(false) } }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){done(true)},fallback) } else { fallback() }
+  });
+  $('print').addEventListener('click',function(){ window.print(); });
+  $('clear').addEventListener('click',function(){ if(!confirm('Clear the whole record on this page, on this device?')) return; items=[]; save(items); render(); $('st1').textContent='Cleared.'; });
+  render();
+})();
+</script>
+</body>
+</html>
