@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rodent droppings in a hoistway · Our Shared Gifts</title>
+<meta name="description" content="A two-sided card for handling rodent droppings in an elevator hoistway, an hour's lesson to teach it, and the sources behind every step. Free to review, teach, change, or replace.">
+<link rel="stylesheet" href="site.css">
+<style>
+  .hr-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0 14px;font-family:var(--sans);font-size:.82em;color:var(--ink-soft)}
+  .hr-bar button{font:600 16px var(--sans);min-height:44px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:8px;padding:10px 16px;cursor:pointer}
+  .hr-bar button.alt{background:transparent;color:var(--ink)}
+  .hr-bar button:hover{background:#3a301c;color:var(--paper)}
+  .hr-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:980px;margin:0 0 10px}
+  .hr-card{background:#fff;border:1px solid #1a1408;border-radius:6px;padding:18px 20px;font:14.5px/1.42 var(--sans);color:#1a1408}
+  .hr-card h2{font:700 17px var(--sans);margin:0 0 2px;letter-spacing:.01em}
+  .hr-card .side{font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 8px}
+  .hr-card h3{font:700 12.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;margin:10px 0 3px}
+  .hr-card h3.stop{color:var(--d)}
+  .hr-card h3.go{color:var(--c)}
+  .hr-card p{margin:0 0 4px;max-width:none}
+  .hr-card ol,.hr-card ul{margin:0 0 4px;padding-left:18px}
+  .hr-card li{margin:1px 0}
+  .hr-card .tp{color:var(--ink-soft)}
+  .hr-never{border:2px solid var(--d);border-radius:4px;padding:5px 8px;font-weight:700;margin:6px 0!important}
+  .hr-line{display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:end;margin:5px 0}
+  .hr-line span{font-size:13px}
+  .hr-line i{border-bottom:1px solid #1a1408;height:16px;display:block}
+  .hr-src{font-size:12px;color:var(--ink-soft);margin-top:8px!important}
+  .hr-body{max-width:var(--prose)}
+  .hr-body h2{font-family:var(--display);font-size:30px;font-weight:600;margin:40px 0 6px}
+  .hr-body h3{font-family:var(--display);font-size:23px;font-weight:600;margin:24px 0 4px}
+  .hr-body table{border-collapse:collapse;width:100%;font:15px/1.45 var(--sans);margin:8px 0 14px}
+  .hr-body caption{text-align:left;font:14px var(--sans);color:var(--ink-soft);padding-bottom:4px}
+  .hr-body td,.hr-body th{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}
+  .hr-body th{font-weight:600;color:var(--ink-soft)}
+  .hr-quiz li{margin:6px 0}
+  .hr-quiz .a{color:var(--ink-soft);font-size:.92em}
+  .hr-note{font-family:var(--sans);font-size:.8em;color:var(--ink-soft)}
+  .hr-srcs li{margin:6px 0;font-size:.95em}
+  .hr-quizbar{margin:10px 0 0}
+  .hr-printhead{display:none}
+  @media (max-width:760px){.hr-cards{grid-template-columns:1fr}}
+  @media print{
+    header.top,footer.foot,.hr-noprint,a.skip{display:none!important}
+    body{background:#fff}
+    .wrap,.prose{max-width:none!important;padding:0!important;margin:0!important}
+    /* card (default) */
+    body:not(.pq):not(.pk) .hr-body{display:none!important}
+    .hr-cards{grid-template-columns:1fr;gap:0;max-width:none}
+    .hr-card{border:1px dashed #1a1408;border-radius:0;page-break-inside:avoid;font-size:12.5px;line-height:1.36;padding:10px 16px}
+    .hr-card h3{margin:7px 0 2px}
+    .hr-card+.hr-card{border-top:0}
+    /* quiz and key */
+    body.pq .hr-cards,body.pk .hr-cards{display:none!important}
+    body.pq .hr-body > :not(.hr-teach),body.pk .hr-body > :not(.hr-teach){display:none!important}
+    body.pq .hr-teach > h2,body.pk .hr-teach > h2{display:none!important}
+    body.pq #hr-teach-d > :not(.hr-quizwrap),body.pk #hr-teach-d > :not(.hr-quizwrap){display:none!important}
+    body.pq .hr-quizbar,body.pk .hr-quizbar{display:none!important}
+    body.pq .hr-quiz .a{display:none}
+    body.pq .hr-quiz li{margin:0 0 34px}
+    .hr-printhead{display:block;font:14px var(--sans);color:#5e5440;margin:0 0 6px}
+    details.more>*{animation:none!important;opacity:1!important}
+    @page{margin:.4in}
+  }
+</style>
+<script>
+  function hrPrint(mode){
+    document.body.classList.remove('pq','pk');
+    if(mode){ document.body.classList.add(mode); var d=document.getElementById('hr-teach-d'); if(d) d.open=true; }
+    window.print();
+  }
+  window.addEventListener('afterprint',function(){document.body.classList.remove('pq','pk');});
+</script>
+<!--META--><link rel="stylesheet" href="look.css"><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta property="og:type" content="website"><meta property="og:site_name" content="Our Shared Gifts"><meta property="og:title" content="Rodent droppings in a hoistway · Our Shared Gifts"><meta property="og:description" content="A two-sided card, an hour's lesson, and the sources behind every step. Free to review, teach, change, or replace."><meta property="og:url" content="https://www.oursharedgifts.org/hoistway-rodents.html"><meta property="og:image" content="https://www.oursharedgifts.org/assets/img/kevin.jpg"><meta property="og:image:alt" content="Kevin Mears, smiling, in front of his green school bus"><meta name="twitter:card" content="summary"><!--/META-->
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the main content</a>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="mark" href="index.html">Our Shared Gifts</a>
+      <nav aria-label="Site">
+        <a href="now.html">Where I am now</a>
+        <a href="share.html" aria-current="true">What I can share</a>
+        <a href="know.html">What I know</a>
+        <a href="meet.html">How to meet me</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap prose wide" style="padding-top:40px;padding-bottom:40px">
+      <div class="hr-noprint">
+        <p class="eyebrow">A gift · free to review, teach, change, or replace</p>
+        <h1>Rodent droppings in a hoistway</h1>
+        <p>Rodent droppings in a hoistway can carry hantavirus. Here is a two-sided card for handling them, an hour's lesson to teach it, and the sources behind every step.</p>
+        <p>Nothing in my training as an elevator mechanic covered this. I met it on a job in January 2025, and I knew what to do because I'd worked pest control before the trade. This page is a start, free to anyone who'll review it, teach it, change it, or write a better one.</p>
+        <div class="hr-bar"><button type="button" onclick="hrPrint('')">Print the card</button><span>Front above back, on one sheet. Cut on the dashed line and fold, or keep it whole.</span></div>
+      </div>
+
+      <div class="hr-cards">
+        <div class="hr-card">
+          <p class="side">Front · before you open up</p>
+          <h2>Rodent droppings in a hoistway</h2>
+          <h3>Look first</h3>
+          <p>Droppings, shredded nesting, urine stains, or an ammonia smell, on sills, headers, door tracks, the pit floor, rail brackets, the car top, controller tops. Treat any droppings as possibly infectious, wherever you are.</p>
+          <h3 class="stop">Stop and call if</h3>
+          <ul>
+            <li>piles of droppings, many nests, or several dead rodents</li>
+            <li>droppings inside equipment you'd have to open live<span class="tp">*</span></li>
+            <li>the building's ventilation draws air from this space<span class="tp">*</span></li>
+            <li>anyone on the job is feeling sick<span class="tp">*</span></li>
+          </ul>
+          <p>Keep people out. Tell supervision and your safety rep <b>in writing</b>. Ask for qualified cleanup. For a heavy infestation, CDC says to call the local or state health department before anyone cleans.</p>
+          <h3 class="go">Clean it yourself only if</h3>
+          <p>it's a few scattered droppings on surfaces you have to touch or work near. A heavy infestation is a specialist's job, with their own respirator program.</p>
+          <h3>Gear, on before you go in</h3>
+          <p>Rubber, nitrile or vinyl gloves. Goggles. Disposable coveralls in a dusty space. CDC calls for no respirator for a few droppings.</p>
+          <h3>Fill in for this site</h3>
+          <div class="hr-line"><span>Who decided the risk here:</span><i role="img" aria-label="blank to fill in"></i></div>
+          <div class="hr-line"><span>Who gets the report, and how fast they answer:</span><i role="img" aria-label="blank to fill in"></i></div>
+          <div class="hr-line"><span>Who can stop the work and reopen it:</span><i role="img" aria-label="blank to fill in"></i></div>
+          <div class="hr-line"><span>While it's handled, my other work or my pay comes from:</span><i role="img" aria-label="blank to fill in"></i></div>
+        </div>
+        <div class="hr-card">
+          <p class="side">Back · the wet method</p>
+          <p class="hr-never">Never sweep it. Never vacuum it. Never blow it out with air<span class="tp">*</span>.</p>
+          <ol>
+            <li><b>Control first.</b> Car and pit under your usual control, and power locked out under your site's lockout while you clean. Spray, don't pour, and keep liquid out of electrical enclosures.<span class="tp">*</span></li>
+            <li><b>Air it out.</b> Open the hoistway and let it air 30 minutes before you start, venting to the outside where you can, not through the building's air handling.<span class="tp">*</span> Stay out while it airs. Never leave an open hoistway door unguarded: barricade it or keep someone on it.<span class="tp">*</span></li>
+            <li><b>Soak it.</b> Spray droppings, nesting and stains with an EPA-registered disinfectant, or with 1½ cups of household bleach per gallon of water (1 part bleach to 9 parts water), mixed fresh. Never mix bleach with other cleaners.<span class="tp">*</span> Let it soak at least 5 minutes, or the time on the label.</li>
+            <li><b>Wipe it up</b> with paper towels. Then wipe the surface with disinfectant again. Wipe bleach off steel, and re-lube where needed.<span class="tp">*</span></li>
+            <li><b>Double-bag it.</b> Towels, debris, and any dead rodents (spray them first). Seal both bags. Into a covered trash can, or where the site directs.</li>
+            <li><b>Tools, then gear.</b> Disinfect or bag any tools that touched it.<span class="tp">*</span> Disinfect your gloves. Take off the rest of your gear, then the gloves last.<span class="tp">*</span> Wash your hands with soap and warm water.</li>
+          </ol>
+          <h3>For 8 weeks after</h3>
+          <p>Fever, muscle aches (thighs, hips, back), or trouble breathing: see a doctor, and say the words <b>"possible hantavirus exposure."</b></p>
+          <p class="hr-src">Sources: CDC hantavirus and rodent cleanup guidance. * marks a line from trade practice, not from those sources. Not reviewed by an industrial hygienist. Free to copy and change: oursharedgifts.org/hoistway-rodents.html</p>
+        </div>
+      </div>
+
+      <div class="hr-body">
+        <h2>Why a mechanic doesn't report it</h2>
+        <p>The card's stop line only works if a mechanic uses it. In elevator work, using it costs the mechanic.</p>
+        <p>A finding over the line goes to a third party: a pest-control company, a specialist cleaner, the building. The work in that hoistway waits until they come.</p>
+        <p>Nothing requires the company to assign the mechanic other work while it waits. On a job where the rest of the crew keeps working, the one who reported is the one whose hours stop.</p>
+        <p>So the cheapest move is not to report: sweep it up and keep going, which is the one thing the card says never to do. That isn't carelessness. It's where the cost lands.</p>
+        <p>A site can move the cost with three things in writing: the line where a finding gets reported, who gets the report and how fast they answer, and that the person who reports keeps working or keeps getting paid while it's handled. Those are the card's fill-in lines.</p>
+        <h3>One option for a company: a steward</h3>
+        <p>A company could give one mechanic in an area added training, fit testing and medical clearance, so that more findings can be handled by someone already on the job instead of waiting on a third party. That one person carries a respirator program the rest of the crew doesn't need. It's an option to weigh, not part of the card.</p>
+
+        <h2>Why it fits on a card</h2>
+        <p>Hantavirus spreads mainly when dried droppings, urine or nesting are stirred into the air and breathed in. Elevator work stirs things: opening a hoistway door, working the pit, running a car past a header. The method that keeps it out of the air is small. Wet it, wipe it, bag it, and never sweep or vacuum it.</p>
+        <p>Most US cases come from west of the Mississippi, and long-closed or rural buildings call for extra care. But the card treats any droppings as possibly infectious, because nobody can tell by looking.</p>
+        <p>What doesn't fit on a card is who holds it. CDC names maintenance workers, plumbers and electricians among the trades with "unpredictable or incidental contact," makes no general recommendation for them, and leaves the risk to be judged site by site. It says whose job that is: "Determining the level of risk present and implementing appropriate protective measures is the employer's responsibility." So the card ends with four blank lines. The method is the easy part.</p>
+
+        <div class="hr-teach">
+        <h2>Teach it in an hour</h2>
+        <details class="more" id="hr-teach-d"><summary>The six blocks, what to bring, and ten questions you can print with or without answers</summary>
+        <p>One classroom hour or one online module. Hand out the card at the start. The hour covers recognition, the method, and the reporting line. It puts no one in a respirator: CDC calls for one only for a heavy infestation, and that work goes to someone with a respirator program.</p>
+        <table>
+          <caption>The hour, in six blocks</caption>
+          <tr><th scope="col">Block</th><th scope="col">Minutes</th><th scope="col">What it covers</th></tr>
+          <tr><td>1. Why it matters</td><td>10</td><td>Where rodents nest in a hoistway. How hantavirus spreads. Why elevator work stirs it up.</td></tr>
+          <tr><td>2. Look first</td><td>10</td><td>The signs. Why any droppings count, and where the risk runs higher.</td></tr>
+          <tr><td>3. Stop, or clean</td><td>10</td><td>CDC's line for a heavy infestation. The other reasons to stop. How to stop: keep people out, tell supervision and the safety rep in writing, and for a heavy infestation, call the health department before anyone cleans. Fill in the card's four lines for your site, including who carries the wait.</td></tr>
+          <tr><td>4. Gear</td><td>10</td><td>Gloves, goggles, coveralls, on before you go in. Why a few droppings need no respirator, and why a heavy infestation goes to someone with a respirator program.</td></tr>
+          <tr><td>5. The wet method</td><td>15</td><td>Walk the six steps on the back of the card, from car control to tools and gear. Practice the soak, the wipe, the bagging and the glove removal. Bring: gloves, goggles, a spray bottle of plain water, paper towels, two bags.</td></tr>
+          <tr><td>6. Afterward</td><td>5</td><td>The 8 weeks, and what to tell a doctor.</td></tr>
+        </table>
+
+        <div class="hr-quizwrap">
+          <p class="hr-printhead">Rodent droppings in a hoistway · ten questions · oursharedgifts.org/hoistway-rodents.html</p>
+          <h3>Ten questions to close the hour</h3>
+          <div class="hr-bar hr-quizbar"><button type="button" class="alt" onclick="hrPrint('pq')">Print the questions</button><button type="button" class="alt" onclick="hrPrint('pk')">Print the answer key</button></div>
+          <ol class="hr-quiz">
+            <li>How does hantavirus most often reach a worker? <span class="a">(Breathing dust from dried droppings, urine or nesting that has been stirred up.)</span></li>
+            <li>Name three places in a hoistway to check before opening up. <span class="a">(Any three: pit floor, car top, sills, headers, door tracks, rail brackets, controller tops.)</span></li>
+            <li>Spray disinfectant, a damp paper towel, a shop vacuum: which one never touches droppings? <span class="a">(The shop vacuum.)</span></li>
+            <li>What does CDC call a heavy infestation, and what do you do? <span class="a">(Piles of droppings, many nests, or several dead rodents. Stop, keep people out, tell supervision and the safety rep in writing, and ask for qualified cleanup. The health department gets a call before anyone cleans.)</span></li>
+            <li>What gear does CDC call for when cleaning a few droppings? <span class="a">(Rubber or plastic gloves, with goggles and coveralls in a dusty space. No respirator.)</span></li>
+            <li>Why does a heavy infestation go to a specialist? <span class="a">(It calls for a respirator, and a respirator at work needs fit testing, medical clearance and a written program. The specialist carries that.)</span></li>
+            <li>How long do you air out the hoistway before cleaning, and what about the open door? <span class="a">(30 minutes, staying out while it airs. The open door is barricaded or someone stays on it.)</span></li>
+            <li>What is the bleach mix, and how long does it soak? <span class="a">(1½ cups of household bleach per gallon of water, mixed fresh. At least 5 minutes, or the label's time.)</span></li>
+            <li>What do you do with your gloves before you take them off, and which comes off last? <span class="a">(Disinfect them. Tools first, then the rest of your gear, then the gloves last. Then wash your hands.)</span></li>
+            <li>For how long after a cleanup do fever, aches or trouble breathing send you to a doctor, and what do you say? <span class="a">(8 weeks. "Possible hantavirus exposure.")</span></li>
+          </ol>
+        </div>
+        </details>
+        </div>
+
+        <h2>Who holds it</h2>
+        <details class="more"><summary>Who I asked, what came back, and the closest paper I've found</summary>
+        <p>The lines at the bottom of the card come from the questions I put this month to the people who would know: contractors, manufacturers, inspectors, the training program, union locals, and companies in the US and Europe. One is taking it to a safety meeting. One asked for this outline for its education and safety committee. One said nothing in the code addresses it. One company said it had never run into it.</p>
+        <p>In the US I haven't found this hazard in elevator training, the code, or a manufacturer's safety material. The closest I've found is from the UK. In May 2018 the Lift and Escalator Industry Association's safety bulletin listed rats and mice, dead or alive, and animal waste as material for a specialist cleaner, with a photo of rodent droppings. Its list already sends droppings to a specialist. But the same section tells engineers to clear pit debris with a vacuum or a brush and dustpan, and any droppings missed in that debris get the dry method CDC warns against. Their paper names the hazard. It doesn't yet give a mechanic the method.</p>
+        <p>If your company sends every rodent finding to a specialist, that's a good rule, and the card's front still tells you when to make the call. The card is for sites where no one has made a rule yet.</p>
+        <p>If you want the card's four lines answered for your site, the people who can answer them are your employer and your local. If you ever have to stop work over it, <a href="safety-form.html">the safety form</a> is one page for putting the stop in writing, with a half for the person who receives it.</p>
+        <p>If your company, your local, or your training program already has this on paper, you can <a href="contact.html">tell me where</a>, and I'll point this page to it.</p>
+        </details>
+
+        <h2>Sources</h2>
+        <details class="more"><summary>Nine sources, each with what it supports and a link</summary>
+        <ul class="hr-srcs">
+          <li>CDC, "How to Clean Up After Rodents." <a href="https://www.cdc.gov/healthy-pets/rodent-control/clean-up.html">CDC's rodent cleanup page</a>. Gloves for ordinary cleanup. The wet method, the bleach mix, the 5-minute soak, the 30 minutes of airing, the covered trash can. A respirator only for a heavy infestation, after the fit testing and pulmonary function testing local and state rules require.</li>
+          <li>CDC, "About Hantavirus." <a href="https://www.cdc.gov/hantavirus/about/index.html">CDC's hantavirus overview</a>. Symptoms usually start 1 to 8 weeks after contact.</li>
+          <li>CDC, "Hantavirus Pulmonary Syndrome, United States: Updated Recommendations for Risk Reduction," <i>MMWR</i> 51 (RR-9), 2002. <a href="https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5109a1.htm">The 2002 CDC report</a>. The employer's responsibility, trades with incidental contact, gloves for cleanup, the heavy-infestation line ("piles of feces or numerous nests or dead rodents"), respirators for heavy infestations and for workers who handle trapped rodents. A 2002 report; CDC's current pages are above.</li>
+          <li>CDC, hantavirus cases by state. <a href="https://www.cdc.gov/hantavirus/data-research/cases">CDC's case data</a>. Most US cases are west of the Mississippi River.</li>
+          <li>County of Los Angeles, Chief Executive Office, Risk Management, "Safety Bulletin: Hantavirus Precautions and Best Practices," February 2026. <a href="https://file.lacounty.gov/SDSInter/ceo/rmo/1204027_SafetyBulletin-Hantavirus_Feb2026_.pdf">LA County's hantavirus safety bulletin (PDF)</a>. A public employer's own version for its workers, and the early symptoms.</li>
+          <li>OSHA, "Hantavirus." <a href="https://www.osha.gov/hantavirus">OSHA's hantavirus page</a>. There is no OSHA standard specific to hantavirus. A respirator required at work falls under 29 CFR 1910.134: fit testing, medical clearance, and a written program. A dust mask an employer lets someone wear by choice needs no written program, only OSHA's information sheet (Appendix D).</li>
+          <li>Infrastructure Health and Safety Association (Ontario), Safety Talk, "Hantavirus." <a href="https://www.ihsa.ca/pdfs/safety_talks/hantavirus.pdf">IHSA's hantavirus safety talk (PDF)</a>. A one-page construction toolbox talk with the same core method: air it out, never sweep or vacuum, wet it, wipe it up.</li>
+          <li>Lift and Escalator Industry Association (UK), "Safety Matters," May 2018, Health and Hygiene. <a href="https://www.leia.co.uk/wp-content/uploads/2019/08/Safety-Matters-May-2018.pdf">LEIA's May 2018 safety bulletin (PDF)</a>.</li>
+          <li>For Department of Energy sites: 10 CFR 851.21(a), which has the contractor identify hazards, biological ones included, and 851.25, which has workers trained before or at the time of their first assignment to work with that exposure.</li>
+        </ul>
+        </details>
+
+        <h2>Using it</h2>
+        <p>Take it, print it, teach it, change it. Nothing is owed back. To make it your site's procedure, fill in the four lines, name your stop procedure, who handles a heavy infestation, and where the bags go.</p>
+        <p>The lines marked * on the card come from trade practice. Everything else on the card comes from the published guidance above, except where on a hoistway to look, which is the trade's own knowledge, and none of it rests on my account. It hasn't been reviewed by an industrial hygienist, so have one set anything site-specific before it becomes your procedure.</p>
+        <p>This is a worker's card, not medical or legal advice.</p>
+        <p class="hr-note">I drafted this page with AI, from my own record and the sources above, and chose to share it as my own. The words are under CC BY 4.0.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Take what holds. No cookies, no analytics, and nothing is owed back.</p>
+      <p><a href="kevin.html#ways">Ways in</a> · <a href="book.html">Book an hour</a> · <a href="contact.html">Write to Kevin</a> · <a href="give.html">Give something back</a></p>
+    </div>
+  </footer>
+</body>
+</html>
