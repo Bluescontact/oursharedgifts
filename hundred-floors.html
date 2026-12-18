@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hundred Floors</title>
+<style>
+:root{
+  --bg:#f3efe6; --ink:#1f2328; --muted:#5d6670; --panel:#ffffff; --line:#d8d1c2;
+  --cellA:#fbf8f1; --cellB:#efe8d9; --steel:#8a949e; --steelD:#4b545c;
+  --esc:#2f9e6a; --lift:#c4473a; --you:#2b6cb0; --cpu:#d9822b; --amber:#f2b632;
+  --lcd:#141a12; --lcdText:#ff9d2e;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:14px 16px 4px;text-align:center}
+header h1{margin:0;font-size:22px;letter-spacing:.5px}
+header p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.wrap{display:flex;gap:18px;justify-content:center;align-items:flex-start;padding:12px 16px 24px;flex-wrap:wrap}
+.boardBox{width:min(92vw,640px);aspect-ratio:1;background:var(--panel);border:2px solid var(--steelD);border-radius:10px;padding:6px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+svg#board{width:100%;height:100%;display:block}
+.side{width:min(92vw,300px);display:flex;flex-direction:column;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.card h2{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.inds{display:flex;gap:10px}
+.ind{flex:1;background:var(--lcd);border-radius:8px;padding:8px;text-align:center;border:3px solid #333;position:relative}
+.ind.active{box-shadow:0 0 0 3px var(--amber)}
+.ind .who{font-size:11px;color:#cfd6c8;letter-spacing:1px;text-transform:uppercase}
+.ind .num{font:700 30px/1.1 "Consolas","Courier New",monospace;color:var(--lcdText);text-shadow:0 0 6px rgba(255,157,46,.6)}
+.ind .arr{font-size:14px;color:var(--lcdText);height:16px}
+.ind .svc{position:absolute;top:4px;right:6px;font-size:13px;display:none}
+.ind.out .svc{display:block}
+.ind.you .who::before{content:"● ";color:var(--you)}
+.ind.cpu .who::before{content:"● ";color:var(--cpu)}
+
+.carRow{display:flex;gap:12px;align-items:center}
+.car{width:110px;height:120px;background:#3a4148;border:4px solid #262b30;border-radius:4px;position:relative;overflow:hidden;flex:none}
+.car .inside{position:absolute;inset:0;background:linear-gradient(#e9e3d3,#cfc6b0);display:flex;align-items:center;justify-content:center;font-size:40px}
+.door{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#b8c0c8,#9aa3ac 50%,#b8c0c8);transition:transform .55s ease-in-out;border:1px solid #7d868f}
+.door.l{left:0;transform:translateX(-100%)}
+.door.r{right:0;transform:translateX(100%)}
+.car.closed .door.l,.car.closed .door.r{transform:translateX(0)}
+.callPanel{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;background:linear-gradient(#c9cfd5,#aeb6be);border-radius:8px;padding:10px;border:1px solid #8f98a1}
+.callBtn{width:64px;height:64px;border-radius:50%;border:4px solid #6c757d;background:radial-gradient(circle at 40% 35%,#fff,#d7dce1);font-size:26px;color:#39424a;cursor:pointer;transition:box-shadow .2s,transform .1s}
+.callBtn:hover:not(:disabled){box-shadow:0 0 0 4px rgba(242,182,50,.5)}
+.callBtn:active:not(:disabled){transform:scale(.95)}
+.callBtn.lit{background:radial-gradient(circle at 40% 35%,#fff6d6,#f2b632);color:#5a3b00;box-shadow:0 0 14px #f2b632}
+.callBtn:disabled{cursor:not-allowed;opacity:.65}
+.callPanel small{font-size:11px;color:#39424a;text-align:center}
+
+.diceRow{display:flex;align-items:center;gap:14px}
+.scene{width:60px;height:60px;perspective:300px;flex:none}
+.cube{width:60px;height:60px;position:relative;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.face{position:absolute;width:60px;height:60px;background:#fffdf7;border:2px solid #b9ae95;border-radius:10px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:7px}
+.pip{width:10px;height:10px;border-radius:50%;background:#2a2a2a;place-self:center}
+.f1{transform:rotateY(0deg) translateZ(30px)}
+.f6{transform:rotateY(180deg) translateZ(30px)}
+.f2{transform:rotateY(90deg) translateZ(30px)}
+.f5{transform:rotateY(-90deg) translateZ(30px)}
+.f3{transform:rotateX(90deg) translateZ(30px)}
+.f4{transform:rotateX(-90deg) translateZ(30px)}
+#status{font-weight:600;min-height:40px}
+
+.log{max-height:170px;overflow:auto;font-size:13px;margin:0;padding-left:18px;color:#333}
+.log li{margin:2px 0}
+.log li.you{color:var(--you)}
+.log li.cpu{color:#9a5612}
+.log li.warn{color:#9b2c1f;font-weight:600}
+.btnRow{display:flex;gap:8px}
+.btnRow button{flex:1;padding:8px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit}
+.legend{font-size:12px;color:var(--muted);display:grid;gap:3px}
+.legend span b{display:inline-block;width:18px;height:8px;border-radius:3px;margin-right:6px;vertical-align:middle}
+
+.banner{position:fixed;left:50%;top:18px;transform:translate(-50%,-140%);background:repeating-linear-gradient(45deg,#f2b632 0 14px,#1f2328 14px 28px);padding:5px;border-radius:10px;transition:transform .4s;z-index:5;max-width:92vw}
+.banner div{background:#fffbea;padding:10px 16px;border-radius:6px;font-weight:700;text-align:center}
+.banner.show{transform:translate(-50%,0)}
+.overlay{position:fixed;inset:0;background:rgba(30,30,30,.45);display:none;align-items:center;justify-content:center;z-index:6;padding:16px}
+.overlay.show{display:flex}
+.overlay .box{background:#fff;border-radius:14px;padding:24px 28px;text-align:center;max-width:360px}
+.overlay h3{margin:0 0 6px;font-size:24px}
+.overlay button{margin-top:14px;padding:10px 20px;font:inherit;font-weight:700;border-radius:8px;border:0;background:var(--you);color:#fff;cursor:pointer}
+
+/* board svg */
+.cellNum{font:600 17px system-ui,sans-serif;fill:#8b8371}
+.escSteps line{stroke:#e9f6ef;stroke-width:3}
+.escalator.running .escSteps{animation:steps .35s linear infinite}
+@keyframes steps{to{transform:translateX(12px)}}
+.chev{fill:#fff;opacity:.9}
+@media (max-width:700px){header h1{font-size:19px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Hundred Floors</h1>
+  <p>Call the car, ride the escalators up, dodge the elevators down. First to floor 100 wins.</p>
+</header>
+
+<div class="wrap">
+  <div class="boardBox"><svg id="board" viewBox="0 0 1000 1000" role="img" aria-label="Game board, floors 1 to 100"></svg></div>
+
+  <div class="side">
+    <div class="card">
+      <h2>Floor indicators</h2>
+      <div class="inds">
+        <div class="ind you active" id="indYou"><span class="svc" title="Out of service">🔧</span><div class="who">You</div><div class="num" id="numYou">1</div><div class="arr" id="arrYou"></div></div>
+        <div class="ind cpu" id="indCpu"><span class="svc" title="Out of service">🔧</span><div class="who">CPU</div><div class="num" id="numCpu">1</div><div class="arr" id="arrCpu"></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Landing call</h2>
+      <div class="carRow">
+        <div class="car" id="car"><div class="inside" id="carRider">🧍</div><div class="door l"></div><div class="door r"></div></div>
+        <div class="callPanel">
+          <button class="callBtn" id="callBtn" aria-label="Call the car (roll 1 to 6)">▲</button>
+          <small>Press ▲ or Space<br>to call 1–6 floors</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="diceRow">
+        <div class="scene"><div class="cube" id="cube"></div></div>
+        <div id="status" aria-live="polite">Your call. Press ▲.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Trip log</h2>
+      <ol class="log" id="log"></ol>
+    </div>
+
+    <div class="card legend">
+      <span><b style="background:var(--esc)"></b>Escalator: carries you up</span>
+      <span><b style="background:var(--lift)"></b>Elevator: carries you down</span>
+      <span>🔧 Maintenance break: you lose your next turn</span>
+      <span>You need the exact roll to reach floor 100.</span>
+      <div class="btnRow" style="margin-top:6px"><button id="soundBtn">Sound: on</button><button id="newBtn">New game</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="banner" id="banner"><div id="bannerText"></div></div>
+<div class="overlay" id="overlay"><div class="box"><h3 id="winTitle"></h3><div id="winText"></div><button id="againBtn">Play again</button></div></div>
+
+<script>
+(() => {
+"use strict";
+const NS = "http://www.w3.org/2000/svg";
+const UP   = {4:25, 13:46, 33:49, 42:63, 50:69, 62:81, 74:92};
+const DOWN = {27:5, 40:3, 43:18, 54:31, 66:45, 76:58, 89:53, 99:41};
+const MAINT_CHANCE = 0.12;
+
+const $ = id => document.getElementById(id);
+const svg = $("board");
+const el = (tag, attrs={}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const ease = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2;
+function tween(ms, fn){ return new Promise(res => { const t0 = performance.now(); (function f(t){ const p = Math.min(1, (t - t0)/ms); fn(p); if (p < 1) requestAnimationFrame(f); else res(); })(t0); }); }
+
+function center(n){
+  const r = Math.floor((n-1)/10), c0 = (n-1)%10, c = r % 2 ? 9 - c0 : c0;
+  return {x: c*100 + 50, y: (9 - r)*100 + 50};
+}
+
+/* ---------- sound ---------- */
+let soundOn = true, ac = null;
+function tone(freq, dur=.18, type="sine", vol=.08, delay=0){
+  if (!soundOn) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + delay;
+    o.type = type; o.frequency.value = freq; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + .02);
+  } catch(e){}
+}
+const ding = () => { tone(1046,.5,"sine",.09); tone(1318,.6,"sine",.07,.12); };
+const tick = () => tone(660,.05,"square",.025);
+
+/* ---------- board ---------- */
+const layerCells = el("g", {}, svg), layerRides = el("g", {}, svg), layerCabins = el("g", {}, svg), layerTokens = el("g", {}, svg);
+for (let n = 1; n <= 100; n++){
+  const p = center(n), r = Math.floor((n-1)/10), c = (n-1)%10;
+  el("rect", {x:p.x-50, y:p.y-50, width:100, height:100, fill: (r + c) % 2 ? "var(--cellB)" : "var(--cellA)", stroke:"#e0d8c6"}, layerCells);
+  const t = el("text", {x:p.x-44, y:p.y-30, class:"cellNum"}, layerCells); t.textContent = n;
+  if (n === 1){ const s = el("text",{x:p.x,y:p.y+30,"text-anchor":"middle","font-size":"15","font-weight":"700",fill:"#8b8371"},layerCells); s.textContent="LOBBY"; }
+  if (n === 100){
+    el("rect",{x:p.x-50,y:p.y-50,width:100,height:100,fill:"#fff3c4",stroke:"#e0c060"},layerCells);
+    const s = el("text",{x:p.x,y:p.y+12,"text-anchor":"middle","font-size":"34"},layerCells); s.textContent="★";
+    const s2 = el("text",{x:p.x,y:p.y+40,"text-anchor":"middle","font-size":"15","font-weight":"700",fill:"#a07d10"},layerCells); s2.textContent="ROOF 100";
+  }
+}
+
+const escalators = {}, lifts = {};
+function drawEscalator(a, b){
+  const A = center(a), B = center(b), dx = B.x-A.x, dy = B.y-A.y, L = Math.hypot(dx,dy), ang = Math.atan2(dy,dx)*180/Math.PI;
+  const g = el("g", {class:"escalator", transform:`translate(${A.x},${A.y}) rotate(${ang})`}, layerRides);
+  el("rect", {x:-6, y:-14, width:L+12, height:28, rx:8, fill:"var(--esc)", opacity:.92}, g);
+  const clip = "c" + a; const cp = el("clipPath",{id:clip},g); el("rect",{x:0,y:-11,width:L,height:22},cp);
+  const sg = el("g",{"clip-path":`url(#${clip})`},g); const steps = el("g",{class:"escSteps"},sg);
+  for (let x = -12; x < L + 12; x += 12) el("line",{x1:x,y1:-11,x2:x,y2:11},steps);
+  el("line",{x1:-6,y1:-17,x2:L+6,y2:-17,stroke:"#1d6b47","stroke-width":5,"stroke-linecap":"round"},g);
+  el("line",{x1:-6,y1:17,x2:L+6,y2:17,stroke:"#1d6b47","stroke-width":5,"stroke-linecap":"round"},g);
+  for (let k = 1; k <= 3; k++){ const x = L*k/4; el("path",{d:`M${x-6},-7 L${x+6},0 L${x-6},7`,class:"chev",fill:"none",stroke:"#fff","stroke-width":3},g); }
+  el("circle",{cx:0,cy:0,r:9,fill:"#1d6b47"},g);
+  escalators[a] = g;
+}
+function drawLift(top, bottom){
+  const A = center(top), B = center(bottom), dx = B.x-A.x, dy = B.y-A.y, L = Math.hypot(dx,dy), ang = Math.atan2(dy,dx)*180/Math.PI;
+  const g = el("g", {transform:`translate(${A.x},${A.y}) rotate(${ang})`}, layerRides);
+  el("rect", {x:-4, y:-16, width:L+8, height:32, rx:4, fill:"#5b2a25", opacity:.85}, g);
+  el("line",{x1:0,y1:-9,x2:L,y2:-9,stroke:"#d9a39c","stroke-width":3},g);
+  el("line",{x1:0,y1:9,x2:L,y2:9,stroke:"#d9a39c","stroke-width":3},g);
+  for (let x = 20; x < L; x += 40) el("line",{x1:x,y1:-14,x2:x,y2:14,stroke:"#7c3a33","stroke-width":2},g);
+  el("circle",{cx:L,cy:0,r:9,fill:"var(--lift)"},g);
+  // cabin (kept upright), parked at the top landing
+  const cab = el("g", {transform:`translate(${A.x},${A.y})`}, layerCabins);
+  el("line",{x1:0,y1:-34,x2:0,y2:-24,stroke:"#333","stroke-width":2},cab);
+  el("rect",{x:-20,y:-24,width:40,height:46,rx:4,fill:"var(--lift)",stroke:"#5b2a25","stroke-width":3},cab);
+  el("rect",{x:-14,y:-17,width:28,height:8,rx:2,fill:"var(--lcd)"},cab);
+  const ind = el("text",{x:0,y:-10.5,"text-anchor":"middle","font-size":"8","font-weight":"700",fill:"var(--lcdText)","font-family":"monospace"},cab); ind.textContent = top;
+  const dl = el("rect",{x:-14,y:-6,width:14,height:24,fill:"#e8c9c4",stroke:"#5b2a25"},cab);
+  const dr = el("rect",{x:0,y:-6,width:14,height:24,fill:"#e8c9c4",stroke:"#5b2a25"},cab);
+  lifts[top] = {cab, ind, dl, dr, A, B, top, bottom};
+}
+for (const a in UP) drawEscalator(+a, UP[a]);
+for (const a in DOWN) drawLift(+a, DOWN[a]);
+
+/* ---------- tokens ---------- */
+function makeToken(color, robot){
+  const g = el("g", {}, layerTokens);
+  el("ellipse",{cx:0,cy:26,rx:16,ry:5,fill:"rgba(0,0,0,.2)"},g);
+  el("path",{d:"M-13,24 Q-14,2 0,0 Q14,2 13,24 Z",fill:color,stroke:"#222","stroke-width":2},g);
+  if (robot){
+    el("line",{x1:0,y1:-24,x2:0,y2:-31,stroke:"#222","stroke-width":2},g);
+    el("circle",{cx:0,cy:-32,r:3,fill:"#f2b632"},g);
+    el("rect",{x:-11,y:-24,width:22,height:20,rx:4,fill:"#e9ecef",stroke:"#222","stroke-width":2},g);
+    el("rect",{x:-7,y:-18,width:4,height:4,fill:color},g); el("rect",{x:3,y:-18,width:4,height:4,fill:color},g);
+    el("line",{x1:-5,y1:-9,x2:5,y2:-9,stroke:"#222","stroke-width":2},g);
+  } else {
+    el("circle",{cx:0,cy:-12,r:11,fill:"#f6d7b8",stroke:"#222","stroke-width":2},g);
+    el("circle",{cx:-4,cy:-13,r:1.6,fill:"#222"},g); el("circle",{cx:4,cy:-13,r:1.6,fill:"#222"},g);
+    el("path",{d:"M-4,-7 Q0,-4 4,-7",fill:"none",stroke:"#222","stroke-width":1.5},g);
+    el("path",{d:"M-11,-16 Q0,-28 11,-16",fill:color,stroke:"#222","stroke-width":1.5},g);
+  }
+  const badge = el("text",{x:14,y:-16,"font-size":"18",visibility:"hidden"},g); badge.textContent = "🔧";
+  return {g, badge, x:0, y:0};
+}
+const players = [
+  {name:"You", key:"you", color:"var(--you)", tok:makeToken("#2b6cb0",false), dx:-20, floor:1, skip:false, num:$("numYou"), arr:$("arrYou"), ind:$("indYou"), rider:"🧍"},
+  {name:"CPU", key:"cpu", color:"var(--cpu)", tok:makeToken("#d9822b",true),  dx: 20, floor:1, skip:false, num:$("numCpu"), arr:$("arrCpu"), ind:$("indCpu"), rider:"🤖"},
+];
+function place(p, x, y){ p.tok.x = x; p.tok.y = y; p.tok.g.setAttribute("transform", `translate(${x},${y})`); }
+function spot(p, n){ const c = center(n); return {x: c.x + p.dx, y: c.y + 6}; }
+async function glide(p, to, ms, hop=0){
+  const fx = p.tok.x, fy = p.tok.y;
+  await tween(ms, t => { const e = ease(t); place(p, fx + (to.x-fx)*e, fy + (to.y-fy)*e - Math.sin(Math.PI*t)*hop); });
+}
+
+/* ---------- dice ---------- */
+const PIPS = {1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
+const cube = $("cube");
+for (let f = 1; f <= 6; f++){
+  const d = document.createElement("div"); d.className = "face f" + f;
+  for (let i = 1; i <= 9; i++){ const s = document.createElement("span"); if (PIPS[f].includes(i)) s.className = "pip"; d.appendChild(s); }
+  cube.appendChild(d);
+}
+const FACE_ROT = {1:[0,0], 2:[0,-90], 3:[-90,0], 4:[90,0], 5:[0,90], 6:[0,-180]};
+let spins = 0;
+cube.style.transform = "rotateX(-20deg) rotateY(25deg)";
+async function rollDice(n){
+  spins += 2; const [rx, ry] = FACE_ROT[n];
+  cube.style.transform = `rotateX(${rx + 360*spins}deg) rotateY(${ry + 360*spins}deg)`;
+  for (let i = 0; i < 6; i++) setTimeout(() => tone(220 + i*35, .04, "triangle", .03), i*120);
+  await wait(1150);
+}
+
+/* ---------- UI helpers ---------- */
+const car = $("car"), callBtn = $("callBtn"), statusEl = $("status"), logEl = $("log");
+function log(msg, cls=""){ const li = document.createElement("li"); li.textContent = msg; if (cls) li.className = cls; logEl.appendChild(li); logEl.scrollTop = logEl.scrollHeight; }
+function setStatus(s){ statusEl.textContent = s; }
+function setActive(p){ players.forEach(q => q.ind.classList.toggle("active", q === p)); $("carRider").textContent = p.rider; }
+function setFloor(p, n, arrow=""){ p.floor = n; p.num.textContent = n; p.arr.textContent = arrow; }
+async function doors(close){ car.classList.toggle("closed", close); await wait(560); }
+let bannerTimer;
+function banner(text){ $("bannerText").textContent = text; $("banner").classList.add("show"); clearTimeout(bannerTimer); bannerTimer = setTimeout(() => $("banner").classList.remove("show"), 2600); }
+function setOut(p, on){ p.skip = on; p.ind.classList.toggle("out", on); p.tok.badge.setAttribute("visibility", on ? "visible" : "hidden"); }
+function enable(on){ callBtn.disabled = !on; callBtn.classList.toggle("lit", false); }
+
+/* ---------- rides ---------- */
+async function rideEscalator(p, from, to){
+  const g = escalators[from]; g.classList.add("running");
+  log(`${p.name} stepped on the escalator at ${from}, riding up to ${to}.`, p.key);
+  tone(523,.15); tone(659,.15,"sine",.08,.12); tone(784,.25,"sine",.08,.24);
+  await glide(p, spot(p, to), 1300);
+  g.classList.remove("running"); setFloor(p, to, "▲");
+}
+async function rideLift(p, from, to){
+  const L = lifts[from];
+  log(`${p.name} boarded the elevator at ${from}. It only goes down, to ${to}.`, p.key);
+  const startTok = {x:p.tok.x, y:p.tok.y};
+  // doors open on the board cabin
+  L.dl.setAttribute("width", 4); L.dr.setAttribute("x", 10); L.dr.setAttribute("width", 4); await wait(350);
+  L.dl.setAttribute("width", 14); L.dr.setAttribute("x", 0); L.dr.setAttribute("width", 14); await wait(250);
+  tone(392,.25,"sawtooth",.04); tone(262,.4,"sawtooth",.04,.25);
+  const end = spot(p, to);
+  await tween(1500, t => {
+    const e = ease(t), cx = L.A.x + (L.B.x - L.A.x)*e, cy = L.A.y + (L.B.y - L.A.y)*e;
+    L.cab.setAttribute("transform", `translate(${cx},${cy})`);
+    L.ind.textContent = Math.round(from + (to - from)*e);
+    place(p, startTok.x + (end.x - startTok.x)*e, startTok.y + (end.y - startTok.y)*e);
+    p.num.textContent = Math.round(from + (to - from)*e);
+  });
+  setFloor(p, to, "▼");
+  // cabin returns to its top landing on its own
+  tween(1200, t => { const e = ease(t); L.cab.setAttribute("transform", `translate(${L.B.x + (L.A.x-L.B.x)*e},${L.B.y + (L.A.y-L.B.y)*e})`); L.ind.textContent = Math.round(to + (from-to)*e); });
+}
+
+/* ---------- turns ---------- */
+let busy = false, over = false;
+async function takeTurn(p){
+  setActive(p);
+  if (p.skip){
+    setOut(p, false);
+    log(`${p.name}: car still out of service. Turn lost.`, "warn");
+    setStatus(`${p.name === "You" ? "Your" : "CPU's"} car is back in service next turn.`);
+    await wait(1100); return;
+  }
+  setStatus(p.name === "You" ? "Car called…" : "CPU is calling the car…");
+  await doors(true);
+  const roll = 1 + Math.floor(Math.random()*6);
+  await rollDice(roll);
+  if (p.floor + roll > 100){
+    log(`${p.name} called ${roll}: no floor above 100. The car stays at ${p.floor}.`, p.key);
+    setStatus(`${p.name} rolled ${roll}. Needs exactly ${100 - p.floor}.`);
+    await doors(false); return;
+  }
+  log(`${p.name} called ${roll} floor${roll > 1 ? "s" : ""}: ${p.floor} → ${p.floor + roll}.`, p.key);
+  setStatus(`${p.name} rolled ${roll}.`);
+  for (let i = 0; i < roll; i++){
+    const next = p.floor + 1; tick();
+    await glide(p, spot(p, next), 230, 18);
+    setFloor(p, next, "▲");
+  }
+  await doors(false); ding();
+  if (UP[p.floor]) await rideEscalator(p, p.floor, UP[p.floor]);
+  else if (DOWN[p.floor]) await rideLift(p, p.floor, DOWN[p.floor]);
+  p.arr.textContent = "";
+  if (p.floor === 100){ return win(p); }
+  if (Math.random() < MAINT_CHANCE){
+    setOut(p, true);
+    tone(220,.3,"square",.05); tone(180,.4,"square",.05,.3);
+    banner(`Maintenance break: ${p.name === "You" ? "your" : "the CPU's"} car is out of service. Next turn lost.`);
+    log(`🔧 Maintenance break at floor ${p.floor}. ${p.name} ${p.key === "you" ? "lose" : "loses"} the next turn.`, "warn");
+  }
+}
+function win(p){
+  over = true; enable(false);
+  ding(); setTimeout(ding, 400);
+  const you = p.key === "you";
+  log(`${p.name} reached the roof!`, p.key);
+  setStatus(you ? "You reached floor 100!" : "The CPU reached floor 100.");
+  $("winTitle").textContent = you ? "Roof reached ★" : "CPU reached the roof";
+  $("winText").textContent = you ? "You made it to floor 100 first." : "The robot got there first. Call the car again?";
+  setTimeout(() => $("overlay").classList.add("show"), 700);
+}
+async function playerCall(){
+  if (busy || over) return;
+  busy = true; enable(false); callBtn.classList.add("lit");
+  await takeTurn(players[0]);
+  if (!over){ await wait(500); await takeTurn(players[1]); }
+  busy = false;
+  if (!over){ setActive(players[0]); enable(true); setStatus(players[0].skip ? "Your car is out of service. Press ▲ to pass." : "Your call. Press ▲."); }
+}
+
+function newGame(){
+  over = false; busy = false;
+  players.forEach(p => { setFloor(p, 1, ""); setOut(p, false); const s = spot(p, 1); place(p, s.x, s.y); });
+  for (const k in lifts){ const L = lifts[k]; L.cab.setAttribute("transform", `translate(${L.A.x},${L.A.y})`); L.ind.textContent = L.top; }
+  logEl.innerHTML = ""; log("Both passengers wait in the lobby, floor 1.");
+  $("overlay").classList.remove("show"); car.classList.remove("closed");
+  setActive(players[0]); enable(true); setStatus("Your call. Press ▲.");
+}
+
+callBtn.addEventListener("click", playerCall);
+document.addEventListener("keydown", e => { if ((e.code === "Space" || e.code === "Enter") && !e.target.closest("button")){ e.preventDefault(); playerCall(); } });
+$("newBtn").addEventListener("click", () => { if (!busy) newGame(); });
+$("againBtn").addEventListener("click", newGame);
+$("soundBtn").addEventListener("click", e => { soundOn = !soundOn; e.target.textContent = "Sound: " + (soundOn ? "on" : "off"); });
+newGame();
+})();
+</script>
+</body>
+</html>
